@@ -174,7 +174,7 @@ export default function ContactSection({ isDarkMode, prefilledScope }: ContactSe
       <KineticHeading
         badgeCode="10"
         badgeLabel="DIRECT DISPATCH & COMMISSIONS"
-        title="Commission TP x STUDIO"
+        title="Connect with TP x STUDIO"
         subtitle="Ready to build a production web application, craft a high-converting Figma UI/UX design system, or launch an MVP end-to-end? Dispatch below."
         badgeColor="rose"
         isDarkMode={isDarkMode}
@@ -381,32 +381,21 @@ export default function ContactSection({ isDarkMode, prefilledScope }: ContactSe
               </div>
             )}
 
-            {/* Direct Gmail Compose & Dispatch Action */}
-            <div className="space-y-3">
-              <a
-                href={generateGmailComposeUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={playClickSound}
-                className="w-full py-3.5 px-4 rounded-xl font-bold text-xs bg-gradient-to-r from-red-600 via-indigo-600 to-cyan-500 hover:from-red-500 hover:to-cyan-400 text-white shadow-xl shadow-red-600/25 flex items-center justify-center gap-2 cursor-pointer transition-all text-center"
-                title="Directly launch Gmail Compose prefilled to captainbl1z3.in@gmail.com"
+            {/* Primary Dispatch Action Button */}
+            <div className="space-y-2">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full py-4 px-6 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 tracking-wide font-mono uppercase"
               >
-                <Mail className="w-4 h-4 text-white" />
-                <span>OPEN & SEND DIRECTLY IN GMAIL (CAPTAINBL1Z3.IN@GMAIL.COM)</span>
-                <ExternalLink className="w-3.5 h-3.5 text-white/80" />
-              </a>
+                <Send className="w-4 h-4" />
+                <span>{isSubmitting ? 'SENDING...' : 'SEND IT'}</span>
+              </button>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-zinc-400">
-                <a
-                  href={generateMailtoUrl()}
-                  onClick={playClickSound}
-                  className="text-cyan-400 hover:underline flex items-center gap-1 font-mono"
-                >
-                  <span>&gt; Use Desktop Mail App (Mailto)</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
-                </a>
-                <span className="text-zinc-500 text-[10px]">
-                  Direct Destination: <strong className="text-zinc-300">{TARGET_EMAIL}</strong>
+              <div className="flex items-center justify-between pt-1 text-[11px] text-zinc-500 font-mono">
+                <span>// ENCRYPTED TRANSMISSION PROTOCOL</span>
+                <span>
+                  DESTINATION: <strong className="text-zinc-300">{TARGET_EMAIL}</strong>
                 </span>
               </div>
             </div>
