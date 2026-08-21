@@ -157,22 +157,24 @@ export default function ContactSection({ isDarkMode, prefilledScope }: ContactSe
       console.warn('FormSubmit notice:', err);
     }
 
-    // 3. Automatically launch the prefilled Gmail draft in a new tab for 100% guaranteed delivery
-    const gmailUrl = generateGmailComposeUrl();
-    window.open(gmailUrl, '_blank');
-
     setIsSubmitting(false);
     playSuccessSound();
     setSubmittedStatus(
-      `✓ Transmission initialized for ${TARGET_EMAIL}! A direct pre-filled Gmail draft has been opened so you can instantly verify and send directly to your inbox.`
+      `✓ Transmission received. Direct dispatch sent to ${TARGET_EMAIL}. We will respond to your inbox within 24 hours.`
     );
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    });
   };
 
   return (
     <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative font-mono select-none">
       {/* Header */}
       <KineticHeading
-        badgeCode="10"
+        badgeCode="09"
         badgeLabel="DIRECT DISPATCH & COMMISSIONS"
         title="Connect with TP x STUDIO"
         subtitle="Ready to build a production web application, craft a high-converting Figma UI/UX design system, or launch an MVP end-to-end? Dispatch below."

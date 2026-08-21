@@ -35,8 +35,7 @@ export const ALL_STUDIO_TABS: TabItem[] = [
   { id: 'our-stack', code: '06', label: 'OUR STACK', shortLabel: 'Our Stack', icon: <Cpu className="w-3.5 h-3.5" />, color: 'text-purple-400' },
   { id: 'about', code: '07', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: <BookOpen className="w-3.5 h-3.5" />, color: 'text-amber-400' },
   { id: 'playground', code: '08', label: 'SANDBOX', shortLabel: 'Sandbox', icon: <Gamepad2 className="w-3.5 h-3.5" />, color: 'text-emerald-400' },
-  { id: 'guestbook', code: '09', label: 'PEER LOGS', shortLabel: 'Guestbook', icon: <BookOpen className="w-3.5 h-3.5" />, color: 'text-indigo-400' },
-  { id: 'contact', code: '10', label: 'DISPATCH', shortLabel: 'Dispatch', icon: <Mail className="w-3.5 h-3.5" />, color: 'text-rose-400' },
+  { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: <Mail className="w-3.5 h-3.5" />, color: 'text-rose-400' },
 ];
 
 interface FloatingTabDockProps {

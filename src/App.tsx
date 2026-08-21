@@ -10,7 +10,6 @@ import DesignUiUxSection from './components/DesignUiUxSection';
 import OurStackSection from './components/OurStackSection';
 import AboutSection from './components/AboutSection';
 import InteractivePlayground from './components/InteractivePlayground';
-import GuestbookSection from './components/GuestbookSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
@@ -180,10 +179,7 @@ export default function App() {
         {/* [08 // SANDBOX] Interactive Tactical Sandbox */}
         <InteractivePlayground isDarkMode={isDarkMode} />
 
-        {/* [09 // PEER LOGS] Realtime Firestore Guestbook */}
-        <GuestbookSection isDarkMode={isDarkMode} />
-
-        {/* [10 // DISPATCH] Direct Commission & Contact */}
+        {/* [09 // DISPATCH] Direct Commission & Contact */}
         <ContactSection isDarkMode={isDarkMode} prefilledScope={commissionScope} />
       </main>
 

@@ -43,8 +43,7 @@ export const NAV_ITEMS = [
   { id: 'our-stack', code: '06', label: 'OUR STACK', shortLabel: 'Our Stack', icon: 'Cpu' },
   { id: 'about', code: '07', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: 'BookOpen' },
   { id: 'playground', code: '08', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
-  { id: 'guestbook', code: '09', label: 'PEER LOGS', shortLabel: 'Guestbook', icon: 'BookOpen' },
-  { id: 'contact', code: '10', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
+  { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
 ];
 
 export default function Navbar({
