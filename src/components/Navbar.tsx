@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import {
-  Sun,
-  Moon,
-} from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { playClickSound } from '../utils/audio';
 import { TPXLogo } from './TPXLogo';
 import { updateActiveSectionSeo } from '../utils/seo';
 
 interface NavbarProps {
-  isDarkMode: boolean;
-  setIsDarkMode: (val: boolean) => void;
+  isDarkMode?: boolean;
+  setIsDarkMode?: (val: boolean) => void;
   isMuted?: boolean;
   setIsMuted?: (val: boolean) => void;
   onOpenCommandPalette?: () => void;
@@ -29,10 +26,7 @@ export const NAV_ITEMS = [
   { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
 ];
 
-export default function Navbar({
-  isDarkMode,
-  setIsDarkMode,
-}: NavbarProps) {
+export default function Navbar({}: NavbarProps) {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -81,96 +75,73 @@ export default function Navbar({
     }
   };
 
-  const toggleTheme = () => {
-    playClickSound();
-    setIsDarkMode(!isDarkMode);
-  };
-
   return (
-    <>
-      <header
-        id="main-navbar"
-        className="fixed top-0 left-0 right-0 z-40 flex justify-center items-center px-2 sm:px-4 py-2.5 sm:py-3.5 pointer-events-none"
+    <header
+      id="main-navbar"
+      className="fixed top-0 left-0 right-0 z-40 flex justify-center items-center px-2.5 sm:px-4 py-2.5 sm:py-3.5 pointer-events-none"
+    >
+      <motion.nav
+        initial={{ y: -25, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-2 rounded-2xl transition-all duration-300 border max-w-7xl w-full ${
+          isScrolled
+            ? 'bg-zinc-950/95 backdrop-blur-xl border-zinc-800/90 shadow-2xl shadow-black/90'
+            : 'bg-zinc-950/80 backdrop-blur-lg border-zinc-800/80 shadow-lg shadow-black/50'
+        }`}
       >
-        <motion.nav
-          initial={{ y: -25, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-3 px-3 sm:px-4 py-2 rounded-2xl transition-all duration-300 border max-w-7xl w-full ${
-            isDarkMode
-              ? isScrolled
-                ? 'bg-zinc-950/95 backdrop-blur-xl border-zinc-700/80 shadow-2xl shadow-black/80'
-                : 'bg-zinc-950/80 backdrop-blur-lg border-zinc-800/80 shadow-lg shadow-black/40'
-              : isScrolled
-                ? 'bg-white/95 backdrop-blur-xl border-zinc-300 shadow-xl shadow-zinc-300/30'
-                : 'bg-zinc-100/90 backdrop-blur-lg border-zinc-300/80 shadow-md'
-          }`}
+        {/* Official TPX STUDIO Logo */}
+        <button
+          id="nav-logo-btn"
+          onClick={() => scrollToSection('hero')}
+          className="flex items-center gap-1 group cursor-pointer focus:outline-none pr-1 select-none"
         >
-          {/* Official TPX STUDIO Logo */}
+          <TPXLogo size="sm" showText={true} glow={true} animated={true} />
+        </button>
+
+        {/* Desktop Nav Links - Full Tab Set for Large Screens */}
+        <div className="hidden lg:flex items-center gap-0.5 px-1.5 py-1 rounded-xl bg-zinc-900/70 border border-zinc-800/80 font-mono text-[10px] overflow-x-auto max-w-2xl scrollbar-none">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                id={`nav-link-${item.id}`}
+                onClick={() => scrollToSection(item.id)}
+                className={`relative px-2 py-1 rounded-lg transition-colors duration-150 cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                  isActive
+                    ? 'text-white font-bold'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="activeNavSegment"
+                    className="absolute inset-0 rounded-lg -z-10 bg-gradient-to-r from-indigo-600/80 to-cyan-600/80 border border-indigo-500/50 shadow-md shadow-indigo-500/20"
+                    transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                  />
+                )}
+                <span className="text-indigo-400/80 text-[8px] font-bold">{item.code}</span>
+                <span>{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right Dispatch CTA Button */}
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
-            id="nav-logo-btn"
-            onClick={() => scrollToSection('hero')}
-            className="flex items-center gap-1 group cursor-pointer focus:outline-none pr-1"
+            id="nav-dispatch-cta-btn"
+            onClick={() => scrollToSection('contact')}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-mono text-[10px] sm:text-xs font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-md shadow-indigo-500/20 border border-indigo-400/30 cursor-pointer transition-all duration-200 active:scale-95 select-none"
           >
-            <TPXLogo size="sm" showText={true} glow={true} animated={true} />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="hidden sm:inline">INITIATE PROJECT</span>
+            <span className="inline sm:hidden">DISPATCH</span>
+            <ArrowUpRight className="w-3 h-3 text-cyan-200" />
           </button>
-
-          {/* Desktop Nav Links - Full Tab Set for Large Screens */}
-          <div className="hidden lg:flex items-center gap-0.5 px-1.5 py-1 rounded-xl bg-zinc-900/60 border border-zinc-800/80 font-mono text-[10px] overflow-x-auto max-w-2xl scrollbar-none">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  id={`nav-link-${item.id}`}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`relative px-2 py-1 rounded-lg transition-colors duration-150 cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                    isActive
-                      ? isDarkMode
-                        ? 'text-white font-bold'
-                        : 'text-zinc-950 font-bold'
-                      : isDarkMode
-                        ? 'text-zinc-400 hover:text-zinc-200'
-                        : 'text-zinc-600 hover:text-zinc-900'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavSegment"
-                      className={`absolute inset-0 rounded-lg -z-10 ${
-                        isDarkMode
-                          ? 'bg-gradient-to-r from-indigo-600/80 to-cyan-600/80 border border-indigo-500/50 shadow-md shadow-indigo-500/20'
-                          : 'bg-indigo-100 border border-indigo-300 shadow-sm'
-                      }`}
-                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                    />
-                  )}
-                  <span className="text-indigo-400/80 text-[8px] font-bold">{item.code}</span>
-                  <span>{item.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Control Utility Buttons */}
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            {/* Theme Toggle */}
-            <button
-              id="nav-theme-toggle-btn"
-              onClick={toggleTheme}
-              aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`p-1.5 rounded-xl border transition-all cursor-pointer ${
-                isDarkMode
-                  ? 'bg-zinc-900 border-zinc-700 text-amber-300 hover:bg-zinc-800'
-                  : 'bg-zinc-100 border-zinc-300 text-indigo-600 hover:bg-zinc-200'
-              }`}
-              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-        </motion.nav>
-      </header>
-    </>
+        </div>
+      </motion.nav>
+    </header>
   );
 }

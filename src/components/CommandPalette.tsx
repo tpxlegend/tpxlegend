@@ -9,8 +9,6 @@ import {
   Briefcase,
   Terminal,
   Mail,
-  Sun,
-  Moon,
   Volume2,
   VolumeX,
   ExternalLink,
@@ -31,8 +29,8 @@ import { TPXLogo } from './TPXLogo';
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
-  isDarkMode: boolean;
-  setIsDarkMode: (val: boolean) => void;
+  isDarkMode?: boolean;
+  setIsDarkMode?: (val: boolean) => void;
   isMuted: boolean;
   setIsMuted: (val: boolean) => void;
   onSelectProject: (projectId: string) => void;
@@ -171,17 +169,6 @@ export default function CommandPalette({
     },
 
     // Quick Actions
-    {
-      id: 'act-theme',
-      title: `Toggle Theme (Currently ${isDarkMode ? 'Dark' : 'Light'})`,
-      category: 'Actions',
-      icon: isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />,
-      action: () => {
-        playPopSound();
-        setIsDarkMode(!isDarkMode);
-        onClose();
-      },
-    },
     {
       id: 'act-audio',
       title: `Toggle Sound FX (Currently ${isMuted ? 'Muted' : 'Enabled'})`,
