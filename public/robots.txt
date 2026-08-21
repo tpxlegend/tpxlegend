@@ -1,0 +1,23 @@
+# Robots.txt for TP x STUDIO (tpxstudio.vercel.app)
+# Optimized for Google Search, Bing, DuckDuckGo, Yandex, Yahoo crawlers
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: *
+Allow: /
+
+# Canonical Sitemap Location
+Sitemap: https://tpxstudio.vercel.app/sitemap.xml
