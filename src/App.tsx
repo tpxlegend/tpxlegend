@@ -21,6 +21,7 @@ import ScrollTextReveal from './components/ScrollTextReveal';
 import FloatingTabDock from './components/FloatingTabDock';
 import { LiveBackground } from './components/LiveBackground';
 import { setMuted } from './utils/audio';
+import { updateActiveSectionSeo } from './utils/seo';
 
 export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -28,18 +29,20 @@ export default function App() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [hasCompletedIntro, setHasCompletedIntro] = useState(false);
   const [commissionScope, setCommissionScope] = useState<string>('');
+  const [activeSectionId, setActiveSectionId] = useState('hero');
   const lenisRef = useRef<Lenis | null>(null);
 
   // Initialize Lenis smooth inertia scrolling
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.3,
+      infinite: false,
     });
 
     lenisRef.current = lenis;
@@ -51,6 +54,21 @@ export default function App() {
     }
 
     const rafId = requestAnimationFrame(raf);
+
+    // Initial check from URL hash for direct SEO category deep linking
+    const initialHash = window.location.hash.replace('#', '').trim();
+    if (initialHash) {
+      setActiveSectionId(initialHash);
+      updateActiveSectionSeo(initialHash, false);
+      setTimeout(() => {
+        const el = document.getElementById(initialHash);
+        if (el) {
+          lenis.scrollTo(el, { offset: -70, duration: 1.2 });
+        }
+      }, 600);
+    } else {
+      updateActiveSectionSeo('hero', false);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -91,9 +109,12 @@ export default function App() {
   }, []);
 
   const scrollToSection = (id: string) => {
+    setActiveSectionId(id);
+    updateActiveSectionSeo(id, true);
+
     const el = document.getElementById(id);
     if (lenisRef.current && el) {
-      lenisRef.current.scrollTo(el, { offset: -70, duration: 1.2 });
+      lenisRef.current.scrollTo(el, { offset: -70, duration: 1.1 });
     } else if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -182,6 +203,13 @@ export default function App() {
         {/* [09 // DISPATCH] Direct Commission & Contact */}
         <ContactSection isDarkMode={isDarkMode} prefilledScope={commissionScope} />
       </main>
+
+      {/* Mini Floating Quick-Jump Tab Dock */}
+      <FloatingTabDock
+        isDarkMode={isDarkMode}
+        activeSection={activeSectionId}
+        onTabSelect={scrollToSection}
+      />
 
       {/* Footer */}
       <Footer isDarkMode={isDarkMode} />

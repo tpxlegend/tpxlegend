@@ -1,36 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import {
-  Volume2,
-  VolumeX,
   Sun,
   Moon,
-  Command,
-  Menu,
-  X,
-  ArrowUpRight,
-  Sparkles,
-  Terminal,
-  Box,
-  Server,
-  Film,
-  Layers,
-  Cpu,
-  Gamepad2,
-  BookOpen,
-  Mail,
-  ExternalLink,
 } from 'lucide-react';
-import { playClickSound, playPopSound } from '../utils/audio';
-import { ScrambleText } from './TextAnimations';
+import { playClickSound } from '../utils/audio';
 import { TPXLogo } from './TPXLogo';
+import { updateActiveSectionSeo } from '../utils/seo';
 
 interface NavbarProps {
   isDarkMode: boolean;
   setIsDarkMode: (val: boolean) => void;
-  isMuted: boolean;
-  setIsMuted: (val: boolean) => void;
-  onOpenCommandPalette: () => void;
+  isMuted?: boolean;
+  setIsMuted?: (val: boolean) => void;
+  onOpenCommandPalette?: () => void;
 }
 
 export const NAV_ITEMS = [
@@ -49,50 +32,58 @@ export const NAV_ITEMS = [
 export default function Navbar({
   isDarkMode,
   setIsDarkMode,
-  isMuted,
-  setIsMuted,
-  onOpenCommandPalette,
 }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 40);
 
-      // Section tracking
-      const scrollPosition = window.scrollY + 220;
-      for (const item of [...NAV_ITEMS].reverse()) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(item.id);
-          break;
-        }
+          // Section tracking
+          const scrollPosition = window.scrollY + 220;
+          for (const item of [...NAV_ITEMS].reverse()) {
+            const el = document.getElementById(item.id);
+            if (el && el.offsetTop <= scrollPosition) {
+              if (activeSection !== item.id) {
+                setActiveSection(item.id);
+                updateActiveSectionSeo(item.id, true);
+              }
+              break;
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [activeSection]);
 
   const scrollToSection = (id: string) => {
     playClickSound();
+    setActiveSection(id);
+    updateActiveSectionSeo(id, true);
+    
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      const lenis = (window as any).__lenis;
+      if (lenis) {
+        lenis.scrollTo(el, { offset: -70, duration: 1.1 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
-    setMobileMenuOpen(false);
   };
 
   const toggleTheme = () => {
-    playPopSound();
+    playClickSound();
     setIsDarkMode(!isDarkMode);
-  };
-
-  const toggleMute = () => {
-    playPopSound();
-    setIsMuted(!isMuted);
   };
 
   return (
@@ -163,44 +154,6 @@ export default function Navbar({
 
           {/* Control Utility Buttons */}
           <div className="flex items-center gap-1 sm:gap-1.5">
-            {/* Command Palette Trigger */}
-            <button
-              id="nav-command-btn"
-              onClick={() => {
-                playPopSound();
-                onOpenCommandPalette();
-              }}
-              aria-label="Open Command Menu (Cmd+K)"
-              className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-mono rounded-xl border transition-all cursor-pointer ${
-                isDarkMode
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700/80 text-zinc-300'
-                  : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-300 text-zinc-700'
-              }`}
-              title="Command Menu (⌘K or Ctrl+K)"
-            >
-              <Command className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="hidden sm:inline text-[10px] font-bold">⌘K</span>
-            </button>
-
-            {/* Audio Toggle */}
-            <button
-              id="nav-sound-toggle-btn"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute Audio FX' : 'Mute Audio FX'}
-              className={`p-1.5 rounded-xl border transition-all cursor-pointer ${
-                isDarkMode
-                  ? isMuted
-                    ? 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-300'
-                    : 'bg-indigo-950/60 border-indigo-700/60 text-indigo-300 hover:bg-indigo-900/60'
-                  : isMuted
-                    ? 'bg-zinc-100 border-zinc-200 text-zinc-400 hover:text-zinc-700'
-                    : 'bg-indigo-50 border-indigo-300 text-indigo-600 hover:bg-indigo-100'
-              }`}
-              title={isMuted ? 'Turn Sound FX On' : 'Mute Sound FX'}
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-
             {/* Theme Toggle */}
             <button
               id="nav-theme-toggle-btn"
@@ -215,92 +168,9 @@ export default function Navbar({
             >
               {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
-
-            {/* Mobile Menu Button */}
-            <button
-              id="nav-mobile-menu-btn"
-              onClick={() => {
-                playPopSound();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-              aria-label="Toggle navigation menu"
-              className={`lg:hidden p-1.5 rounded-xl border transition-colors cursor-pointer ${
-                isDarkMode
-                  ? 'bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-300'
-                  : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-300 text-zinc-700'
-              }`}
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
           </div>
         </motion.nav>
       </header>
-
-      {/* Mobile Drawer with all 11 tabs */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className={`fixed top-18 left-3 right-3 sm:left-4 sm:right-4 z-40 p-4 rounded-2xl border font-mono shadow-2xl lg:hidden max-h-[82vh] overflow-y-auto ${
-              isDarkMode
-                ? 'bg-zinc-950/95 backdrop-blur-2xl border-zinc-800 text-zinc-200 shadow-black/90'
-                : 'bg-white/95 backdrop-blur-2xl border-zinc-300 text-zinc-900 shadow-xl'
-            }`}
-          >
-            <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-800 text-[10px] sm:text-xs">
-              <span className="font-bold text-indigo-400">// DIRECTORY (11 TABS)</span>
-              <span className="text-zinc-500 text-[9px]">NAVIGATION</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`p-2 rounded-xl text-left text-[11px] font-bold transition-all flex items-center justify-between cursor-pointer ${
-                      isActive
-                        ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md'
-                        : isDarkMode
-                          ? 'hover:bg-zinc-900 text-zinc-400 hover:text-white bg-zinc-900/40'
-                          : 'hover:bg-zinc-100 text-zinc-700 hover:text-zinc-950 bg-zinc-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-indigo-300 text-[9px] font-mono">{item.code}</span>
-                      <span>{item.label}</span>
-                    </div>
-                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-3 mt-2.5 border-t border-zinc-800 flex items-center justify-between text-[10px] sm:text-xs">
-              <a
-                href="https://discord.gg/tpxstudio"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-400 font-bold flex items-center gap-1 hover:underline"
-              >
-                <span>JOIN DISCORD</span>
-                <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-              </a>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="text-cyan-400 font-bold flex items-center gap-1 hover:underline cursor-pointer"
-              >
-                <span>INITIATE PROJECT</span>
-                <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }

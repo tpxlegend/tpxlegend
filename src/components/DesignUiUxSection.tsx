@@ -14,6 +14,12 @@ import {
   MousePointer,
   Contrast,
   LayoutGrid,
+  Zap,
+  Loader2,
+  Check,
+  Activity,
+  Radio,
+  RefreshCw,
 } from 'lucide-react';
 import { DESIGN_SHOWCASE_DATA } from '../data/portfolioData';
 import { playClickSound, playPopSound, playSuccessSound } from '../utils/audio';
@@ -25,9 +31,14 @@ interface DesignUiUxSectionProps {
 
 export default function DesignUiUxSection({ isDarkMode }: DesignUiUxSectionProps) {
   const [activeTab, setActiveTab] = useState<'tokens' | 'microinteractions' | 'comparison'>('tokens');
-  const [interactiveButtonState, setInteractiveButtonState] = useState<'default' | 'hovered' | 'clicked'>('default');
   const [wireframeSliderPos, setWireframeSliderPos] = useState(50);
   const [selectedTokenIndex, setSelectedTokenIndex] = useState(0);
+
+  // Micro-interaction interactive states
+  const [pulsarCount, setPulsarCount] = useState(0);
+  const [isPulsarRippling, setIsPulsarRippling] = useState(false);
+  const [dispatchStatus, setDispatchStatus] = useState<'idle' | 'transmitting' | 'success'>('idle');
+  const [telemetryStage, setTelemetryStage] = useState(0);
 
   const tokens = [
     { label: 'Surface Primary', value: '#09090b', color: '#09090b', description: 'Ultra-deep neutral base canvas' },
@@ -37,6 +48,38 @@ export default function DesignUiUxSection({ isDarkMode }: DesignUiUxSectionProps
     { label: 'Rose Danger', value: '#f43f5e', color: '#f43f5e', description: 'High-urgency triggers & action buttons' },
     { label: 'Text Zinc 100', value: '#f4f4f5', color: '#f4f4f5', description: 'High-contrast readable body text' },
   ];
+
+  const handlePulsarClick = () => {
+    playPopSound();
+    setPulsarCount((prev) => prev + 1);
+    setIsPulsarRippling(true);
+    setTimeout(() => setIsPulsarRippling(false), 500);
+  };
+
+  const handleDispatchClick = () => {
+    if (dispatchStatus !== 'idle') return;
+    playPopSound();
+    setDispatchStatus('transmitting');
+    setTimeout(() => {
+      playSuccessSound();
+      setDispatchStatus('success');
+      setTimeout(() => {
+        setDispatchStatus('idle');
+      }, 2400);
+    }, 650);
+  };
+
+  const telemetryStages = [
+    { label: 'VALIDATE TELEMETRY', icon: CheckCircle2, status: 'STANDBY // READY', progress: 0, color: 'text-emerald-400', border: 'border-emerald-500/50' },
+    { label: 'SCANNING NODES 33%', icon: Activity, status: 'SCANNING 12/36 NODES', progress: 33, color: 'text-amber-400', border: 'border-amber-500/50' },
+    { label: 'SYNCHRONIZING 78%', icon: Radio, status: 'EDGE CLUSTER SYNC', progress: 78, color: 'text-cyan-400', border: 'border-cyan-500/50' },
+    { label: 'SYSTEM VERIFIED 100%', icon: ShieldCheck, status: 'INTEGRITY SECURED', progress: 100, color: 'text-emerald-400', border: 'border-emerald-500/60' },
+  ];
+
+  const handleTelemetryClick = () => {
+    playClickSound();
+    setTelemetryStage((prev) => (prev + 1) % telemetryStages.length);
+  };
 
   return (
     <section id="design-uiux" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none">
@@ -250,51 +293,139 @@ export default function DesignUiUxSection({ isDarkMode }: DesignUiUxSectionProps
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Interactive Button 1: Cyber Pulsar */}
-            <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 flex flex-col items-center justify-center text-center space-y-4">
-              <span className="text-xs text-zinc-400 font-bold">// CYBER PULSAR BUTTON</span>
+            <div className="relative p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 flex flex-col items-center justify-center text-center space-y-4 overflow-hidden">
+              {/* Dynamic Ripple Shockwave */}
+              <AnimatePresence>
+                {isPulsarRippling && (
+                  <motion.div
+                    initial={{ scale: 0.8, opacity: 0.8 }}
+                    animate={{ scale: 2.2, opacity: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                    className="absolute inset-0 rounded-2xl border-2 border-indigo-400 pointer-events-none -z-0"
+                  />
+                )}
+              </AnimatePresence>
+
+              <div className="flex items-center gap-1.5 text-xs text-indigo-400 font-bold">
+                <Zap className="w-3.5 h-3.5" />
+                <span>// CYBER PULSAR SPRING</span>
+              </div>
+
               <motion.button
                 id="demo-cyber-pulsar-btn"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => playPopSound()}
-                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/40 cursor-pointer flex items-center gap-2"
+                whileHover={{ scale: 1.06, rotate: [-0.5, 0.5, 0] }}
+                whileTap={{ scale: 0.92 }}
+                onClick={handlePulsarClick}
+                className="relative px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-bold text-xs shadow-xl shadow-indigo-600/40 cursor-pointer flex items-center gap-2 select-none border border-indigo-400/40 transition-shadow duration-300"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>TRY SPRING HOVER</span>
+                <motion.div
+                  animate={{ rotate: pulsarCount * 45 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                >
+                  <Sparkles className="w-4 h-4 text-cyan-200" />
+                </motion.div>
+                <span>{pulsarCount === 0 ? 'TRIGGER SPRING PULSE' : `PULSAR ACTIVE ×${pulsarCount}`}</span>
               </motion.button>
-              <span className="text-[10px] text-zinc-500">Trigger audio blip + scale matrix</span>
+
+              <div className="flex flex-col items-center gap-0.5 text-[10px] text-zinc-400">
+                <span className="text-indigo-300 font-bold">
+                  {pulsarCount === 0 ? 'Click to trigger acoustic ripple' : `⚡ Energy Burst: +${pulsarCount * 25}MeV`}
+                </span>
+                <span className="text-zinc-500 text-[9px]">Spring Stiffness: 380 • Mass: 1.0</span>
+              </div>
             </div>
 
-            {/* Interactive Button 2: Neon Glass Depress */}
+            {/* Interactive Button 2: Neon Glass Depress & Packet Dispatch */}
             <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 flex flex-col items-center justify-center text-center space-y-4">
-              <span className="text-xs text-zinc-400 font-bold">// TACTILE CYBER GLOW</span>
+              <div className="flex items-center gap-1.5 text-xs text-cyan-400 font-bold">
+                <MousePointer className="w-3.5 h-3.5" />
+                <span>// PACKET DISPATCH PROTOCOL</span>
+              </div>
+
               <motion.button
                 id="demo-cyber-glow-btn"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => playSuccessSound()}
-                className="px-6 py-3 rounded-xl bg-zinc-900 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 font-bold text-xs shadow-lg shadow-cyan-500/10 cursor-pointer flex items-center gap-2"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={handleDispatchClick}
+                disabled={dispatchStatus === 'transmitting'}
+                className={`relative px-6 py-3.5 rounded-xl font-bold text-xs shadow-xl cursor-pointer flex items-center gap-2 select-none border transition-all duration-300 ${
+                  dispatchStatus === 'transmitting'
+                    ? 'bg-cyan-950/80 border-cyan-400 text-cyan-300 shadow-cyan-500/30'
+                    : dispatchStatus === 'success'
+                      ? 'bg-emerald-950/80 border-emerald-400 text-emerald-300 shadow-emerald-500/40'
+                      : 'bg-zinc-900 border-cyan-500/50 hover:border-cyan-400 text-cyan-300 shadow-cyan-500/10 hover:shadow-cyan-500/25'
+                }`}
               >
-                <MousePointer className="w-4 h-4 text-cyan-400" />
-                <span>SUCCESS DISPATCH</span>
+                {dispatchStatus === 'transmitting' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
+                    <span>ENCRYPTING STREAM...</span>
+                  </>
+                ) : dispatchStatus === 'success' ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-400" />
+                    <span>200 OK • DISPATCHED</span>
+                  </>
+                ) : (
+                  <>
+                    <Zap className="w-4 h-4 text-cyan-400" />
+                    <span>DISPATCH PACKET</span>
+                  </>
+                )}
               </motion.button>
-              <span className="text-[10px] text-zinc-500">Sub-frame hardware acceleration</span>
+
+              <div className="flex flex-col items-center gap-0.5 text-[10px] text-zinc-400">
+                <span className={dispatchStatus === 'success' ? 'text-emerald-400 font-bold' : 'text-cyan-300'}>
+                  {dispatchStatus === 'success'
+                    ? '✓ Response: 11.2ms Indian Edge Ping'
+                    : dispatchStatus === 'transmitting'
+                      ? 'Transmitting payload to cluster...'
+                      : 'Tactile depressed glass feedback'}
+                </span>
+                <span className="text-zinc-500 text-[9px]">Zero Layout Shift (CLS: 0.00)</span>
+              </div>
             </div>
 
-            {/* Interactive Button 3: Matrix Emerald Pulse */}
+            {/* Interactive Button 3: Matrix State Machine */}
             <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 flex flex-col items-center justify-center text-center space-y-4">
-              <span className="text-xs text-zinc-400 font-bold">// MATRIX STATE MACHINE</span>
-              <motion.button
-                id="demo-matrix-pulse-btn"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => playClickSound()}
-                className="px-6 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/60 hover:bg-emerald-500/30 text-emerald-400 font-bold text-xs shadow-lg shadow-emerald-500/20 cursor-pointer flex items-center gap-2"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>VALIDATE TELEMETRY</span>
-              </motion.button>
-              <span className="text-[10px] text-zinc-500">60fps fixed interval transform</span>
+              <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-bold">
+                <Activity className="w-3.5 h-3.5" />
+                <span>// MATRIX STATE MACHINE</span>
+              </div>
+
+              {(() => {
+                const currentStage = telemetryStages[telemetryStage];
+                const IconComponent = currentStage.icon;
+                return (
+                  <>
+                    <motion.button
+                      id="demo-matrix-pulse-btn"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={handleTelemetryClick}
+                      className={`relative px-6 py-3.5 rounded-xl bg-zinc-900 font-bold text-xs shadow-xl cursor-pointer flex items-center gap-2 select-none border transition-all duration-300 ${currentStage.border} ${currentStage.color}`}
+                    >
+                      <IconComponent className={`w-4 h-4 ${telemetryStage > 0 ? 'animate-pulse' : ''}`} />
+                      <span>{currentStage.label}</span>
+                    </motion.button>
+
+                    <div className="w-full max-w-[200px] flex flex-col items-center gap-1.5">
+                      {/* Mini progress bar */}
+                      <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden border border-zinc-700">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-emerald-500 to-cyan-400"
+                          animate={{ width: `${currentStage.progress}%` }}
+                          transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                        />
+                      </div>
+                      <span className="text-[10px] text-zinc-400 font-bold">
+                        {currentStage.status}
+                      </span>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
         </motion.div>
