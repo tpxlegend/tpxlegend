@@ -118,37 +118,6 @@ export default function ScrollTextReveal({ isDarkMode }: ScrollTextRevealProps) 
             <ScrambleText text="TP x STUDIO ARCHITECTURAL MANIFESTO" />
           </span>
         </div>
-
-        <button
-          onClick={handleCopyManifesto}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-bold border transition-all cursor-pointer ${
-            isDarkMode
-              ? 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800 text-zinc-300'
-              : 'bg-white border-zinc-300 hover:bg-zinc-100 text-zinc-800'
-          }`}
-          title="Copy full manifesto"
-        >
-          {copied ? (
-            <>
-              <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-400 font-bold">MANIFESTO COPIED</span>
-            </>
-          ) : (
-            <>
-              <Copy className="w-3 h-3" />
-              <span>COPY TEXT</span>
-            </>
-          )}
-        </button>
-
-        <button
-          onClick={handleAuditoryChime}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold border bg-indigo-600/15 border-indigo-500/30 text-indigo-300 hover:bg-indigo-600/30 transition-all cursor-pointer"
-          title="Play sonic tone"
-        >
-          <Volume2 className="w-3 h-3 text-cyan-400" />
-          <span>SYNTH CHIME</span>
-        </button>
       </motion.div>
 
       {/* Primary Statement 1 with High-Contrast Scroll Illumination */}

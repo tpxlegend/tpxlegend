@@ -9,7 +9,6 @@ import WebDevSection from './components/WebDevSection';
 import DesignUiUxSection from './components/DesignUiUxSection';
 import OurStackSection from './components/OurStackSection';
 import AboutSection from './components/AboutSection';
-import ResumeSection from './components/ResumeSection';
 import ResumeModal from './components/ResumeModal';
 import InteractivePlayground from './components/InteractivePlayground';
 import ContactSection from './components/ContactSection';
@@ -163,7 +162,7 @@ export default function App() {
       />
 
       {/* Main Content Sections */}
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" className="relative z-10 pb-16 sm:pb-20">
         {/* [00 // OVERVIEW] Hero Section */}
         <Hero
           isDarkMode={isDarkMode}
@@ -198,19 +197,13 @@ export default function App() {
         {/* [07 // STUDIO ORIGIN] Philosophy & Craft Bento Grid */}
         <AboutSection isDarkMode={isDarkMode} />
 
-        {/* [08 // CURRICULUM VITAE & RESUME] Tayan Patra Official Resume */}
-        <ResumeSection
-          isDarkMode={isDarkMode}
-          onOpenModal={() => setIsResumeModalOpen(true)}
-        />
-
         {/* Scroll-driven Manifesto Text Scrubbing */}
         <ScrollTextReveal isDarkMode={isDarkMode} />
 
-        {/* [09 // SANDBOX] Interactive Tactical Sandbox */}
+        {/* [08 // SANDBOX] Interactive Tactical Sandbox */}
         <InteractivePlayground isDarkMode={isDarkMode} />
 
-        {/* [10 // DISPATCH] Direct Commission & Contact */}
+        {/* [09 // DISPATCH] Direct Commission & Contact */}
         <ContactSection isDarkMode={isDarkMode} prefilledScope={commissionScope} />
       </main>
 
@@ -239,6 +232,7 @@ export default function App() {
         setIsDarkMode={setIsDarkMode}
         isMuted={isMuted}
         setIsMuted={handleSetIsMuted}
+        onOpenResume={() => setIsResumeModalOpen(true)}
         onSelectProject={(_id) => {
           scrollToSection('projects');
         }}

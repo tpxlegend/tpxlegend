@@ -35,6 +35,7 @@ interface CommandPaletteProps {
   isMuted: boolean;
   setIsMuted: (val: boolean) => void;
   onSelectProject: (projectId: string) => void;
+  onOpenResume?: () => void;
 }
 
 interface CommandItem {
@@ -53,6 +54,7 @@ export default function CommandPalette({
   isMuted,
   setIsMuted,
   onSelectProject,
+  onOpenResume,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -177,7 +179,7 @@ export default function CommandPalette({
       icon: <FileText className="w-4 h-4 text-indigo-400" />,
       action: () => {
         playPopSound();
-        scrollToSection('resume');
+        if (onOpenResume) onOpenResume();
         onClose();
       },
     },

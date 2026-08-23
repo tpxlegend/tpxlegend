@@ -23,9 +23,8 @@ export const NAV_ITEMS = [
   { id: 'design-uiux', code: '05', label: 'UI/UX DESIGN', shortLabel: 'Design', icon: 'Sparkles' },
   { id: 'our-stack', code: '06', label: 'OUR STACK', shortLabel: 'Our Stack', icon: 'Cpu' },
   { id: 'about', code: '07', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: 'BookOpen' },
-  { id: 'resume', code: '08', label: 'RESUME & CV', shortLabel: 'Resume', icon: 'FileText' },
-  { id: 'playground', code: '09', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
-  { id: 'contact', code: '10', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
+  { id: 'playground', code: '08', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
+  { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
 ];
 
 export default function Navbar({ onOpenResume }: NavbarProps) {

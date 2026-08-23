@@ -30,31 +30,26 @@ export default function IdeaToLaunchSection({ isDarkMode, onEstimateCommission }
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
 
   // Interactive Estimator State
-  const [projectType, setProjectType] = useState<'saas' | 'landing' | 'ecommerce' | 'realtime' | 'design'>('saas');
-  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
-    'auth',
-    'database',
-    'payments',
-    'motion',
-  ]);
+  const [projectType, setProjectType] = useState<'saas' | 'landing' | 'ecommerce' | 'realtime' | 'design'>('design');
+  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
 
   const activePhase: IdeaToLaunchStep = IDEA_TO_LAUNCH_STEPS[activePhaseIndex] || IDEA_TO_LAUNCH_STEPS[0];
 
   const projectTypes = [
-    { id: 'saas', name: 'SaaS Web Application', baseWeeks: 3, baseInr: 29999, baseUsd: 399 },
-    { id: 'landing', name: 'High-Impact Brand Site', baseWeeks: 1.5, baseInr: 14999, baseUsd: 199 },
-    { id: 'ecommerce', name: 'Headless E-Commerce', baseWeeks: 3, baseInr: 34999, baseUsd: 449 },
-    { id: 'realtime', name: 'Real-Time / 3D Canvas Web', baseWeeks: 3.5, baseInr: 39999, baseUsd: 499 },
-    { id: 'design', name: 'Figma Design System Only', baseWeeks: 1.5, baseInr: 12999, baseUsd: 169 },
+    { id: 'design', name: 'Figma Design System Only', baseWeeks: 0.5, baseInr: 999, baseUsd: 12 },
+    { id: 'landing', name: 'High-Impact Brand Site', baseWeeks: 1, baseInr: 1499, baseUsd: 18 },
+    { id: 'saas', name: 'SaaS Web Application', baseWeeks: 2, baseInr: 1999, baseUsd: 25 },
+    { id: 'ecommerce', name: 'Headless E-Commerce', baseWeeks: 2, baseInr: 2499, baseUsd: 30 },
+    { id: 'realtime', name: 'Real-Time / 3D Canvas Web', baseWeeks: 2.5, baseInr: 2999, baseUsd: 36 },
   ];
 
   const featureOptions = [
-    { id: 'auth', name: 'User Authentication & RBAC', addDays: 3, addInr: 4999, addUsd: 65 },
-    { id: 'database', name: 'PostgreSQL / Prisma Database', addDays: 4, addInr: 6999, addUsd: 90 },
-    { id: 'payments', name: 'Stripe / Razorpay Checkout', addDays: 3, addInr: 4999, addUsd: 65 },
-    { id: 'motion', name: '60fps Motion & WebGL Shaders', addDays: 4, addInr: 5999, addUsd: 80 },
-    { id: 'realtime', name: 'WebSockets & Live State Sync', addDays: 5, addInr: 7999, addUsd: 110 },
-    { id: 'seo', name: '100/100 SEO & Schema.org Setup', addDays: 2, addInr: 3999, addUsd: 50 },
+    { id: 'auth', name: 'User Authentication & RBAC', addDays: 1, addInr: 199, addUsd: 2 },
+    { id: 'database', name: 'PostgreSQL / Prisma Database', addDays: 1, addInr: 299, addUsd: 4 },
+    { id: 'payments', name: 'Stripe / Razorpay Checkout', addDays: 1, addInr: 199, addUsd: 2 },
+    { id: 'motion', name: '60fps Motion & WebGL Shaders', addDays: 1, addInr: 249, addUsd: 3 },
+    { id: 'realtime', name: 'WebSockets & Live State Sync', addDays: 2, addInr: 399, addUsd: 5 },
+    { id: 'seo', name: '100/100 SEO & Schema.org Setup', addDays: 1, addInr: 149, addUsd: 2 },
   ];
 
   const toggleFeature = (featId: string) => {

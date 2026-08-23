@@ -135,9 +135,6 @@ export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: 
         >
           <div className="relative group cursor-pointer" onClick={() => playPopSound()}>
             <TPXLogo size="xl" showText={false} glow={true} animated={true} />
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-[9px] font-mono text-cyan-400 font-bold whitespace-nowrap shadow-lg">
-              TP x STUDIO
-            </div>
           </div>
         </motion.div>
 
@@ -250,20 +247,6 @@ export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: 
           >
             <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>IDEA TO LAUNCH</span>
-          </button>
-
-          {/* Commission / Contact */}
-          <button
-            id="hero-contact-btn"
-            onClick={() => scrollToSection('contact')}
-            className={`w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs border transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 ${
-              isDarkMode
-                ? 'bg-zinc-900/90 hover:bg-zinc-800 border-zinc-700 text-zinc-200'
-                : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-300 text-zinc-900'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
-            <span>COMMISSION STUDIO</span>
           </button>
         </motion.div>
 
