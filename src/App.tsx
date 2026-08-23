@@ -9,6 +9,8 @@ import WebDevSection from './components/WebDevSection';
 import DesignUiUxSection from './components/DesignUiUxSection';
 import OurStackSection from './components/OurStackSection';
 import AboutSection from './components/AboutSection';
+import ResumeSection from './components/ResumeSection';
+import ResumeModal from './components/ResumeModal';
 import InteractivePlayground from './components/InteractivePlayground';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -27,6 +29,7 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [isMuted, setIsMutedState] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [hasCompletedIntro, setHasCompletedIntro] = useState(false);
   const [commissionScope, setCommissionScope] = useState<string>('');
   const [activeSectionId, setActiveSectionId] = useState('hero');
@@ -156,6 +159,7 @@ export default function App() {
         isMuted={isMuted}
         setIsMuted={handleSetIsMuted}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        onOpenResume={() => setIsResumeModalOpen(true)}
       />
 
       {/* Main Content Sections */}
@@ -194,13 +198,19 @@ export default function App() {
         {/* [07 // STUDIO ORIGIN] Philosophy & Craft Bento Grid */}
         <AboutSection isDarkMode={isDarkMode} />
 
+        {/* [08 // CURRICULUM VITAE & RESUME] Tayan Patra Official Resume */}
+        <ResumeSection
+          isDarkMode={isDarkMode}
+          onOpenModal={() => setIsResumeModalOpen(true)}
+        />
+
         {/* Scroll-driven Manifesto Text Scrubbing */}
         <ScrollTextReveal isDarkMode={isDarkMode} />
 
-        {/* [08 // SANDBOX] Interactive Tactical Sandbox */}
+        {/* [09 // SANDBOX] Interactive Tactical Sandbox */}
         <InteractivePlayground isDarkMode={isDarkMode} />
 
-        {/* [09 // DISPATCH] Direct Commission & Contact */}
+        {/* [10 // DISPATCH] Direct Commission & Contact */}
         <ContactSection isDarkMode={isDarkMode} prefilledScope={commissionScope} />
       </main>
 
@@ -213,6 +223,13 @@ export default function App() {
 
       {/* Footer */}
       <Footer isDarkMode={isDarkMode} />
+
+      {/* Interactive Resume Modal */}
+      <ResumeModal
+        isOpen={isResumeModalOpen}
+        onClose={() => setIsResumeModalOpen(false)}
+        isDarkMode={isDarkMode}
+      />
 
       {/* Command Palette (⌘K) Modal */}
       <CommandPalette

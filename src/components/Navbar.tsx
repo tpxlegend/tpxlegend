@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { FileText, Download, Sparkles } from 'lucide-react';
 import { playClickSound } from '../utils/audio';
 import { TPXLogo } from './TPXLogo';
 import { updateActiveSectionSeo } from '../utils/seo';
@@ -11,6 +11,7 @@ interface NavbarProps {
   isMuted?: boolean;
   setIsMuted?: (val: boolean) => void;
   onOpenCommandPalette?: () => void;
+  onOpenResume?: () => void;
 }
 
 export const NAV_ITEMS = [
@@ -22,11 +23,12 @@ export const NAV_ITEMS = [
   { id: 'design-uiux', code: '05', label: 'UI/UX DESIGN', shortLabel: 'Design', icon: 'Sparkles' },
   { id: 'our-stack', code: '06', label: 'OUR STACK', shortLabel: 'Our Stack', icon: 'Cpu' },
   { id: 'about', code: '07', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: 'BookOpen' },
-  { id: 'playground', code: '08', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
-  { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
+  { id: 'resume', code: '08', label: 'RESUME & CV', shortLabel: 'Resume', icon: 'FileText' },
+  { id: 'playground', code: '09', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
+  { id: 'contact', code: '10', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
 ];
 
-export default function Navbar({}: NavbarProps) {
+export default function Navbar({ onOpenResume }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -72,6 +74,15 @@ export default function Navbar({}: NavbarProps) {
       } else {
         el.scrollIntoView({ behavior: 'smooth' });
       }
+    }
+  };
+
+  const handleResumeClick = () => {
+    playClickSound();
+    if (onOpenResume) {
+      onOpenResume();
+    } else {
+      scrollToSection('resume');
     }
   };
 
@@ -128,17 +139,18 @@ export default function Navbar({}: NavbarProps) {
           })}
         </div>
 
-        {/* Right Dispatch CTA Button */}
+        {/* Right RESUME CTA Button (Replacing Dispatch Button) */}
         <div className="flex items-center gap-1 sm:gap-2">
           <button
-            id="nav-dispatch-cta-btn"
-            onClick={() => scrollToSection('contact')}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-mono text-[10px] sm:text-xs font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-md shadow-indigo-500/20 border border-indigo-400/30 cursor-pointer transition-all duration-200 active:scale-95 select-none"
+            id="nav-resume-btn"
+            onClick={handleResumeClick}
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl font-mono text-[10px] sm:text-xs font-bold bg-gradient-to-r from-indigo-600 via-cyan-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-md shadow-indigo-500/20 border border-indigo-400/30 cursor-pointer transition-all duration-200 active:scale-95 select-none"
+            title="View & Download Tayan Patra Official Resume"
           >
+            <FileText className="w-3.5 h-3.5 text-cyan-200" />
+            <span className="hidden sm:inline">RESUME</span>
+            <span className="inline sm:hidden font-bold">RESUME</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="hidden sm:inline">INITIATE PROJECT</span>
-            <span className="inline sm:hidden">DISPATCH</span>
-            <ArrowUpRight className="w-3 h-3 text-cyan-200" />
           </button>
         </div>
       </motion.nav>

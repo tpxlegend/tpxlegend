@@ -21,6 +21,7 @@ import {
   Layers,
   Code2,
   Cpu,
+  FileText,
 } from 'lucide-react';
 import { STUDIO_INFO } from '../data/portfolioData';
 import { playClickSound, playPopSound } from '../utils/audio';
@@ -169,6 +170,17 @@ export default function CommandPalette({
     },
 
     // Quick Actions
+    {
+      id: 'act-resume',
+      title: 'View & Download Tayan Patra Official Resume (PDF)',
+      category: 'Actions',
+      icon: <FileText className="w-4 h-4 text-indigo-400" />,
+      action: () => {
+        playPopSound();
+        scrollToSection('resume');
+        onClose();
+      },
+    },
     {
       id: 'act-audio',
       title: `Toggle Sound FX (Currently ${isMuted ? 'Muted' : 'Enabled'})`,
