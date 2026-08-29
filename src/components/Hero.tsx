@@ -1,21 +1,16 @@
-import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowRight,
-  ExternalLink,
-  MapPin,
-  Zap,
   Layers,
   Code2,
   Rocket,
-  Terminal,
   Sparkles,
-  Cpu,
 } from 'lucide-react';
 import { STUDIO_INFO } from '../data/portfolioData';
 import { playClickSound, playPopSound } from '../utils/audio';
-import { ScrambleText, SplitCharReveal, SplitWordReveal, AnimatedCounter } from './TextAnimations';
+import { ScrambleText, AnimatedCounter } from './TextAnimations';
 import { TPXLogo } from './TPXLogo';
+import { useTextScramble } from '../utils/useTextScramble';
 
 interface HeroProps {
   isDarkMode: boolean;
@@ -23,32 +18,42 @@ interface HeroProps {
   onContactClick: () => void;
 }
 
-export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: HeroProps) {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
+export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects, onContactClick: _onContactClick }: HeroProps) {
   const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 500], [1, 0.94]);
-  const heroY = useTransform(scrollY, [0, 500], [0, 80]);
-  const bgGlowY = useTransform(scrollY, [0, 500], [0, -100]);
-  const floater1Y = useTransform(scrollY, [0, 500], [0, -140]);
-  const floater2Y = useTransform(scrollY, [0, 500], [0, 120]);
+  const heroOpacity = useTransform(scrollY, [0, 450], [1, 0]);
+  const heroScale = useTransform(scrollY, [0, 450], [1, 0.96]);
+  const heroY = useTransform(scrollY, [0, 450], [0, 60]);
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 30;
-      const y = (clientY / window.innerHeight - 0.5) * 30;
-      setMousePos({ x, y });
-    };
+  // 1.5s Text Scramble Hook for Hero Main Headline Entrance
+  const {
+    displayText: heroTitle1,
+    isScrambling: isScrambling1,
+    startScramble: reScrambleHero1,
+    containerRef: heroRef1,
+  } = useTextScramble('TP', {
+    duration: 1500,
+    autoStart: true,
+    triggerInView: true,
+    triggerOnHover: true,
+    delay: 150,
+  });
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  const {
+    displayText: heroTitle2,
+    isScrambling: isScrambling2,
+    startScramble: reScrambleHero2,
+    containerRef: heroRef2,
+  } = useTextScramble('x STUDIO', {
+    duration: 1500,
+    autoStart: true,
+    triggerInView: true,
+    triggerOnHover: true,
+    delay: 250,
+  });
 
   const corePillars = [
     { label: 'FULL-STACK WEB APPS', category: 'NEXT.JS 15 & REACT 19' },
-    { label: 'UI/UX DESIGN SYSTEMS', category: 'FIGMA 5.0 & TOKENS' },
+    { label: 'UI/UX DESIGN SYSTEMS', category: 'FIGMA & TOKENS' },
     { label: 'IDEA TO LAUNCH PIPELINE', category: 'PRD TO PRODUCTION' },
     { label: 'REAL-TIME & WEBSOCKETS', category: 'WEBRTC & ZERO LAG' },
     { label: 'SUB-SECOND CORE VITALS', category: '100/100 LIGHTHOUSE' },
@@ -58,127 +63,103 @@ export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: 
     playClickSound();
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      const lenis = (window as any).__lenis;
+      if (lenis) {
+        lenis.scrollTo(el, { offset: -70, duration: 1.1 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
+  };
+
+  const handleHeroTitleClick = () => {
+    playPopSound();
+    reScrambleHero1();
+    reScrambleHero2();
   };
 
   return (
     <section
       id="hero"
-      className="relative min-h-[96vh] flex flex-col justify-center items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
+      className="relative min-h-[92vh] flex flex-col justify-center items-center pt-20 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
     >
-      {/* Background Ambient Glows with Multi-layer Parallax */}
-      <motion.div
-        style={{
-          x: mousePos.x * 0.4,
-          y: mousePos.y * 0.4,
-          translateY: bgGlowY,
-        }}
-        className="absolute inset-0 pointer-events-none -z-10 flex items-center justify-center transition-transform duration-700 ease-out"
-      >
-        <div
-          className={`w-[680px] h-[680px] rounded-full blur-[160px] opacity-35 animate-pulse-slow ${
-            isDarkMode ? 'bg-indigo-600/30' : 'bg-indigo-300/35'
-          }`}
-        />
-        <div
-          className={`absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full blur-[140px] opacity-25 ${
-            isDarkMode ? 'bg-cyan-500/25' : 'bg-cyan-300/30'
-          }`}
-        />
-      </motion.div>
-
-      {/* Floating Web Architecture Badges (Parallax) */}
-      <motion.div
-        style={{ y: floater1Y, x: mousePos.x * -0.6 }}
-        className="hidden lg:flex absolute top-32 left-8 xl:left-16 p-3 rounded-2xl border bg-zinc-950/80 backdrop-blur-md border-zinc-800 text-xs font-mono text-zinc-300 pointer-events-none shadow-xl items-center gap-2.5 z-0"
-      >
-        <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
-          <Code2 className="w-4 h-4" />
-        </div>
-        <div>
-          <div className="font-bold text-white text-[11px]">REACT 19 + NEXT.JS 15</div>
-          <div className="text-[9px] text-zinc-500">Streaming SSR • TypeScript 5.8</div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        style={{ y: floater2Y, x: mousePos.x * 0.6 }}
-        className="hidden lg:flex absolute bottom-36 right-8 xl:right-16 p-3 rounded-2xl border bg-zinc-950/80 backdrop-blur-md border-zinc-800 text-xs font-mono text-zinc-300 pointer-events-none shadow-xl items-center gap-2.5 z-0"
-      >
-        <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-          <Sparkles className="w-4 h-4" />
-        </div>
-        <div>
-          <div className="font-bold text-white text-[11px]">MATHEMATICAL UI/UX</div>
-          <div className="text-[9px] text-zinc-500">Atomic Tokens • Figma 5.0</div>
-        </div>
-      </motion.div>
-
-      {/* Modern Brutalist Blueprint Bounding Container */}
+      {/* Blueprint Container */}
       <motion.div
         style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
-        className="max-w-5xl w-full mx-auto relative z-10 flex flex-col items-center"
+        className="max-w-4xl w-full mx-auto relative z-10 flex flex-col items-center"
       >
         {/* Crosshair markers for Digital Brutalism */}
-        <div className="absolute -top-3 -left-3 text-zinc-600 font-mono text-sm select-none pointer-events-none">+</div>
-        <div className="absolute -top-3 -right-3 text-zinc-600 font-mono text-sm select-none pointer-events-none">+</div>
-        <div className="absolute -bottom-3 -left-3 text-zinc-600 font-mono text-sm select-none pointer-events-none">+</div>
-        <div className="absolute -bottom-3 -right-3 text-zinc-600 font-mono text-sm select-none pointer-events-none">+</div>
+        <div className="absolute -top-2 -left-2 text-zinc-600 font-mono text-xs select-none pointer-events-none">+</div>
+        <div className="absolute -top-2 -right-2 text-zinc-600 font-mono text-xs select-none pointer-events-none">+</div>
+        <div className="absolute -bottom-2 -left-2 text-zinc-600 font-mono text-xs select-none pointer-events-none">+</div>
+        <div className="absolute -bottom-2 -right-2 text-zinc-600 font-mono text-xs select-none pointer-events-none">+</div>
 
-        {/* Official 3D Faceted Logo Emblem */}
+        {/* 3D Logo Emblem */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: -20 }}
+          initial={{ opacity: 0, scale: 0.85, y: -15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-3 sm:mb-5 flex flex-col items-center"
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-2.5 sm:mb-4 flex flex-col items-center"
         >
           <div className="relative group cursor-pointer" onClick={() => playPopSound()}>
-            <TPXLogo size="xl" showText={false} glow={true} animated={true} />
+            <TPXLogo size="lg" showText={false} glow={true} animated={true} />
           </div>
         </motion.div>
 
-        {/* Main Monolithic Headline with SplitChar Animation */}
-        <div className="overflow-hidden py-1 text-center w-full">
+        {/* Monolithic Minimalist Headline with 1.5s Text Scramble Entrance */}
+        <div
+          className="overflow-hidden py-1 text-center w-full cursor-pointer group"
+          onClick={handleHeroTitleClick}
+          title="Click to re-scramble"
+        >
           <h1
-            className={`text-4xl sm:text-7xl md:text-8xl lg:text-[9.5rem] font-black font-heading tracking-tighter leading-none flex flex-wrap justify-center gap-x-2 sm:gap-x-6 select-none break-words ${
+            className={`text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-heading tracking-tight leading-none flex flex-wrap justify-center gap-x-2 sm:gap-x-4 select-none break-words transition-all duration-300 ${
               isDarkMode
                 ? 'text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400'
                 : 'text-zinc-950'
             }`}
           >
-            <SplitCharReveal text="TP" delay={0.15} />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-rose-400">
-              <SplitCharReveal text="x STUDIO" delay={0.25} />
+            <span
+              ref={heroRef1 as any}
+              className={`inline-block ${isScrambling1 ? 'font-mono' : ''}`}
+            >
+              {heroTitle1}
+            </span>
+            <span
+              ref={heroRef2 as any}
+              className={`text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-rose-400 ${
+                isScrambling2 ? 'font-mono' : ''
+              }`}
+            >
+              {heroTitle2}
             </span>
           </h1>
         </div>
 
-        {/* Manifesto & Purpose */}
+        {/* Manifesto & Purpose - Minimalist Sizing */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 sm:mt-6 space-y-2.5 sm:space-y-3.5 max-w-3xl text-center px-2"
+          transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-3 sm:mt-4 space-y-2 max-w-2xl text-center px-2"
         >
           <p
-            className={`text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug ${
+            className={`text-base sm:text-xl md:text-2xl font-bold tracking-tight leading-snug ${
               isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
             }`}
           >
             We forge{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 font-black">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 font-extrabold">
               visionary web architectures
             </span>
-            , magnetic UI/UX systems &{' '}
-            <span className="text-rose-400 font-black underline decoration-rose-500/40 decoration-wavy decoration-2">
+            , magnetic UI/UX systems &amp;{' '}
+            <span className="text-rose-400 font-extrabold underline decoration-rose-500/40 decoration-wavy decoration-1">
               idea-to-scale flagships
-            </span>{' '}
-            that captivate users and disrupt markets.
+            </span>.
           </p>
 
           <p
-            className={`text-xs sm:text-sm md:text-base leading-relaxed font-sans max-w-2xl mx-auto ${
+            className={`text-xs sm:text-sm leading-relaxed font-sans max-w-xl mx-auto ${
               isDarkMode ? 'text-zinc-400' : 'text-zinc-600'
             }`}
           >
@@ -186,56 +167,56 @@ export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: 
           </p>
         </motion.div>
 
-        {/* Core Pillars Strip */}
+        {/* Core Pillars Strip (Mini Pills) */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.65 }}
-          className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl px-2"
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 max-w-3xl px-2"
         >
           {corePillars.map((badge, bIdx) => (
             <div
               key={bIdx}
               id={`tech-badge-${bIdx}`}
-              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl border text-[9px] sm:text-[11px] font-mono transition-all duration-200 hover:scale-105 cursor-default ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-mono transition-all duration-150 ${
                 isDarkMode
                   ? 'bg-zinc-900/80 border-zinc-800 text-zinc-300 hover:border-indigo-500/50 hover:text-white'
                   : 'bg-zinc-100 border-zinc-300 text-zinc-800 hover:border-indigo-400'
               }`}
             >
-              <span className="text-[8px] sm:text-[9px] font-bold text-cyan-400 uppercase">
+              <span className="text-[8px] font-bold text-cyan-400 uppercase">
                 [{badge.category}]
               </span>
-              <span className="font-semibold">{badge.label}</span>
+              <span className="font-medium">{badge.label}</span>
             </div>
           ))}
         </motion.div>
 
-        {/* Action CTAs & Quick Directives */}
+        {/* Action CTAs (Mini Minimal Buttons) */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75 }}
-          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 w-full max-w-xl sm:max-w-none px-2"
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-2 w-full max-w-lg px-2"
         >
           {/* Explore Our Services */}
           <button
             id="hero-services-btn"
             onClick={() => scrollToSection('services')}
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition-all active:scale-95"
+            className="px-4 py-2 rounded-xl font-mono font-bold text-[11px] bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/25 flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
           >
-            <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <Layers className="w-3.5 h-3.5" />
             <span>OUR SERVICES</span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
           {/* Explore Our Projects */}
           <button
             id="hero-projects-btn"
             onClick={() => scrollToSection('projects')}
-            className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs bg-cyan-600 hover:bg-cyan-500 text-white shadow-xl shadow-cyan-600/30 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition-all active:scale-95"
+            className="px-4 py-2 rounded-xl font-mono font-bold text-[11px] bg-cyan-600 hover:bg-cyan-500 text-white shadow-md shadow-cyan-600/25 flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
           >
-            <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <Code2 className="w-3.5 h-3.5" />
             <span>OUR PROJECTS</span>
           </button>
 
@@ -243,36 +224,36 @@ export default function Hero({ isDarkMode, onExploreProjects, onContactClick }: 
           <button
             id="hero-idea-launch-btn"
             onClick={() => scrollToSection('idea-to-launch')}
-            className="w-full sm:w-auto px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-xl font-mono font-bold text-[11px] sm:text-xs bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition-all active:scale-95"
+            className="px-4 py-2 rounded-xl font-mono font-bold text-[11px] bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/20 flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
           >
-            <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <Rocket className="w-3.5 h-3.5" />
             <span>IDEA TO LAUNCH</span>
           </button>
         </motion.div>
 
-        {/* Live Studio Stats Strip with Animated Counters */}
+        {/* Live Studio Stats Strip (Compact Minimal Grid) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.95 }}
-          className="mt-10 sm:mt-14 w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 font-mono px-2"
+          transition={{ duration: 0.6, delay: 0.75 }}
+          className="mt-8 sm:mt-10 w-full grid grid-cols-2 md:grid-cols-4 gap-2 font-mono px-2"
         >
           {STUDIO_INFO.stats.map((stat, sIdx) => (
             <div
               key={sIdx}
-              className={`p-3 sm:p-4 rounded-2xl border text-center transition-all hover:scale-[1.02] ${
+              className={`p-2.5 sm:p-3 rounded-xl border text-center transition-all ${
                 isDarkMode
                   ? 'bg-zinc-950/60 border-zinc-800/80 hover:border-zinc-700'
-                  : 'bg-white/80 border-zinc-200 hover:border-zinc-300 shadow-sm'
+                  : 'bg-white/80 border-zinc-200 hover:border-zinc-300 shadow-xs'
               }`}
             >
-              <div className="text-xl sm:text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400">
-                <AnimatedCounter value={stat.value} duration={1.8} />
+              <div className="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400">
+                <AnimatedCounter value={stat.value} duration={1.5} />
               </div>
-              <div className="text-[10px] sm:text-xs font-bold text-zinc-300 mt-0.5 sm:mt-1 uppercase tracking-wider">
+              <div className="text-[10px] font-bold text-zinc-300 mt-0.5 uppercase tracking-wider">
                 <ScrambleText text={stat.label} />
               </div>
-              <div className="text-[9px] sm:text-[10px] text-zinc-500 mt-0.5 truncate">{stat.detail}</div>
+              <div className="text-[9px] text-zinc-500 mt-0.5 truncate">{stat.detail}</div>
             </div>
           ))}
         </motion.div>

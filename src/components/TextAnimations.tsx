@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
-
-// Character pool for matrix / cyber decryption effect
-const GLYPHS = '01#$_<>/[]{}*&^~+=!?:;%@TPX';
+import { useTextScramble, SCRAMBLE_GLYPHS } from '../utils/useTextScramble';
 
 interface ScrambleTextProps {
   text: string;
@@ -12,6 +10,7 @@ interface ScrambleTextProps {
   triggerInView?: boolean;
   speed?: number;
   duration?: number;
+  delay?: number;
 }
 
 export function ScrambleText({
@@ -20,61 +19,70 @@ export function ScrambleText({
   as = 'span',
   triggerOnHover = true,
   triggerInView = true,
-  speed = 25,
-  duration = 800,
+  speed = 28,
+  duration = 1500, // 1.5 seconds default
+  delay = 0,
 }: ScrambleTextProps) {
-  const [displayText, setDisplayText] = useState(text);
-  const [isScrambling, setIsScrambling] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const intervalRef = useRef<any>(null);
-
-  const startScramble = () => {
-    if (isScrambling) return;
-    setIsScrambling(true);
-
-    const length = text.length;
-    let iteration = 0;
-    const maxIterations = Math.max(12, Math.floor(duration / speed));
-
-    clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => {
-      setDisplayText(
-        text
-          .split('')
-          .map((char, index) => {
-            if (char === ' ') return ' ';
-            if (index < (iteration / maxIterations) * length) {
-              return text[index];
-            }
-            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          })
-          .join('')
-      );
-
-      iteration += 1;
-      if (iteration > maxIterations) {
-        clearInterval(intervalRef.current);
-        setDisplayText(text);
-        setIsScrambling(false);
-      }
-    }, speed);
-  };
-
-  useEffect(() => {
-    if (triggerInView && inView) {
-      startScramble();
-    }
-    return () => clearInterval(intervalRef.current);
-  }, [inView, text]);
+  const { displayText, startScramble, containerRef } = useTextScramble(text, {
+    duration,
+    speed,
+    triggerInView,
+    triggerOnHover,
+    delay,
+  });
 
   const Tag = as;
 
   return (
     <Tag
-      ref={ref as any}
+      ref={containerRef as any}
       onMouseEnter={triggerOnHover ? startScramble : undefined}
       className={`inline-block font-mono cursor-default transition-colors ${className}`}
+    >
+      {displayText}
+    </Tag>
+  );
+}
+
+interface ScrambleHeadingProps {
+  text: string;
+  className?: string;
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'span' | 'div';
+  duration?: number;
+  delay?: number;
+  triggerInView?: boolean;
+  triggerOnHover?: boolean;
+}
+
+/**
+ * Headline component that executes a 1.5s matrix text scramble
+ * upon entering the viewport or mounting.
+ */
+export function ScrambleHeading({
+  text,
+  className = '',
+  as = 'h2',
+  duration = 1500, // 1.5 seconds entrance sequence
+  delay = 0,
+  triggerInView = true,
+  triggerOnHover = true,
+}: ScrambleHeadingProps) {
+  const { displayText, isScrambling, startScramble, containerRef } = useTextScramble(text, {
+    duration,
+    delay,
+    triggerInView,
+    triggerOnHover,
+  });
+
+  const Tag = as;
+
+  return (
+    <Tag
+      ref={containerRef as any}
+      onClick={startScramble}
+      className={`inline-block select-none transition-all duration-200 ${
+        isScrambling ? 'tracking-wider font-mono opacity-95' : ''
+      } ${className}`}
     >
       {displayText}
     </Tag>
@@ -245,39 +253,48 @@ export function KineticHeading({
     rose: 'bg-rose-500/10 border-rose-500/30 text-rose-400',
   };
 
+  const { displayText: titleDisplay, isScrambling, startScramble, containerRef } = useTextScramble(title, {
+    duration: 1500, // 1.5s reveal as requested
+    triggerInView: true,
+    triggerOnHover: true,
+    delay: 100,
+  });
+
   return (
-    <div className={`flex flex-col ${center ? 'items-center text-center' : 'items-start text-left'} mb-14`}>
+    <div className={`flex flex-col ${center ? 'items-center text-center' : 'items-start text-left'} mb-8 sm:mb-10`}>
       {/* Badge with animated scan dot */}
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
-        className={`inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-mono font-bold border mb-3.5 shadow-sm ${colorMap[badgeColor]}`}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.4 }}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono font-bold border mb-2 shadow-xs ${colorMap[badgeColor]}`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping" />
+        <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
         <span>
-          {badgeCode} // <ScrambleText text={badgeLabel} />
+          {badgeCode} // <ScrambleText text={badgeLabel} duration={1500} />
         </span>
       </motion.div>
 
-      {/* Main Title with kinetic reveal & gradient highlight */}
+      {/* Main Title with 1.5s Text Scramble Entrance Sequence */}
       <motion.h2
-        initial={{ opacity: 0, y: 25 }}
+        ref={containerRef as any}
+        initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className={`text-3xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight uppercase ${
-          isDarkMode ? 'text-white' : 'text-zinc-950'
-        }`}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        onClick={startScramble}
+        className={`text-2xl sm:text-3xl lg:text-4xl font-black font-heading tracking-tight uppercase cursor-pointer select-none transition-colors ${
+          isDarkMode ? 'text-white hover:text-indigo-200' : 'text-zinc-950 hover:text-indigo-900'
+        } ${isScrambling ? 'font-mono' : ''}`}
       >
-        <SplitCharReveal text={title} delay={0.1} />
+        {titleDisplay}
       </motion.h2>
 
       {/* Subtitle with word reveal */}
       {subtitle && (
-        <p className="mt-3.5 text-sm sm:text-base text-zinc-400 max-w-2xl font-sans leading-relaxed">
-          <SplitWordReveal text={subtitle} delay={0.2} />
+        <p className="mt-2 text-xs sm:text-sm text-zinc-400 max-w-2xl font-sans leading-relaxed">
+          <SplitWordReveal text={subtitle} delay={0.15} />
         </p>
       )}
     </div>

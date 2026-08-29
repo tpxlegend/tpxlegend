@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { playClickSound, playPopSound, playSuccessSound } from '../utils/audio';
 import { downloadTayanPatraResumePDF } from '../utils/generateResumePdf';
+import { ScrambleText } from './TextAnimations';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -158,10 +159,10 @@ export default function ResumeModal({ isOpen, onClose, isDarkMode = true }: Resu
               <span>OFFICIAL RESUME DOSSIER</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black font-heading text-white">
-              {RESUME_DATA.name}
+              <ScrambleText text={RESUME_DATA.name} duration={1500} />
             </h2>
             <p className="text-xs sm:text-sm font-mono font-bold text-cyan-400">
-              {RESUME_DATA.title}
+              <ScrambleText text={RESUME_DATA.title} duration={1500} delay={200} />
             </p>
           </div>
 

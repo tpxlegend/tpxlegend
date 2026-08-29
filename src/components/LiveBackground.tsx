@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface LiveBackgroundProps {
   isDarkMode: boolean;
@@ -9,38 +9,37 @@ interface Particle {
   y: number;
   vx: number;
   vy: number;
-  size: number;
   baseSize: number;
+  size: number;
   color: string;
   alpha: number;
-  pulseSpeed: number;
-  pulseVal: number;
-  isCube: boolean;
+  baseAlpha: number;
+  isDiamond: boolean;
   angle: number;
   rotSpeed: number;
+  pulsePhase: number;
 }
 
-interface GlowingOrb {
+interface InteractiveRipple {
   x: number;
   y: number;
   radius: number;
+  maxRadius: number;
+  alpha: number;
   color: string;
-  vx: number;
-  vy: number;
-  targetX: number;
-  targetY: number;
-  phase: number;
 }
 
 export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
+  const mouseRef = useRef<{ x: number; y: number; targetX: number; targetY: number; active: boolean }>({
     x: -1000,
     y: -1000,
+    targetX: -1000,
+    targetY: -1000,
     active: false,
   });
-  const [bgMode, setBgMode] = useState<'cyber-mesh' | 'aurora' | 'deep-space'>('cyber-mesh');
-  const [isControlsVisible, setIsControlsVisible] = useState(false);
+
+  const ripplesRef = useRef<InteractiveRipple[]>([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -53,10 +52,9 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // High DPI Canvas Scaling
     const handleResize = () => {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
@@ -69,114 +67,87 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
 
     // Color palettes
     const darkPalette = [
-      '#00F0FF', // Electric Cyan
-      '#FF2E93', // Neon Magenta
-      '#818CF8', // Indigo
-      '#00D2FF', // Deep Sky Cyan
-      '#C084FC', // Purple
-      '#38BDF8', // Light Blue
-    ];
-
-    const lightPalette = [
-      '#0284C7', // Sky Blue
       '#6366F1', // Indigo
+      '#00F0FF', // Cyan
+      '#A855F7', // Purple
       '#EC4899', // Pink
-      '#0D9488', // Teal
-      '#8B5CF6', // Purple
+      '#38BDF8', // Sky
     ];
-
+    const lightPalette = [
+      '#4F46E5', // Deep Indigo
+      '#0284C7', // Sky Blue
+      '#7C3AED', // Violet
+      '#059669', // Emerald
+      '#D946EF', // Fuchsia
+    ];
     const palette = isDarkMode ? darkPalette : lightPalette;
 
     let particles: Particle[] = [];
-    const particleCount = Math.floor(Math.min(Math.max((width * height) / 18000, 35), 85));
-
-    // Aurora Orbs
-    const orbs: GlowingOrb[] = [
-      {
-        x: width * 0.25,
-        y: height * 0.3,
-        radius: Math.min(width, height) * 0.35,
-        color: isDarkMode ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.06)',
-        vx: 0.3,
-        vy: 0.2,
-        targetX: width * 0.3,
-        targetY: height * 0.4,
-        phase: 0,
-      },
-      {
-        x: width * 0.75,
-        y: height * 0.6,
-        radius: Math.min(width, height) * 0.4,
-        color: isDarkMode ? 'rgba(0, 240, 255, 0.08)' : 'rgba(6, 182, 212, 0.05)',
-        vx: -0.25,
-        vy: 0.15,
-        targetX: width * 0.7,
-        targetY: height * 0.5,
-        phase: Math.PI / 2,
-      },
-      {
-        x: width * 0.5,
-        y: height * 0.8,
-        radius: Math.min(width, height) * 0.38,
-        color: isDarkMode ? 'rgba(255, 46, 147, 0.07)' : 'rgba(236, 72, 153, 0.04)',
-        vx: 0.15,
-        vy: -0.3,
-        targetX: width * 0.55,
-        targetY: height * 0.7,
-        phase: Math.PI,
-      },
-    ];
+    const count = Math.floor(Math.min(Math.max((width * height) / 32000, 24), 48));
 
     const initParticles = () => {
       particles = [];
-      for (let i = 0; i < particleCount; i++) {
-        const baseSize = Math.random() * 2.5 + 1.2;
-        const isCube = Math.random() > 0.65;
+      for (let i = 0; i < count; i++) {
+        const baseSize = Math.random() * 2 + 1;
+        const isDiamond = Math.random() > 0.65;
+        const baseAlpha = Math.random() * 0.4 + 0.2;
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.65,
-          vy: (Math.random() - 0.5) * 0.65,
-          size: baseSize,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
           baseSize,
+          size: baseSize,
           color: palette[Math.floor(Math.random() * palette.length)],
-          alpha: Math.random() * 0.5 + 0.2,
-          pulseSpeed: Math.random() * 0.03 + 0.01,
-          pulseVal: Math.random() * Math.PI * 2,
-          isCube,
+          alpha: baseAlpha,
+          baseAlpha,
+          isDiamond,
           angle: Math.random() * Math.PI * 2,
           rotSpeed: (Math.random() - 0.5) * 0.02,
+          pulsePhase: Math.random() * Math.PI * 2,
         });
       }
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    // Mouse Tracking with smooth fade out
+    let lastMove = 0;
     const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current.x = e.clientX;
-      mouseRef.current.y = e.clientY;
+      const now = performance.now();
+      if (now - lastMove < 14) return;
+      lastMove = now;
+      mouseRef.current.targetX = e.clientX;
+      mouseRef.current.targetY = e.clientY;
       mouseRef.current.active = true;
     };
 
     const handleMouseLeave = () => {
       mouseRef.current.active = false;
-      mouseRef.current.x = -1000;
-      mouseRef.current.y = -1000;
+      mouseRef.current.targetX = -1000;
+      mouseRef.current.targetY = -1000;
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      // Add dynamic cosmic ripple on click
+      ripplesRef.current.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 4,
+        maxRadius: 180,
+        alpha: 0.6,
+        color: isDarkMode ? '#00F0FF' : '#6366F1',
+      });
+      if (ripplesRef.current.length > 5) {
+        ripplesRef.current.shift();
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    window.addEventListener('click', handleClick, { passive: true });
 
-    // Scanline & Laser Sweep coordinate
-    let scanlineY = 0;
-    const scanlineSpeed = 1.2;
-
-    // Render Loop
-    let time = 0;
     let isRunning = true;
-
     const onVisibilityChange = () => {
       if (document.hidden) {
         isRunning = false;
@@ -187,60 +158,43 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    const connectionDist = 125;
+    const connectionDistSq = connectionDist * connectionDist;
+    let time = 0;
+
     const render = () => {
       if (!isRunning) return;
-      time += 0.015;
+      time += 0.016;
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Draw Aurora Fluid Glowing Orbs
-      orbs.forEach((orb) => {
-        orb.phase += 0.008;
-        const currentX = orb.x + Math.sin(orb.phase) * 60;
-        const currentY = orb.y + Math.cos(orb.phase * 0.8) * 45;
+      // Smooth mouse position lerp
+      const mouse = mouseRef.current;
+      mouse.x += (mouse.targetX - mouse.x) * 0.1;
+      mouse.y += (mouse.targetY - mouse.y) * 0.1;
 
-        const gradient = ctx.createRadialGradient(
-          currentX,
-          currentY,
-          0,
-          currentX,
-          currentY,
-          orb.radius
-        );
-        gradient.addColorStop(0, orb.color);
-        gradient.addColorStop(1, 'rgba(0,0,0,0)');
+      // 1. Draw Expanding Click Ripples
+      for (let r = ripplesRef.current.length - 1; r >= 0; r--) {
+        const ripple = ripplesRef.current[r];
+        ripple.radius += 2.5;
+        ripple.alpha = (1 - ripple.radius / ripple.maxRadius) * 0.45;
 
-        ctx.fillStyle = gradient;
+        if (ripple.radius >= ripple.maxRadius || ripple.alpha <= 0) {
+          ripplesRef.current.splice(r, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.strokeStyle = ripple.color;
+        ctx.globalAlpha = Math.max(0, ripple.alpha);
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(currentX, currentY, orb.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // 2. Draw Subtle Cyber Scan Laser
-      scanlineY = (scanlineY + scanlineSpeed) % (height + 200);
-      if (scanlineY < height) {
-        const scanGrad = ctx.createLinearGradient(0, scanlineY - 60, 0, scanlineY + 60);
-        const scanColor = isDarkMode ? 'rgba(0, 240, 255, ' : 'rgba(2, 132, 199, ';
-        scanGrad.addColorStop(0, `${scanColor}0)`);
-        scanGrad.addColorStop(0.5, `${scanColor}0.025)`);
-        scanGrad.addColorStop(1, `${scanColor}0)`);
-
-        ctx.fillStyle = scanGrad;
-        ctx.fillRect(0, scanlineY - 60, width, 120);
-
-        // Thin central beam
-        ctx.strokeStyle = `${scanColor}0.07)`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, scanlineY);
-        ctx.lineTo(width, scanlineY);
+        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.restore();
       }
 
-      // 3. Connect Particles with Proximity Energy Lines
-      const connectionDist = Math.min(width, height) > 768 ? 140 : 95;
-      const connectionDistSq = connectionDist * connectionDist;
-
+      // 2. Draw Constellation Filament Strands
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -248,13 +202,21 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
           const distSq = dx * dx + dy * dy;
 
           if (distSq < connectionDistSq) {
-            const dist = Math.sqrt(distSq);
-            const lineAlpha = (1 - dist / connectionDist) * (isDarkMode ? 0.16 : 0.1);
+            const factor = 1 - distSq / connectionDistSq;
+            const lineAlpha = factor * (isDarkMode ? 0.14 : 0.08);
+            
+            // Gradient filament
+            const grad = ctx.createLinearGradient(
+              particles[i].x,
+              particles[i].y,
+              particles[j].x,
+              particles[j].y
+            );
+            grad.addColorStop(0, isDarkMode ? `rgba(99, 102, 241, ${lineAlpha})` : `rgba(79, 70, 229, ${lineAlpha})`);
+            grad.addColorStop(1, isDarkMode ? `rgba(6, 182, 212, ${lineAlpha})` : `rgba(2, 132, 199, ${lineAlpha})`);
 
-            ctx.strokeStyle = isDarkMode
-              ? `rgba(0, 210, 255, ${lineAlpha})`
-              : `rgba(99, 102, 241, ${lineAlpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 0.8 * factor + 0.2;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -263,79 +225,84 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
         }
       }
 
-      // 4. Update & Draw Particles (Dots & Voxel Mini-Cubes)
-      const mouse = mouseRef.current;
-      const mouseInfluenceRadius = 160;
+      // 3. Mouse Interactive Filaments (attach strands to cursor when active)
+      if (mouse.active) {
+        const mouseRadius = 140;
+        const mouseRadiusSq = mouseRadius * mouseRadius;
 
-      particles.forEach((p) => {
-        p.pulseVal += p.pulseSpeed;
-        const dynamicAlpha = p.alpha + Math.sin(p.pulseVal) * 0.15;
-        p.angle += p.rotSpeed;
-
-        // Mouse Repulsion & Magnetic Swirl
-        if (mouse.active) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
           const mdx = p.x - mouse.x;
           const mdy = p.y - mouse.y;
-          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+          const mDistSq = mdx * mdx + mdy * mdy;
 
-          if (mDist < mouseInfluenceRadius && mDist > 0) {
-            const force = (1 - mDist / mouseInfluenceRadius) * 2.2;
-            p.x += (mdx / mDist) * force;
-            p.y += (mdy / mDist) * force;
-
-            // Draw reactive mouse line to nearby particles
-            const mouseLineAlpha = (1 - mDist / mouseInfluenceRadius) * (isDarkMode ? 0.28 : 0.18);
-            ctx.strokeStyle = `rgba(255, 46, 147, ${mouseLineAlpha})`;
+          if (mDistSq < mouseRadiusSq && mDistSq > 0) {
+            const mDist = Math.sqrt(mDistSq);
+            const mFactor = 1 - mDist / mouseRadius;
+            
+            // Draw interactive filament to cursor
+            ctx.save();
+            ctx.strokeStyle = isDarkMode
+              ? `rgba(0, 240, 255, ${mFactor * 0.22})`
+              : `rgba(99, 102, 241, ${mFactor * 0.16})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(mouse.x, mouse.y);
-            ctx.lineTo(p.x, p.y);
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
             ctx.stroke();
+            ctx.restore();
+
+            // Gentle orbital/repulsion physics
+            const force = mFactor * 1.8;
+            p.x += (mdx / mDist) * force;
+            p.y += (mdy / mDist) * force;
           }
         }
+      }
 
-        // Standard Movement
+      // 4. Update & Draw Particles / Diamonds
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.angle += p.rotSpeed;
+        p.pulsePhase += 0.03;
+        
+        // Gentle breathing size
+        const sizePulse = Math.sin(p.pulsePhase) * 0.4;
+        p.size = Math.max(0.5, p.baseSize + sizePulse);
+        p.alpha = Math.max(0.1, p.baseAlpha + Math.sin(p.pulsePhase * 0.8) * 0.1);
+
         p.x += p.vx;
         p.y += p.vy;
 
-        // Wrap around boundaries smoothly
-        if (p.x < -20) p.x = width + 20;
-        if (p.x > width + 20) p.x = -20;
-        if (p.y < -20) p.y = height + 20;
-        if (p.y > height + 20) p.y = -20;
+        // Screen wrap
+        if (p.x < -15) p.x = width + 15;
+        if (p.x > width + 15) p.x = -15;
+        if (p.y < -15) p.y = height + 15;
+        if (p.y > height + 15) p.y = -15;
 
         ctx.save();
-        ctx.globalAlpha = Math.max(0.05, Math.min(1, dynamicAlpha));
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
 
-        if (p.isCube) {
-          // Voxel Pixel Cube (TP x STUDIO Identity)
+        if (p.isDiamond) {
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
-          ctx.fillStyle = p.color;
-          const cubeSize = p.size * 2.2;
-          ctx.fillRect(-cubeSize / 2, -cubeSize / 2, cubeSize, cubeSize);
-
-          // Subtle glowing border
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.lineWidth = 0.5;
-          ctx.strokeRect(-cubeSize / 2, -cubeSize / 2, cubeSize, cubeSize);
+          const dSize = p.size * 1.8;
+          ctx.beginPath();
+          ctx.moveTo(0, -dSize);
+          ctx.lineTo(dSize, 0);
+          ctx.lineTo(0, dSize);
+          ctx.lineTo(-dSize, 0);
+          ctx.closePath();
+          ctx.fill();
         } else {
-          // Circular Energy Node
-          ctx.fillStyle = p.color;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Particle outer atmospheric halo
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = dynamicAlpha * 0.25;
           ctx.fill();
         }
 
         ctx.restore();
-      });
+      }
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -347,9 +314,10 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('click', handleClick);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [isDarkMode, bgMode]);
+  }, [isDarkMode]);
 
   return (
     <div
@@ -357,28 +325,33 @@ export const LiveBackground: React.FC<LiveBackgroundProps> = ({ isDarkMode }) =>
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* HTML5 Dynamic Particle & Cyber Aurora Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full block"
+      {/* Dynamic Animated Ambient Aurora Orbs */}
+      <div
+        className={`absolute -top-32 -left-32 w-[550px] h-[550px] rounded-full blur-[140px] pointer-events-none animate-pulse-slow transition-opacity duration-1000 ${
+          isDarkMode ? 'bg-indigo-600/25' : 'bg-indigo-300/30'
+        }`}
+      />
+      <div
+        className={`absolute top-1/3 -right-32 w-[500px] h-[500px] rounded-full blur-[160px] pointer-events-none animate-pulse-slow transition-opacity duration-1000 delay-1000 ${
+          isDarkMode ? 'bg-cyan-500/20' : 'bg-cyan-300/25'
+        }`}
+      />
+      <div
+        className={`absolute -bottom-32 left-1/4 w-[600px] h-[600px] rounded-full blur-[150px] pointer-events-none animate-pulse-slow transition-opacity duration-1000 delay-700 ${
+          isDarkMode ? 'bg-purple-600/20' : 'bg-purple-300/25'
+        }`}
       />
 
-      {/* Cyberpunk Grid Crosshair Overlay */}
+      {/* Interactive Constellation & Quantum Particle Canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
+
+      {/* Subtle Digital Blueprint Horizon Grid Overlay */}
       <div
-        className={`absolute inset-0 opacity-[0.035] pointer-events-none ${
+        className={`absolute inset-0 opacity-[0.03] pointer-events-none ${
           isDarkMode
             ? 'bg-[radial-gradient(#00F0FF_1px,transparent_1px)]'
-            : 'bg-[radial-gradient(#0284C7_1px,transparent_1px)]'
+            : 'bg-[radial-gradient(#4F46E5_1px,transparent_1px)]'
         } [background-size:40px_40px]`}
-      />
-
-      {/* Subtle Vignette Edge Shading */}
-      <div
-        className={`absolute inset-0 pointer-events-none ${
-          isDarkMode
-            ? 'bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(9,9,11,0.65)_100%)]'
-            : 'bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(244,244,245,0.5)_100%)]'
-        }`}
       />
     </div>
   );

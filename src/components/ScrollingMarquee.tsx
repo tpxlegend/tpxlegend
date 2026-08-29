@@ -1,13 +1,4 @@
-import React, { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-  useAnimationFrame,
-  useMotionValue,
-} from 'motion/react';
+import React from 'react';
 import { Sparkles, Zap, Code, Terminal, Layers, Cpu, Globe, Rocket, Palette, CheckCircle2 } from 'lucide-react';
 
 interface ScrollingMarqueeProps {
@@ -16,90 +7,74 @@ interface ScrollingMarqueeProps {
 
 interface MarqueeRowProps {
   items: Array<{ text: string; icon: React.ReactNode }>;
-  baseVelocity: number;
+  direction: 'left' | 'right';
   isDarkMode: boolean;
 }
 
-function MarqueeRow({ items, baseVelocity = 2, isDarkMode }: MarqueeRowProps) {
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    damping: 50,
-    stiffness: 400,
-  });
-
-  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 5], {
-    clamp: false,
-  });
-
-  // Calculate wrap range
-  const x = useTransform(baseX, (v) => `${(v % 50) - 50}%`);
-
-  const directionFactor = useRef<number>(1);
-  useAnimationFrame((t, delta) => {
-    let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
-
-    // Speed up with scroll velocity
-    if (velocityFactor.get() < 0) {
-      directionFactor.current = -1;
-    } else if (velocityFactor.get() > 0) {
-      directionFactor.current = 1;
-    }
-
-    moveBy += directionFactor.current * moveBy * velocityFactor.get();
-    baseX.set(baseX.get() + moveBy);
-  });
+function MarqueeRow({ items, direction, isDarkMode }: MarqueeRowProps) {
+  const repeated = [...items, ...items];
 
   return (
-    <div className="flex overflow-hidden whitespace-nowrap select-none py-2.5">
-      <motion.div className="flex gap-6 items-center flex-nowrap" style={{ x }}>
-        {[...items, ...items, ...items, ...items].map((item, idx) => (
+    <div className="flex overflow-hidden whitespace-nowrap select-none py-1.5 w-full">
+      <div className={direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'}>
+        {repeated.map((item, idx) => (
           <div
             key={idx}
-            className={`inline-flex items-center gap-3 px-5 py-2 rounded-full border text-xs sm:text-sm font-mono font-medium transition-all ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 mx-1.5 rounded-full border text-[11px] font-mono font-medium transition-all ${
               isDarkMode
-                ? 'bg-zinc-950/70 border-zinc-800/80 text-zinc-300 hover:border-indigo-500/50 hover:text-white'
-                : 'bg-white/80 border-zinc-200 text-zinc-700 hover:border-indigo-400 hover:text-zinc-900'
+                ? 'bg-zinc-950/80 border-zinc-800/80 text-zinc-300 hover:border-indigo-500/50 hover:text-white'
+                : 'bg-white/90 border-zinc-200 text-zinc-700 hover:border-indigo-400 hover:text-zinc-900 shadow-xs'
             }`}
           >
-            <span className="text-indigo-400">{item.icon}</span>
+            <span className="text-indigo-400 shrink-0">{item.icon}</span>
             <span>{item.text}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500/50 ml-1" />
+            <span className="w-1 h-1 rounded-full bg-indigo-500/50 ml-0.5" />
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 export default function ScrollingMarquee({ isDarkMode }: ScrollingMarqueeProps) {
   const row1 = [
-    { text: 'TP x STUDIO // WEB DEV & UI/UX LAB', icon: <Rocket className="w-3.5 h-3.5 text-indigo-400" /> },
-    { text: 'NEXT.JS 15 & REACT 19 STREAMING', icon: <Code className="w-3.5 h-3.5 text-cyan-400" /> },
-    { text: 'FIGMA 5.0 ATOMIC DESIGN TOKENS', icon: <Palette className="w-3.5 h-3.5 text-rose-400" /> },
-    { text: 'IDEA TO LAUNCH INCUBATION PIPELINE', icon: <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> },
-    { text: 'STRICT TYPESCRIPT 5.8 (ZERO ANY)', icon: <Terminal className="w-3.5 h-3.5 text-amber-400" /> },
-    { text: '100/100 LIGHTHOUSE CORE WEB VITALS', icon: <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> },
+    { text: 'TP x STUDIO // LAB', icon: <Rocket className="w-3 h-3 text-indigo-400" /> },
+    { text: 'NEXT.JS 15 & REACT 19', icon: <Code className="w-3 h-3 text-cyan-400" /> },
+    { text: 'FIGMA ATOMIC DESIGN', icon: <Palette className="w-3 h-3 text-rose-400" /> },
+    { text: 'IDEA TO LAUNCH PIPELINE', icon: <Sparkles className="w-3 h-3 text-emerald-400" /> },
+    { text: 'STRICT TYPESCRIPT 5.8', icon: <Terminal className="w-3 h-3 text-amber-400" /> },
+    { text: '100/100 CORE WEB VITALS', icon: <CheckCircle2 className="w-3 h-3 text-sky-400" /> },
   ];
 
   const row2 = [
-    { text: 'SUB-FRAME SPRING MOTION (60FPS)', icon: <Zap className="w-3.5 h-3.5 text-emerald-400" /> },
-    { text: 'TPXSTUDIO.VERCEL.APP', icon: <Globe className="w-3.5 h-3.5 text-indigo-400" /> },
-    { text: 'REAL-TIME WEBSOCKETS & WEBRTC P2P', icon: <Cpu className="w-3.5 h-3.5 text-cyan-400" /> },
-    { text: 'RESPONSIVE VIEWPORT BREAKPOINTS', icon: <Layers className="w-3.5 h-3.5 text-amber-400" /> },
-    { text: 'POSTGRESQL & PRISMA EDGE SCHEMA', icon: <Terminal className="w-3.5 h-3.5 text-purple-400" /> },
+    { text: 'SUB-FRAME SPRING MOTION (60FPS)', icon: <Zap className="w-3 h-3 text-emerald-400" /> },
+    { text: 'TPXSTUDIO.VERCEL.APP', icon: <Globe className="w-3 h-3 text-indigo-400" /> },
+    { text: 'REAL-TIME WEBSOCKETS & WEBRTC', icon: <Cpu className="w-3 h-3 text-cyan-400" /> },
+    { text: 'RESPONSIVE VIEWPORT BREAKPOINTS', icon: <Layers className="w-3 h-3 text-amber-400" /> },
+    { text: 'POSTGRESQL & PRISMA EDGE SCHEMA', icon: <Terminal className="w-3 h-3 text-purple-400" /> },
   ];
 
   return (
-    <div className="py-12 relative overflow-hidden border-y border-zinc-800/40 select-none">
+    <div className="py-6 relative overflow-hidden border-y border-zinc-800/40 select-none">
       {/* Side Fade Mask Gradients */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-r from-[#09090b] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-l from-[#09090b] to-transparent z-10 pointer-events-none" />
+      <div
+        className={`absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10 pointer-events-none ${
+          isDarkMode
+            ? 'bg-gradient-to-r from-[#050508] to-transparent'
+            : 'bg-gradient-to-r from-zinc-50 to-transparent'
+        }`}
+      />
+      <div
+        className={`absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10 pointer-events-none ${
+          isDarkMode
+            ? 'bg-gradient-to-l from-[#050508] to-transparent'
+            : 'bg-gradient-to-l from-zinc-50 to-transparent'
+        }`}
+      />
 
-      <div className="flex flex-col gap-2">
-        <MarqueeRow items={row1} baseVelocity={-1.8} isDarkMode={isDarkMode} />
-        <MarqueeRow items={row2} baseVelocity={1.8} isDarkMode={isDarkMode} />
+      <div className="flex flex-col gap-1.5">
+        <MarqueeRow items={row1} direction="left" isDarkMode={isDarkMode} />
+        <MarqueeRow items={row2} direction="right" isDarkMode={isDarkMode} />
       </div>
     </div>
   );
