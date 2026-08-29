@@ -18,13 +18,14 @@ export const NAV_ITEMS = [
   { id: 'hero', code: '00', label: 'OVERVIEW', shortLabel: 'Overview', icon: 'Home' },
   { id: 'services', code: '01', label: 'OUR SERVICES', shortLabel: 'Services', icon: 'Layers' },
   { id: 'projects', code: '02', label: 'OUR PROJECTS', shortLabel: 'Projects', icon: 'Code2' },
-  { id: 'idea-to-launch', code: '03', label: 'IDEA TO LAUNCH', shortLabel: 'Launch', icon: 'Rocket' },
-  { id: 'web-development', code: '04', label: 'WEB DEV', shortLabel: 'Web Dev', icon: 'Terminal' },
-  { id: 'design-uiux', code: '05', label: 'UI/UX DESIGN', shortLabel: 'Design', icon: 'Sparkles' },
-  { id: 'our-stack', code: '06', label: 'OUR STACK', shortLabel: 'Our Stack', icon: 'Cpu' },
-  { id: 'about', code: '07', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: 'BookOpen' },
-  { id: 'playground', code: '08', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
-  { id: 'contact', code: '09', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
+  { id: 'sample-preview', code: '03', label: 'SAMPLE PREVIEWS', shortLabel: 'Previews', icon: 'Monitor' },
+  { id: 'idea-to-launch', code: '04', label: 'IDEA TO LAUNCH', shortLabel: 'Launch', icon: 'Rocket' },
+  { id: 'web-development', code: '05', label: 'WEB DEV', shortLabel: 'Web Dev', icon: 'Terminal' },
+  { id: 'design-uiux', code: '06', label: 'UI/UX DESIGN', shortLabel: 'Design', icon: 'Sparkles' },
+  { id: 'our-stack', code: '07', label: 'OUR STACK', shortLabel: 'Our Stack', icon: 'Cpu' },
+  { id: 'about', code: '08', label: 'STUDIO ORIGIN', shortLabel: 'Origin', icon: 'BookOpen' },
+  { id: 'playground', code: '09', label: 'SANDBOX', shortLabel: 'Sandbox', icon: 'Gamepad2' },
+  { id: 'contact', code: '10', label: 'DISPATCH', shortLabel: 'Dispatch', icon: 'Mail' },
 ];
 
 export default function Navbar({ onOpenResume }: NavbarProps) {

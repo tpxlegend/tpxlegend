@@ -20,6 +20,7 @@ import {
   Film,
   Layers,
   Code2,
+  Monitor,
   Cpu,
   FileText,
 } from 'lucide-react';
@@ -106,36 +107,43 @@ export default function CommandPalette({
       action: () => scrollToSection('projects'),
     },
     {
+      id: 'nav-sample-preview',
+      title: 'Go to [03 // SAMPLE PREVIEWS & LIVE BUILDS]',
+      category: 'Navigation',
+      icon: <Monitor className="w-4 h-4 text-indigo-400" />,
+      action: () => scrollToSection('sample-preview'),
+    },
+    {
       id: 'nav-idea-to-launch',
-      title: 'Go to [03 // IDEA TO LAUNCH]',
+      title: 'Go to [04 // IDEA TO LAUNCH]',
       category: 'Navigation',
       icon: <Sparkles className="w-4 h-4 text-rose-400" />,
       action: () => scrollToSection('idea-to-launch'),
     },
     {
       id: 'nav-webdev',
-      title: 'Go to [04 // WEB DEV & ENGINEERING]',
+      title: 'Go to [05 // WEB DEV & ENGINEERING]',
       category: 'Navigation',
       icon: <Terminal className="w-4 h-4 text-emerald-400" />,
       action: () => scrollToSection('web-development'),
     },
     {
       id: 'nav-design',
-      title: 'Go to [05 // UI/UX DESIGN SYSTEMS]',
+      title: 'Go to [06 // UI/UX DESIGN SYSTEMS]',
       category: 'Navigation',
       icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
       action: () => scrollToSection('design-uiux'),
     },
     {
       id: 'nav-stack',
-      title: 'Go to [06 // OUR TECH STACK]',
+      title: 'Go to [07 // OUR TECH STACK]',
       category: 'Navigation',
       icon: <Cpu className="w-4 h-4 text-purple-400" />,
       action: () => scrollToSection('our-stack'),
     },
     {
       id: 'nav-about',
-      title: 'Go to [07 // STUDIO ORIGIN]',
+      title: 'Go to [08 // STUDIO ORIGIN]',
       category: 'Navigation',
       icon: <User className="w-4 h-4 text-amber-400" />,
       action: () => scrollToSection('about'),
@@ -146,6 +154,38 @@ export default function CommandPalette({
       category: 'Navigation',
       icon: <Mail className="w-4 h-4 text-rose-400" />,
       action: () => scrollToSection('contact'),
+    },
+
+    // Live Sample Previews
+    {
+      id: 'prv-iota',
+      title: 'Launch Live Preview: Sample Preview (Iota)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-indigo-400" />,
+      action: () => {
+        window.open('https://sample-preview-iota.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-2',
+      title: 'Launch Live Preview: Sample Preview 2 (V2)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-cyan-400" />,
+      action: () => {
+        window.open('https://sample-preview2.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-tpxlegend',
+      title: 'Launch Live Preview: TPX Legend Flagship',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-rose-400" />,
+      action: () => {
+        window.open('https://tpxlegend.vercel.app/', '_blank');
+        onClose();
+      },
     },
 
     // Services

@@ -8,9 +8,8 @@ import {
 } from 'lucide-react';
 import { STUDIO_INFO } from '../data/portfolioData';
 import { playClickSound, playPopSound } from '../utils/audio';
-import { ScrambleText, AnimatedCounter } from './TextAnimations';
+import { AnimatedCounter } from './TextAnimations';
 import { TPXLogo } from './TPXLogo';
-import { useTextScramble } from '../utils/useTextScramble';
 
 interface HeroProps {
   isDarkMode: boolean;
@@ -23,33 +22,6 @@ export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects
   const heroOpacity = useTransform(scrollY, [0, 450], [1, 0]);
   const heroScale = useTransform(scrollY, [0, 450], [1, 0.96]);
   const heroY = useTransform(scrollY, [0, 450], [0, 60]);
-
-  // 1.5s Text Scramble Hook for Hero Main Headline Entrance
-  const {
-    displayText: heroTitle1,
-    isScrambling: isScrambling1,
-    startScramble: reScrambleHero1,
-    containerRef: heroRef1,
-  } = useTextScramble('TP', {
-    duration: 1500,
-    autoStart: true,
-    triggerInView: true,
-    triggerOnHover: true,
-    delay: 150,
-  });
-
-  const {
-    displayText: heroTitle2,
-    isScrambling: isScrambling2,
-    startScramble: reScrambleHero2,
-    containerRef: heroRef2,
-  } = useTextScramble('x STUDIO', {
-    duration: 1500,
-    autoStart: true,
-    triggerInView: true,
-    triggerOnHover: true,
-    delay: 250,
-  });
 
   const corePillars = [
     { label: 'FULL-STACK WEB APPS', category: 'NEXT.JS 15 & REACT 19' },
@@ -70,12 +42,6 @@ export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects
         el.scrollIntoView({ behavior: 'smooth' });
       }
     }
-  };
-
-  const handleHeroTitleClick = () => {
-    playPopSound();
-    reScrambleHero1();
-    reScrambleHero2();
   };
 
   return (
@@ -106,11 +72,12 @@ export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects
           </div>
         </motion.div>
 
-        {/* Monolithic Minimalist Headline with 1.5s Text Scramble Entrance */}
-        <div
-          className="overflow-hidden py-1 text-center w-full cursor-pointer group"
-          onClick={handleHeroTitleClick}
-          title="Click to re-scramble"
+        {/* Monolithic Minimalist Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="overflow-hidden py-1 text-center w-full"
         >
           <h1
             className={`text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-heading tracking-tight leading-none flex flex-wrap justify-center gap-x-2 sm:gap-x-4 select-none break-words transition-all duration-300 ${
@@ -119,22 +86,12 @@ export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects
                 : 'text-zinc-950'
             }`}
           >
-            <span
-              ref={heroRef1 as any}
-              className={`inline-block ${isScrambling1 ? 'font-mono' : ''}`}
-            >
-              {heroTitle1}
-            </span>
-            <span
-              ref={heroRef2 as any}
-              className={`text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-rose-400 ${
-                isScrambling2 ? 'font-mono' : ''
-              }`}
-            >
-              {heroTitle2}
+            <span className="inline-block">TP</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-rose-400">
+              x STUDIO
             </span>
           </h1>
-        </div>
+        </motion.div>
 
         {/* Manifesto & Purpose - Minimalist Sizing */}
         <motion.div
@@ -251,7 +208,7 @@ export default function Hero({ isDarkMode, onExploreProjects: _onExploreProjects
                 <AnimatedCounter value={stat.value} duration={1.5} />
               </div>
               <div className="text-[10px] font-bold text-zinc-300 mt-0.5 uppercase tracking-wider">
-                <ScrambleText text={stat.label} />
+                {stat.label}
               </div>
               <div className="text-[9px] text-zinc-500 mt-0.5 truncate">{stat.detail}</div>
             </div>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
-import { useTextScramble, SCRAMBLE_GLYPHS } from '../utils/useTextScramble';
 
 interface ScrambleTextProps {
   text: string;
@@ -17,29 +16,12 @@ export function ScrambleText({
   text,
   className = '',
   as = 'span',
-  triggerOnHover = true,
-  triggerInView = true,
-  speed = 28,
-  duration = 1500, // 1.5 seconds default
-  delay = 0,
 }: ScrambleTextProps) {
-  const { displayText, startScramble, containerRef } = useTextScramble(text, {
-    duration,
-    speed,
-    triggerInView,
-    triggerOnHover,
-    delay,
-  });
-
   const Tag = as;
 
   return (
-    <Tag
-      ref={containerRef as any}
-      onMouseEnter={triggerOnHover ? startScramble : undefined}
-      className={`inline-block font-mono cursor-default transition-colors ${className}`}
-    >
-      {displayText}
+    <Tag className={`inline-block font-mono transition-colors ${className}`}>
+      {text}
     </Tag>
   );
 }
@@ -55,36 +37,18 @@ interface ScrambleHeadingProps {
 }
 
 /**
- * Headline component that executes a 1.5s matrix text scramble
- * upon entering the viewport or mounting.
+ * Headline component that renders clean typography.
  */
 export function ScrambleHeading({
   text,
   className = '',
   as = 'h2',
-  duration = 1500, // 1.5 seconds entrance sequence
-  delay = 0,
-  triggerInView = true,
-  triggerOnHover = true,
 }: ScrambleHeadingProps) {
-  const { displayText, isScrambling, startScramble, containerRef } = useTextScramble(text, {
-    duration,
-    delay,
-    triggerInView,
-    triggerOnHover,
-  });
-
   const Tag = as;
 
   return (
-    <Tag
-      ref={containerRef as any}
-      onClick={startScramble}
-      className={`inline-block select-none transition-all duration-200 ${
-        isScrambling ? 'tracking-wider font-mono opacity-95' : ''
-      } ${className}`}
-    >
-      {displayText}
+    <Tag className={`inline-block select-none transition-all duration-200 ${className}`}>
+      {text}
     </Tag>
   );
 }
@@ -253,13 +217,6 @@ export function KineticHeading({
     rose: 'bg-rose-500/10 border-rose-500/30 text-rose-400',
   };
 
-  const { displayText: titleDisplay, isScrambling, startScramble, containerRef } = useTextScramble(title, {
-    duration: 1500, // 1.5s reveal as requested
-    triggerInView: true,
-    triggerOnHover: true,
-    delay: 100,
-  });
-
   return (
     <div className={`flex flex-col ${center ? 'items-center text-center' : 'items-start text-left'} mb-8 sm:mb-10`}>
       {/* Badge with animated scan dot */}
@@ -272,23 +229,21 @@ export function KineticHeading({
       >
         <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
         <span>
-          {badgeCode} // <ScrambleText text={badgeLabel} duration={1500} />
+          {badgeCode} // {badgeLabel}
         </span>
       </motion.div>
 
-      {/* Main Title with 1.5s Text Scramble Entrance Sequence */}
+      {/* Main Title */}
       <motion.h2
-        ref={containerRef as any}
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        onClick={startScramble}
-        className={`text-2xl sm:text-3xl lg:text-4xl font-black font-heading tracking-tight uppercase cursor-pointer select-none transition-colors ${
-          isDarkMode ? 'text-white hover:text-indigo-200' : 'text-zinc-950 hover:text-indigo-900'
-        } ${isScrambling ? 'font-mono' : ''}`}
+        className={`text-2xl sm:text-3xl lg:text-4xl font-black font-heading tracking-tight uppercase select-none transition-colors ${
+          isDarkMode ? 'text-white' : 'text-zinc-950'
+        }`}
       >
-        {titleDisplay}
+        {title}
       </motion.h2>
 
       {/* Subtitle with word reveal */}

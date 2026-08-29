@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesSection from './components/ServicesSection';
 import ProjectsSection from './components/ProjectsSection';
+import SamplePreviewSection from './components/SamplePreviewSection';
 import IdeaToLaunchSection from './components/IdeaToLaunchSection';
 import WebDevSection from './components/WebDevSection';
 import DesignUiUxSection from './components/DesignUiUxSection';
@@ -179,7 +180,10 @@ export default function App() {
         {/* [02 // OUR PROJECTS] Shipped Production Systems & Interactive Demos */}
         <ProjectsSection isDarkMode={isDarkMode} />
 
-        {/* [03 // IDEA TO LAUNCH] 6-Phase Incubation Pipeline & Interactive Estimator */}
+        {/* [03 // SAMPLE PREVIEW] Live Deployed Web App Previews & Viewport Sandbox */}
+        <SamplePreviewSection isDarkMode={isDarkMode} />
+
+        {/* [04 // IDEA TO LAUNCH] 6-Phase Incubation Pipeline & Interactive Estimator */}
         <IdeaToLaunchSection
           isDarkMode={isDarkMode}
           onEstimateCommission={handleEstimateCommission}

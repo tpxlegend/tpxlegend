@@ -152,3 +152,21 @@ export interface ContactFormData {
   budget?: string;
 }
 
+export interface SamplePreviewItem {
+  id: string;
+  title: string;
+  code: string;
+  url: string;
+  tagline: string;
+  description: string;
+  category: string;
+  status: string;
+  techStack: string[];
+  highlights: string[];
+  accentColor: string;
+  accentGradient: string;
+  metrics: { label: string; value: string }[];
+  features: string[];
+  aspects: { name: string; desc: string }[];
+}
+

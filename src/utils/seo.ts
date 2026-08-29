@@ -39,6 +39,14 @@ export const STUDIO_SECTION_SEO: Record<string, SectionSeoConfig> = {
     category: 'Client Flagships & Portfolio',
     path: '#projects',
   },
+  'sample-preview': {
+    id: 'sample-preview',
+    title: 'Sample Preview & Live Deployments — Interactive Website Previews | TP x STUDIO',
+    description: 'Explore live interactive website previews, client prototypes, and digital platforms engineered by TP x STUDIO including Sample Preview (Iota), Sample Preview 2, and TPX Legend Platform.',
+    keywords: 'sample preview, live website preview, sample-preview-iota, sample-preview2, tpxlegend, vercel app preview, react demo, responsive website showcase, live iframe demo',
+    category: 'Live Sample Previews',
+    path: '#sample-preview',
+  },
   'idea-to-launch': {
     id: 'idea-to-launch',
     title: 'Idea to Launch Pipeline — 6-Phase Incubation & Product Estimator | TP x STUDIO',
