@@ -178,6 +178,76 @@ export default function CommandPalette({
       },
     },
     {
+      id: 'prv-3',
+      title: 'Launch Live Preview: Sample Preview 3 (V3)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-emerald-400" />,
+      action: () => {
+        window.open('https://sample-preview3.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-4',
+      title: 'Launch Live Preview: Sample Preview 4 (V4)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-amber-400" />,
+      action: () => {
+        window.open('https://sample-preview4.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-5',
+      title: 'Launch Live Preview: Sample Preview 5 (V5)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-purple-400" />,
+      action: () => {
+        window.open('https://sample-preview5.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-6',
+      title: 'Launch Live Preview: Sample Preview 6 (V6)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-pink-400" />,
+      action: () => {
+        window.open('https://sample-preview6.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-7',
+      title: 'Launch Live Preview: Sample Preview 7 (V7)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-blue-400" />,
+      action: () => {
+        window.open('https://sample-preview7.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-8',
+      title: 'Launch Live Preview: Sample Preview 8 (V8)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-teal-400" />,
+      action: () => {
+        window.open('https://sample-preview8.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-9',
+      title: 'Launch Live Preview: Sample Preview 9 (V9)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-yellow-400" />,
+      action: () => {
+        window.open('https://sample-preview9.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
       id: 'prv-tpxlegend',
       title: 'Launch Live Preview: TPX Legend Flagship',
       category: 'External',

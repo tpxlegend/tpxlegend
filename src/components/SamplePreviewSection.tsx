@@ -95,7 +95,7 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
       />
 
       {/* Preview Selector Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 max-w-6xl mx-auto">
         {SAMPLE_PREVIEWS_DATA.map((preview, idx) => {
           const isActive = preview.id === selectedPreviewId;
           return (
@@ -103,7 +103,7 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
               key={preview.id}
               id={`sample-preview-tab-${preview.id}`}
               onClick={() => handleSelectPreview(preview)}
-              className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer border flex items-center gap-2 sm:gap-2.5 ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer border flex items-center gap-2 ${
                 isActive
                   ? isDarkMode
                     ? 'bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-500/25 scale-[1.02]'
@@ -114,13 +114,13 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
               }`}
             >
               <span
-                className={`w-2 h-2 rounded-full ${
+                className={`w-2 h-2 rounded-full shrink-0 ${
                   isActive ? 'bg-cyan-300 animate-pulse' : 'bg-zinc-500'
                 }`}
               />
-              <span>{preview.title}</span>
+              <span className="truncate">{preview.title}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
+                className={`text-[10px] px-1.5 py-0.5 rounded font-mono shrink-0 ${
                   isActive
                     ? 'bg-white/20 text-white'
                     : isDarkMode
@@ -128,7 +128,7 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
                       : 'bg-zinc-100 text-zinc-600'
                 }`}
               >
-                0{idx + 1}
+                {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
               </span>
             </button>
           );
@@ -430,7 +430,9 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
                     </span>
                   </div>
 
-                  <span className="text-xs font-mono text-zinc-500">0{idx + 1} // 03</span>
+                  <span className="text-xs font-mono text-zinc-500">
+                    {idx + 1 < 10 ? `0${idx + 1}` : idx + 1} // {SAMPLE_PREVIEWS_DATA.length < 10 ? `0${SAMPLE_PREVIEWS_DATA.length}` : SAMPLE_PREVIEWS_DATA.length}
+                  </span>
                 </div>
 
                 {/* Title */}
