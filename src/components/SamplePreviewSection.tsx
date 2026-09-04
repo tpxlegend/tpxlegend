@@ -23,7 +23,7 @@ import {
 import { SAMPLE_PREVIEWS_DATA } from '../data/portfolioData';
 import { SamplePreviewItem } from '../types';
 import { playClickSound, playPopSound, playSuccessSound } from '../utils/audio';
-import { KineticHeading, ScrambleText } from './TextAnimations';
+import { KineticHeading } from './TextAnimations';
 
 interface SamplePreviewSectionProps {
   isDarkMode: boolean;
@@ -79,12 +79,12 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
   return (
     <section
       id="sample-preview"
-      className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none"
+      className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none"
     >
       {/* Subtle Background Glow */}
       <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none -z-10" />
 
-      {/* Kinetic Heading with 1.5s Scramble Reveal */}
+      {/* Kinetic Heading */}
       <KineticHeading
         badgeCode="02.5"
         badgeLabel="LIVE PRODUCTION DEPLOYMENTS & INTERACTIVE SHOWCASE"
@@ -94,45 +94,57 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
         isDarkMode={isDarkMode}
       />
 
-      {/* Preview Selector Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 max-w-6xl mx-auto">
-        {SAMPLE_PREVIEWS_DATA.map((preview, idx) => {
-          const isActive = preview.id === selectedPreviewId;
-          return (
-            <button
-              key={preview.id}
-              id={`sample-preview-tab-${preview.id}`}
-              onClick={() => handleSelectPreview(preview)}
-              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer border flex items-center gap-2 ${
-                isActive
-                  ? isDarkMode
-                    ? 'bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-500/25 scale-[1.02]'
-                    : 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-400/30 scale-[1.02]'
-                  : isDarkMode
-                    ? 'bg-zinc-950/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-                    : 'bg-white border-zinc-300 text-zinc-600 hover:text-zinc-900 hover:border-zinc-400'
-              }`}
-            >
-              <span
-                className={`w-2 h-2 rounded-full shrink-0 ${
-                  isActive ? 'bg-cyan-300 animate-pulse' : 'bg-zinc-500'
-                }`}
-              />
-              <span className="truncate">{preview.title}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-mono shrink-0 ${
+      {/* Preview Switcher Bar */}
+      <div className="flex items-center justify-center mb-10 w-full">
+        <div
+          className={`flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 p-2 sm:p-3 rounded-2xl sm:rounded-3xl border max-w-6xl shadow-sm ${
+            isDarkMode
+              ? 'bg-zinc-950/90 border-zinc-800/90 backdrop-blur-md'
+              : 'bg-zinc-100 border-zinc-200 shadow-inner'
+          }`}
+        >
+          {SAMPLE_PREVIEWS_DATA.map((preview, idx) => {
+            const isActive = preview.id === selectedPreviewId;
+            return (
+              <button
+                key={preview.id}
+                id={`sample-preview-tab-${preview.id}`}
+                onClick={() => handleSelectPreview(preview)}
+                className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl font-mono text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 shrink-0 ${
                   isActive
-                    ? 'bg-white/20 text-white'
+                    ? isDarkMode
+                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 scale-[1.02]'
+                      : 'bg-white text-indigo-700 shadow-md border border-zinc-200/90 font-bold scale-[1.02]'
                     : isDarkMode
-                      ? 'bg-zinc-800 text-zinc-400'
-                      : 'bg-zinc-100 text-zinc-600'
+                      ? 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
+                      : 'text-zinc-700 hover:text-zinc-950 hover:bg-zinc-200/70'
                 }`}
               >
-                {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-              </span>
-            </button>
-          );
-        })}
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    isActive ? 'bg-cyan-300 animate-pulse' : 'bg-zinc-500'
+                  }`}
+                />
+                <span className="font-sans font-medium sm:font-semibold">
+                  {preview.title.replace(' (V', ' V').replace(')', '')}
+                </span>
+                <span
+                  className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-md font-mono shrink-0 ${
+                    isActive
+                      ? isDarkMode
+                        ? 'bg-indigo-700 text-indigo-100'
+                        : 'bg-indigo-50 text-indigo-700'
+                      : isDarkMode
+                        ? 'bg-zinc-800/80 text-zinc-400'
+                        : 'bg-zinc-200/80 text-zinc-600'
+                  }`}
+                >
+                  {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Main Interactive Studio Viewport Container */}
@@ -141,7 +153,7 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
           isDarkMode
             ? 'bg-zinc-950/90 border-zinc-800 shadow-black/80'
             : 'bg-white border-zinc-200 shadow-zinc-300/60'
-        } ${isFullscreen ? 'fixed inset-4 z-50 rounded-2xl flex flex-col' : 'mb-12'}`}
+        } ${isFullscreen ? 'fixed inset-4 z-50 rounded-2xl flex flex-col' : ''}`}
       >
         {/* Browser Frame Window Header */}
         <div
@@ -394,136 +406,6 @@ export default function SamplePreviewSection({ isDarkMode }: SamplePreviewSectio
             </a>
           </div>
         </div>
-      </div>
-
-      {/* Grid of All 3 Preview Cards with Full Technical Dossiers */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-        {SAMPLE_PREVIEWS_DATA.map((preview, idx) => {
-          const isSelected = preview.id === selectedPreviewId;
-          return (
-            <motion.div
-              key={preview.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
-                isSelected
-                  ? isDarkMode
-                    ? 'bg-zinc-900/90 border-indigo-500/50 shadow-xl shadow-indigo-500/10 scale-[1.01]'
-                    : 'bg-white border-indigo-400 shadow-xl shadow-indigo-300/30 scale-[1.01]'
-                  : isDarkMode
-                    ? 'bg-zinc-950/80 border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/50'
-                    : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
-              }`}
-            >
-              {/* Header Bar */}
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
-                      {preview.code}
-                    </span>
-                    <span className="flex items-center gap-1 text-[10px] font-mono text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>{preview.status}</span>
-                    </span>
-                  </div>
-
-                  <span className="text-xs font-mono text-zinc-500">
-                    {idx + 1 < 10 ? `0${idx + 1}` : idx + 1} // {SAMPLE_PREVIEWS_DATA.length < 10 ? `0${SAMPLE_PREVIEWS_DATA.length}` : SAMPLE_PREVIEWS_DATA.length}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={`text-lg sm:text-xl font-black font-heading tracking-tight mb-2 uppercase transition-colors ${
-                    isSelected
-                      ? 'text-indigo-400'
-                      : isDarkMode
-                        ? 'text-white group-hover:text-cyan-400'
-                        : 'text-zinc-900 group-hover:text-indigo-600'
-                  }`}
-                >
-                  {preview.title}
-                </h3>
-
-                <p className="text-xs font-medium text-zinc-400 mb-4 line-clamp-2">
-                  {preview.tagline}
-                </p>
-
-                {/* Metrics Badges */}
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                  {preview.metrics.map((m, mIdx) => (
-                    <div
-                      key={mIdx}
-                      className={`p-2 rounded-lg border ${
-                        isDarkMode
-                          ? 'bg-zinc-900/60 border-zinc-800/80'
-                          : 'bg-zinc-50 border-zinc-200'
-                      }`}
-                    >
-                      <div className="text-[10px] font-mono text-zinc-500 uppercase">{m.label}</div>
-                      <div className="text-xs font-bold font-mono text-cyan-400">{m.value}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {preview.techStack.map((tech, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                        isDarkMode
-                          ? 'bg-zinc-900 border-zinc-800 text-zinc-400'
-                          : 'bg-zinc-100 border-zinc-200 text-zinc-600'
-                      }`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom Actions */}
-              <div className="flex items-center gap-2 pt-3 border-t border-zinc-800/60">
-                <button
-                  id={`focus-preview-${preview.id}-btn`}
-                  onClick={() => handleSelectPreview(preview)}
-                  className={`flex-1 py-2 px-3 rounded-xl font-mono text-xs font-bold transition-all duration-200 cursor-pointer border flex items-center justify-center gap-1.5 ${
-                    isSelected
-                      ? isDarkMode
-                        ? 'bg-indigo-600/20 border-indigo-500/40 text-indigo-300'
-                        : 'bg-indigo-50 border-indigo-300 text-indigo-700'
-                      : isDarkMode
-                        ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700'
-                        : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:bg-zinc-200'
-                  }`}
-                >
-                  <Monitor className="w-3.5 h-3.5" />
-                  <span>{isSelected ? 'Active Viewport' : 'Preview In Studio'}</span>
-                </button>
-
-                <a
-                  id={`launch-preview-card-${preview.id}`}
-                  href={preview.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playClickSound()}
-                  title="Open Live URL in New Tab"
-                  className={`p-2 rounded-xl border transition-colors cursor-pointer ${
-                    isDarkMode
-                      ? 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                      : 'bg-zinc-100 border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200'
-                  }`}
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
-            </motion.div>
-          );
-        })}
       </div>
     </section>
   );

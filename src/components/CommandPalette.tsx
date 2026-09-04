@@ -248,6 +248,36 @@ export default function CommandPalette({
       },
     },
     {
+      id: 'prv-10',
+      title: 'Launch Live Preview: Sample Preview 10 (V10)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-cyan-400" />,
+      action: () => {
+        window.open('https://sample-preview10.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-11',
+      title: 'Launch Live Preview: Sample Preview 11 (V11)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-indigo-400" />,
+      action: () => {
+        window.open('https://sample-preview11.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'prv-12',
+      title: 'Launch Live Preview: Sample Preview 12 (V12)',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-emerald-400" />,
+      action: () => {
+        window.open('https://sample-preview12.vercel.app/', '_blank');
+        onClose();
+      },
+    },
+    {
       id: 'prv-tpxlegend',
       title: 'Launch Live Preview: TPX Legend Flagship',
       category: 'External',
