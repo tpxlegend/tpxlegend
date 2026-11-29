@@ -57,19 +57,26 @@ export default function Navbar({
         }`}
       >
         <div className="px-5 sm:px-7 h-[64px] sm:h-[68px] flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Icon + Wordmark */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home');
             }}
-            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141414] whitespace-nowrap shrink-0 flex items-baseline gap-1.5 transition-transform duration-150 hover:scale-[1.02]"
+            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141414] whitespace-nowrap shrink-0 flex items-center gap-2.5 transition-transform duration-150 hover:scale-[1.02]"
             aria-label="TP x STUDIO Home"
           >
-            <span>TP</span>
-            <span className="text-[#F26722]">x</span>
-            <span>STUDIO</span>
+            <img
+              src="/android-chrome-192x192.png"
+              alt="TP x STUDIO Icon"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-contain shrink-0"
+            />
+            <span className="flex items-baseline gap-1.5">
+              <span>TP</span>
+              <span className="text-[#F26722]">x</span>
+              <span>STUDIO</span>
+            </span>
           </a>
 
           {/* Zone 2: Desktop Nav Links */}
