@@ -1,1223 +1,427 @@
-import {
-  Project,
-  Experience,
-  SkillCategory,
-  StudioService,
-  IdeaToLaunchStep,
-  DesignShowcaseItem,
-  WebDevHighlight,
-  HostingPlanItem,
-  VideoProductionItem,
-  SamplePreviewItem,
-} from '../types';
+export interface SkillItem {
+  id: string;
+  name: string;
+  category: string;
+  experience: string;
+  summary: string;
+}
 
-export const STUDIO_INFO = {
-  name: "TP x STUDIO",
-  officialUrl: "#",
-  role: "Elite Web Development, UI/UX Design & Idea-to-Launch Studio",
-  tagline: "We transform ambitious concepts into high-performance web applications, bespoke design systems, and viral digital products.",
-  bio: "TP x STUDIO is an elite digital creation laboratory specializing in end-to-end Web Development, immersive UI/UX Design, modern SaaS product engineering, and seamless Idea-to-Launch execution.",
-  location: "Global Remote • Studio Hub: India (IST UTC+5:30)",
-  availability: "Active & Accepting Client Projects, UI/UX Commissions & Studio Retainers",
-  yearsShipping: "4+",
-  projectsBuilt: "150+",
-  clientsServed: "500+",
-  satisfactionRate: "99.8%",
-  email: "captainbl1z3.in@gmail.com",
-  backupEmail: "captainbl1z3.in@gmail.com",
-  socials: {
-    website: "#",
-    discord: "https://discord.gg/tpxstudio",
-    youtube: "https://youtube.com/@tpxstudio",
-    github: "https://github.com/tpxstudio",
-    twitter: "https://x.com/tpxstudio",
-    peerlist: "https://peerlist.io/arnav26",
-    linkedin: "https://linkedin.com/company/tpxstudio",
+export interface ProjectItem {
+  id: string;
+  title: string;
+  description: string;
+  fullDescription: string;
+  stack: string[];
+  mockupType: 'pixelcraft' | 'zigoseries' | 'penzy' | 'pinzogo' | 'anonyx';
+  year: string;
+  role: string;
+  highlights: string[];
+  liveUrl: string;
+  featured: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  company: string;
+  description: string;
+  icon: 'briefcase' | 'code' | 'user';
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  detail: string;
+  icon: 'discover' | 'design' | 'develop' | 'deploy' | 'improve';
+}
+
+export interface TraitItem {
+  label: string;
+  icon: 'lightbulb' | 'target' | 'code' | 'book' | 'team' | 'curious';
+}
+
+export const ABOUT_TRAITS: TraitItem[] = [
+  { label: 'Creative Problem Solver', icon: 'lightbulb' },
+  { label: 'Attention to Detail', icon: 'target' },
+  { label: 'Interactive UI & Motion', icon: 'code' },
+  { label: 'Fast Learner', icon: 'book' },
+  { label: 'Visual Storyteller', icon: 'team' },
+  { label: '50+ Projects Shipped', icon: 'curious' },
+];
+
+export const PRIMARY_SKILLS: SkillItem[] = [
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    category: 'Language',
+    experience: '3+ years',
+    summary: 'ES2024+, interactive DOM/Canvas engines, browser APIs, and modular web logic.',
   },
-  stats: [
-    { label: "Projects Shipped", value: "150+", detail: "Web Apps, SaaS & UI/UX" },
-    { label: "Lighthouse Score", value: "100/100", detail: "Core Web Vitals & Sub-Second FCP" },
-    { label: "Global Clients", value: "500+", detail: "US, Europe, India & Asia" },
-    { label: "Animation Frame Rate", value: "60 FPS", detail: "Smooth Spring Vector Physics" },
-  ]
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'Language',
+    experience: '3+ years',
+    summary: 'Strict end-to-end typing across React interfaces, API clients, and components.',
+  },
+  {
+    id: 'react',
+    name: 'React.js',
+    category: 'Frontend',
+    experience: '3+ years',
+    summary: 'Responsive component systems, custom hooks, animations, and polished UI.',
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    category: 'Backend',
+    experience: '3+ years',
+    summary: 'REST API integration, backend services, real-time messaging, and tooling.',
+  },
+  {
+    id: 'php',
+    name: 'PHP',
+    category: 'Backend',
+    experience: '3+ years',
+    summary: 'Server-side web backends, authentication flows, and dynamic database routing.',
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'Database',
+    experience: '3+ years',
+    summary: 'Structured relational schemas, query optimization, and scalable data storage.',
+  },
+  {
+    id: 'htmlcss',
+    name: 'HTML5 & CSS3',
+    category: 'Frontend',
+    experience: '3+ years',
+    summary: 'Semantic markup, Tailwind CSS, fluid responsive grids, and micro-interactions.',
+  },
+  {
+    id: 'git',
+    name: 'Git & GitHub',
+    category: 'Workflow',
+    experience: '3+ years',
+    summary: 'Version control, open-source repositories, and Vercel production deployments.',
+  },
+];
+
+export const MORE_SKILLS: SkillItem[] = [
+  {
+    id: 'premiere',
+    name: 'Premiere Pro',
+    category: 'Video Editing',
+    experience: '3+ years',
+    summary: 'Cinematic editing, color correction & grading, pacing, and short-form content.',
+  },
+  {
+    id: 'aftereffects',
+    name: 'After Effects',
+    category: 'Motion Graphics',
+    experience: '3+ years',
+    summary: 'Motion graphics, visual effects, custom transitions, and kinetic storytelling.',
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    category: 'Full-Stack',
+    experience: '2+ years',
+    summary: 'App Router, server rendering, fast static generation, and SEO optimization.',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    category: 'Styling',
+    experience: '3+ years',
+    summary: 'Rapid UI architecture, consistent spacing scales, and adaptive theming.',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    category: 'Deployment',
+    experience: '3+ years',
+    summary: 'Zero-downtime global hosting, edge caching, and 100/100 Lighthouse tuning.',
+  },
+  {
+    id: 'devtools',
+    name: 'UI/UX & DevTools',
+    category: 'Craft',
+    experience: '3+ years',
+    summary: 'Performance profiling, responsive device auditing, and interactive prototyping.',
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'pixel-craft',
+    title: 'Pixel Craft',
+    description: 'Online photo editing studio focused on an accessible digital editing experience.',
+    fullDescription:
+      'A modern web-based creative photo editing studio designed to give creators instant browser-based editing controls, color adjustments, and responsive canvas tools without heavy desktop software.',
+    stack: ['React', 'TypeScript', 'HTML5 Canvas'],
+    mockupType: 'pixelcraft',
+    year: '2025',
+    role: 'Full-Stack Web Developer',
+    highlights: [
+      'Engineered an accessible browser-based photo editing workspace with real-time previews.',
+      'Built responsive canvas controls, filters, and export workflows for desktop and mobile.',
+      'Optimized rendering performance for smooth zero-lag creative adjustments.',
+    ],
+    liveUrl: 'https://pixelcraftart.vercel.app/',
+    featured: true,
+  },
+  {
+    id: 'zigo-series',
+    title: 'Zigo Series',
+    description: 'Modern streaming-directory web platform with organized content discovery.',
+    fullDescription:
+      'A sleek streaming-directory platform engineered with a clean catalog architecture, fast category filtering, and responsive card layouts built for effortless content discovery across devices.',
+    stack: ['JavaScript', 'React', 'CSS3'],
+    mockupType: 'zigoseries',
+    year: '2025',
+    role: 'Lead Developer & UI Designer',
+    highlights: [
+      'Designed a polished dark-accented streaming directory with intuitive content browsing.',
+      'Built fast client-side filtering and responsive media cards optimized for mobile and 4K.',
+      'Deployed on Vercel with sub-second page transitions and clean SEO structure.',
+    ],
+    liveUrl: 'https://zigoseries.vercel.app/',
+    featured: true,
+  },
+  {
+    id: 'penzy',
+    title: 'Penzy',
+    description: 'Interactive browser-based online penfight game with a modern gaming UI.',
+    fullDescription:
+      'An interactive browser-based penfight gaming web app pairing tactile physics-inspired gameplay with a snappy, modern interface for quick head-to-head fun.',
+    stack: ['JavaScript', 'HTML5', 'CSS3'],
+    mockupType: 'penzy',
+    year: '2024',
+    role: 'Creator & Developer',
+    highlights: [
+      'Crafted smooth browser game physics, turn mechanics, and responsive touch/mouse controls.',
+      'Designed an energetic gaming UI with crisp animations and instant replayability.',
+      'Delivered lightweight asset loading for instant play directly in the browser.',
+    ],
+    liveUrl: 'https://penzy.vercel.app/',
+    featured: true,
+  },
+  {
+    id: 'pinzo-go',
+    title: 'Pinzo Go',
+    description: 'Modern web application focused on responsive design and clean usability.',
+    fullDescription:
+      'A modern responsive web application built around streamlined interactive workflows, crisp visual hierarchy, and reliable cross-device performance.',
+    stack: ['React', 'TypeScript', 'CSS3'],
+    mockupType: 'pinzogo',
+    year: '2024',
+    role: 'Full-Stack Developer',
+    highlights: [
+      'Built fluid mobile, tablet, and desktop layouts with accessible interactive components.',
+      'Focused on snappy transitions and clean user onboarding.',
+    ],
+    liveUrl: 'https://pinzo-go.vercel.app/',
+    featured: false,
+  },
+  {
+    id: 'anonyx',
+    title: 'Anonyx',
+    description: 'Anonymous chatting web app designed around a simple, responsive interface.',
+    fullDescription:
+      'An anonymous communication web platform engineered with clean messaging views, backend session handling, and a distraction-free mobile-friendly interface.',
+    stack: ['Node.js', 'JavaScript', 'MySQL'],
+    mockupType: 'anonyx',
+    year: '2024',
+    role: 'Full-Stack Developer',
+    highlights: [
+      'Engineered real-time message flows backed by Node.js and structured MySQL storage.',
+      'Designed an uncluttered, privacy-conscious chat interface for fast conversations.',
+    ],
+    liveUrl: 'https://anonyx.vercel.app/',
+    featured: false,
+  },
+];
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'tpx-studio',
+    period: '2023 – Present',
+    role: 'Full-Stack Web Developer',
+    company: 'TP x STUDIO',
+    description: 'Developed and deployed 50+ modern websites, web apps, and interactive tools.',
+    icon: 'briefcase',
+  },
+  {
+    id: 'video-editor',
+    period: '2022 – Present',
+    role: 'Video Editor & Motion Artist',
+    company: 'Premiere Pro & After Effects',
+    description: 'Crafted cinematic edits, motion graphics, color grading, and visual effects.',
+    icon: 'code',
+  },
+  {
+    id: 'freelance',
+    period: '2021 – 2023',
+    role: 'Independent Developer',
+    company: 'Self Employed',
+    description: 'Built full-stack React, Node.js, PHP, and MySQL projects from concept to launch.',
+    icon: 'user',
+  },
+];
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'Discover',
+    description: 'Understand the idea deeply.',
+    detail: 'Clarify project goals, audience needs, and creative direction before building.',
+    icon: 'discover',
+  },
+  {
+    number: '02',
+    title: 'Design',
+    description: 'Craft intuitive UI & motion.',
+    detail: 'Shape responsive layouts, visual hierarchy, and interactive user flows.',
+    icon: 'design',
+  },
+  {
+    number: '03',
+    title: 'Develop',
+    description: 'Build frontend & backend systems.',
+    detail: 'Write clean React, TypeScript, Node.js, PHP, and MySQL code with polish.',
+    icon: 'develop',
+  },
+  {
+    number: '04',
+    title: 'Deploy',
+    description: 'Optimize, test and launch.',
+    detail: 'Verify cross-device responsiveness, speed, and production hosting on Vercel.',
+    icon: 'deploy',
+  },
+  {
+    number: '05',
+    title: 'Improve',
+    description: 'Refine visuals and performance.',
+    detail: 'Iterate based on feedback, polish animations, and keep every detail sharp.',
+    icon: 'improve',
+  },
+];
+
+export interface LiveDemoItem {
+  id: string;
+  title: string;
+  tagline: string;
+  category: string;
+  liveUrl: string;
+  stack: string[];
+  description: string;
+  highlights: string[];
+  year: string;
+}
+
+export const LIVE_DEMOS: LiveDemoItem[] = [
+  {
+    id: 'pixel-craft',
+    title: 'Pixel Craft Studio',
+    tagline: 'Online Photo Editing & Creative Canvas Studio',
+    category: 'Creative Tool',
+    liveUrl: 'https://pixelcraftart.vercel.app/',
+    stack: ['React', 'TypeScript', 'HTML5 Canvas', 'Tailwind CSS'],
+    description:
+      'Interactive browser-based photo editing workspace with real-time filter pipelines, color grading sliders, and instant canvas export.',
+    highlights: [
+      'Real-time non-destructive image adjustment sliders',
+      'Zero-latency HTML5 Canvas rendering pipeline',
+      'Responsive desktop and mobile editing interface',
+    ],
+    year: '2025',
+  },
+  {
+    id: 'zigo-series',
+    title: 'Zigo Series',
+    tagline: 'Modern Streaming Directory & Content Discovery Platform',
+    category: 'Streaming Platform',
+    liveUrl: 'https://zigoseries.vercel.app/',
+    stack: ['React', 'JavaScript', 'CSS3', 'Vercel'],
+    description:
+      'High-speed streaming directory engineered with instant search, category filtering, and responsive media cards.',
+    highlights: [
+      'Instant client-side search and genre filtering',
+      'Adaptive grid layout for mobile, tablet, and desktop',
+      'Sub-second navigation transitions',
+    ],
+    year: '2025',
+  },
+  {
+    id: 'penzy',
+    title: 'Penzy Arena',
+    tagline: 'Interactive Browser-Based Penfight Game',
+    category: 'Web Game',
+    liveUrl: 'https://penzy.vercel.app/',
+    stack: ['JavaScript', 'HTML5 Physics', 'CSS3'],
+    description:
+      'Tactile turn-based penfight game built for the browser with custom collision physics, power meters, and instant rematch loops.',
+    highlights: [
+      'Custom 2D impulse and friction physics engine',
+      'Turn-based local multiplayer & bot opponent modes',
+      'Smooth 60fps canvas animation loop',
+    ],
+    year: '2024',
+  },
+  {
+    id: 'pinzo-go',
+    title: 'Pinzo Go',
+    tagline: 'Responsive Interactive Web Application',
+    category: 'Web App',
+    liveUrl: 'https://pinzo-go.vercel.app/',
+    stack: ['React', 'TypeScript', 'CSS3'],
+    description:
+      'Modern interactive web application showcasing clean user flows, fluid micro-interactions, and cross-device responsiveness.',
+    highlights: [
+      'Fluid responsive layout across all breakpoints',
+      'Clean component architecture & state management',
+      'Optimized Lighthouse performance metrics',
+    ],
+    year: '2024',
+  },
+  {
+    id: 'anonyx',
+    title: 'Anonyx Chat',
+    tagline: 'Anonymous Real-Time Messaging Web App',
+    category: 'Communication',
+    liveUrl: 'https://anonyx.vercel.app/',
+    stack: ['Node.js', 'JavaScript', 'MySQL'],
+    description:
+      'Privacy-first anonymous messaging application featuring distraction-free conversation threads and fast session routing.',
+    highlights: [
+      'Low-latency message delivery architecture',
+      'Zero-friction anonymous session onboarding',
+      'Clean mobile-first chat interface',
+    ],
+    year: '2024',
+  },
+];
+
+export const CONTACT_INFO = {
+  brandShort: 'TP',
+  studioName: 'TP x STUDIO',
+  name: 'Tayan Patra',
+  firstName: 'Tayan',
+  lastName: 'Patra',
+  title: 'Full-Stack Web Developer & Video Editor',
+  email: 'captainbl1z3.in@gmail.com',
+  phone: '+91 7047336254',
+  location: 'West Bengal, India',
+  portfolioUrl: 'https://tpxstudio.vercel.app',
+  socials: {
+    github: 'https://github.com/tpxlegend',
+    linkedin: 'https://linkedin.com',
+    twitter: 'https://x.com',
+    email: 'mailto:captainbl1z3.in@gmail.com',
+  },
 };
 
-// Backwards-compatible alias
-export const PERSONAL_INFO = STUDIO_INFO;
-
-export const SERVICES_DATA: StudioService[] = [
-  {
-    id: "fullstack-web-development",
-    code: "01",
-    title: "Full-Stack Web Development",
-    category: "Web Development",
-    tagline: "Next.js 15, React 19, TypeScript & High-Performance Backends",
-    description: "Production-grade, scalable web applications built from scratch with modern architecture, strict TypeScript types, server components, and responsive layouts.",
-    turnaround: "1 - 3 Weeks",
-    priceStarting: "Starting at ₹1,999",
-    priceUsd: "$25",
-    popular: true,
-    icon: "Code2",
-    technologies: ["React 19", "Next.js 15", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL", "Prisma"],
-    deliverables: [
-      "Full source code with clean modular architecture",
-      "SSR / SSG for instant initial load times and SEO optimization",
-      "Automated CI/CD deployment on Vercel / Cloudflare",
-      "Mobile-first responsive layout (WCAG AA compliant)",
-      "Database schema design and REST/GraphQL API integration",
-    ],
-    benefits: [
-      "100/100 Lighthouse Performance & SEO scores",
-      "Type-safe contracts across frontend and backend",
-      "Zero cumulative layout shift (0.0 CLS)",
-    ],
-    accentColor: "#6366f1",
-    accentGradient: "from-indigo-500/20 via-indigo-500/5 to-transparent",
-  },
-  {
-    id: "ui-ux-design-systems",
-    code: "02",
-    title: "UI/UX & Product Design Systems",
-    category: "UI/UX Design",
-    tagline: "Pixel-Perfect Figma Prototypes, Design Tokens & User Journeys",
-    description: "Deliberate, accessible, and high-converting visual interfaces. We design complete atomic design systems, interactive prototypes, dark/light token palettes, and micro-interactions.",
-    turnaround: "3 - 7 Days",
-    priceStarting: "Starting at ₹999",
-    priceUsd: "$12",
-    popular: true,
-    icon: "Layers",
-    technologies: ["Figma", "Framer", "Design Tokens", "Auto-Layout 5.0", "Motion Specs", "Tailwind Theme Tokens"],
-    deliverables: [
-      "Comprehensive Figma design system with components & variants",
-      "High-fidelity clickable interactive prototypes",
-      "Design token JSON export ready for frontend implementation",
-      "Typography scales and accessible WCAG AA color palettes",
-      "Responsive artboards for Desktop, Tablet, and Mobile screens",
-    ],
-    benefits: [
-      "Reduces development time by 50% through unified tokens",
-      "Proven high user retention and conversion rate architectures",
-      "Seamless developer handoff with inspectable specs",
-    ],
-    accentColor: "#06b6d4",
-    accentGradient: "from-cyan-500/20 via-cyan-500/5 to-transparent",
-  },
-  {
-    id: "idea-to-launch-pipeline",
-    code: "03",
-    title: "Idea to Launch (Full Incubator)",
-    category: "Idea to Launch",
-    tagline: "End-to-End MVP Incubation: From Napkin Sketch to Live Product",
-    description: "Got an idea? We take your concept through strategic wireframing, UI/UX design, full-stack development, database architecture, payment gateways, and global launch.",
-    turnaround: "1 - 3 Weeks",
-    priceStarting: "Starting at ₹1,499",
-    priceUsd: "$18",
-    popular: true,
-    icon: "Rocket",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe / Razorpay", "Supabase", "Vercel Edge", "SEO Engine"],
-    deliverables: [
-      "Product requirement document (PRD) & wireframe validation",
-      "Complete UI/UX design & brand identity package",
-      "Production-ready web application with auth & database",
-      "Payment gateway integration (Stripe, Razorpay, LemonSqueezy)",
-      "Domain setup, SSL, Analytics & Global Edge CDN deployment",
-    ],
-    benefits: [
-      "Fast-track your product to market without hiring a large team",
-      "Single accountable engineering & design partner",
-      "Post-launch 30-day technical warranty and iteration support",
-    ],
-    accentColor: "#f43f5e",
-    accentGradient: "from-rose-500/20 via-rose-500/5 to-transparent",
-  },
-  {
-    id: "cyber-web-experiences",
-    code: "04",
-    title: "Cyberpunk & High-Impact Web Experiences",
-    category: "Web Development",
-    tagline: "Futuristic Visuals, WebGL Shaders & 60fps Kinetic Animations",
-    description: "Transform standard websites into high-tech immersive visual playgrounds. Features custom cursor spring physics, WebGL canvas shaders, sound effects, and dark-mode neon aesthetics.",
-    turnaround: "1 - 2 Weeks",
-    priceStarting: "Starting at ₹1,299",
-    priceUsd: "$16",
-    icon: "Terminal",
-    technologies: ["Three.js", "WebGL", "Motion (Framer)", "Web Audio API", "GLSL Shaders", "Canvas 2D"],
-    deliverables: [
-      "Custom 60fps spring physics and inertia scrolling",
-      "Interactive 3D geometry and WebGL particle vortexes",
-      "Spatial synthesizers & interactive audio feedback",
-      "Futuristic HUD telemetry panels and diagnostics",
-    ],
-    benefits: [
-      "Unforgettable brand presence that wows clients and investors",
-      "3x higher on-page dwell time compared to standard static sites",
-      "Optimized for smooth 60fps even on mobile devices",
-    ],
-    accentColor: "#10b981",
-    accentGradient: "from-emerald-500/20 via-emerald-500/5 to-transparent",
-  },
-  {
-    id: "speed-seo-optimization",
-    code: "05",
-    title: "Speed, Core Web Vitals & SEO Audit",
-    category: "Performance",
-    tagline: "Sub-Second First Contentful Paint & 100/100 Lighthouse",
-    description: "Deep profiling of DOM bottlenecks, asset bundling, layout shifts (CLS), and database queries to ensure top search engine ranking and instantaneous page loads.",
-    turnaround: "24 - 48 Hours",
-    priceStarting: "Starting at ₹499",
-    priceUsd: "$6",
-    icon: "Zap",
-    technologies: ["Lighthouse Profiler", "WebPageTest", "Next.js Image Optimization", "Brotli Compression", "Edge Caching"],
-    deliverables: [
-      "Comprehensive performance audit report with before/after metrics",
-      "Code bundle tree-shaking and dynamic import optimizations",
-      "Image and font asset pipeline with modern AVIF/WebP formats",
-      "Schema.org rich metadata and OpenGraph social preview tags",
-    ],
-    benefits: [
-      "Instant improvement in Google search rankings",
-      "Lower bounce rate and higher conversion rates",
-      "Drastic reduction in cloud server and bandwidth costs",
-    ],
-    accentColor: "#f59e0b",
-    accentGradient: "from-amber-500/20 via-amber-500/5 to-transparent",
-  },
-  {
-    id: "realtime-systems-apis",
-    code: "06",
-    title: "Real-Time Systems, WebSockets & APIs",
-    category: "Cloud & Systems",
-    tagline: "Low-Latency State Sync, WebRTC Audio & Microservices",
-    description: "Architecting backend systems that require sub-50ms live data synchronization, multiplayer collaboration canvases, WebRTC peer-to-peer data channels, and secure REST/WebSocket endpoints.",
-    turnaround: "1 - 2 Weeks",
-    priceStarting: "Starting at ₹1,499",
-    priceUsd: "$18",
-    icon: "Cpu",
-    technologies: ["Node.js", "Socket.io", "WebRTC", "Redis Pub/Sub", "PostgreSQL", "Docker", "JWT Auth"],
-    deliverables: [
-      "Resilient WebSocket server with auto-reconnection & room isolation",
-      "High-throughput Redis cache for fast session state management",
-      "Secure authentication (OAuth 2.0, JWT, Magic Links)",
-      "Comprehensive Swagger / Postman API documentation",
-    ],
-    benefits: [
-      "Real-time live multi-user collaboration without lag",
-      "Horizontally scalable containerized backend architecture",
-      "Robust error handling and automated health check telemetry",
-    ],
-    accentColor: "#8b5cf6",
-    accentGradient: "from-purple-500/20 via-purple-500/5 to-transparent",
-  },
-];
-
-export const IDEA_TO_LAUNCH_STEPS: IdeaToLaunchStep[] = [
-  {
-    phase: "PHASE 01",
-    phaseCode: "01.DISCOVERY",
-    title: "Concept & Architectural Blueprint",
-    subtitle: "Discovery, Requirements Mapping & User Journeys",
-    duration: "Day 1 - 3",
-    description: "We deconstruct your core vision into clear technical requirements, user personas, information architecture, and an optimal tech stack blueprint to ensure seamless execution.",
-    deliverables: [
-      "Technical Architecture Blueprint (PRD)",
-      "User Journey & Navigation Flows",
-      "Tech Stack & Infrastructure Selection",
-      "Milestone Roadmap & Timeline Matrix",
-    ],
-    keyActivities: [
-      "Discovery consultation & scope definition",
-      "Competitive analysis & differentiator strategy",
-      "Database schema and API endpoint wireframing",
-    ],
-    tools: ["Notion", "Miro", "Figma FigJam", "DrawSQL"],
-    accentColor: "#6366f1",
-    metrics: "100% Scope Clarity",
-  },
-  {
-    phase: "PHASE 02",
-    phaseCode: "02.DESIGN_UX",
-    title: "Figma UI/UX & Interactive Design System",
-    subtitle: "Wireframes, Design Tokens & Clickable Prototypes",
-    duration: "Day 4 - 8",
-    description: "We craft an atomic design system with mathematical spacing, dark/light token palettes, typography pairings, and pixel-perfect interactive prototypes for every screen size.",
-    deliverables: [
-      "Complete Figma Design System & Component Library",
-      "High-Fidelity Interactive Clickable Prototype",
-      "Typography Scale & WCAG AA Color Contrast Palette",
-      "Custom Micro-Interactions & Animation Specs",
-    ],
-    keyActivities: [
-      "Low-fidelity wireframe layouts",
-      "High-fidelity visual design & tokenization",
-      "Interactive prototype review & refinement",
-    ],
-    tools: ["Figma 5.0", "Auto-Layout", "Design Tokens", "Framer"],
-    accentColor: "#06b6d4",
-    metrics: "WCAG AA Compliant",
-  },
-  {
-    phase: "PHASE 03",
-    phaseCode: "03.ENGINEERING",
-    title: "Modern Web Development & Integration",
-    subtitle: "Next.js 15, TypeScript, Tailwind & Database Architecture",
-    duration: "Day 9 - 18",
-    description: "Frontend and backend are built using strict TypeScript, React Server Components, Tailwind CSS, fluid spring physics animations, and resilient database schemas with authentication.",
-    deliverables: [
-      "Clean, modular TypeScript codebase",
-      "Full-stack CRUD APIs with database integration",
-      "User Authentication & Authorization (OAuth / JWT)",
-      "Payment Gateway Integration (Stripe / Razorpay)",
-      "60fps Spring Motion & Micro-interactions",
-    ],
-    keyActivities: [
-      "Component development following design system tokens",
-      "API route handlers & database migrations",
-      "Real-time event synchronization & state management",
-    ],
-    tools: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
-    accentColor: "#10b981",
-    metrics: "Strict Type Safety",
-  },
-  {
-    phase: "PHASE 04",
-    phaseCode: "04.OPTIMIZATION",
-    title: "Speed, SEO & Core Web Vitals Audit",
-    subtitle: "Sub-Second First Contentful Paint & Security Hardening",
-    duration: "Day 19 - 22",
-    description: "We ruthlessly profile bundle sizes, render cycles, layout shifts, image compression, metadata, and security headers to guarantee maximum search ranking and lightning speed.",
-    deliverables: [
-      "100/100 Google Lighthouse Performance Score",
-      "Zero Cumulative Layout Shift (0.0 CLS)",
-      "Dynamic OpenGraph Social Share Cards",
-      "Robots.txt, Sitemap.xml & Rich Schema.org Markup",
-    ],
-    keyActivities: [
-      "Asset tree-shaking & dynamic code splitting",
-      "Font preloading & AVIF/WebP image pipelines",
-      "Cross-browser testing (Chrome, Safari, Firefox, Edge, Mobile)",
-    ],
-    tools: ["Lighthouse", "WebPageTest", "Google Search Console", "Sentry"],
-    accentColor: "#f59e0b",
-    metrics: "Sub-Second FCP",
-  },
-  {
-    phase: "PHASE 05",
-    phaseCode: "05.GLOBAL_LAUNCH",
-    title: "Global Edge Deployment & Launch",
-    subtitle: "CI/CD Pipelines, Edge CDN, Custom Domains & Analytics",
-    duration: "Day 23 - 25",
-    description: "Your product goes live globally on modern edge infrastructure with automated GitHub CI/CD pipelines, SSL certificates, privacy-first analytics, and real-time error logging.",
-    deliverables: [
-      "Live Production Deployment on Global Edge CDN",
-      "Custom Domain Setup with Free Auto-Renewing SSL",
-      "Automated GitHub CI/CD Pipeline for zero-downtime updates",
-      "Privacy-Friendly Analytics Dashboard Setup",
-    ],
-    keyActivities: [
-      "DNS routing & CDN caching configurations",
-      "Live stress testing & SSL verification",
-      "Handoff training & documentation walkthrough",
-    ],
-    tools: ["Vercel Edge", "Cloudflare", "GitHub Actions", "Plausible Analytics"],
-    accentColor: "#f43f5e",
-    metrics: "99.99% Edge Uptime",
-  },
-  {
-    phase: "PHASE 06",
-    phaseCode: "06.EVOLUTION",
-    title: "Post-Launch Evolution & Scaling",
-    subtitle: "Continuous Iteration, Analytics Monitoring & Feature Expansion",
-    duration: "Ongoing",
-    description: "We don't leave you after launch. TP x STUDIO provides ongoing maintenance, monthly feature updates, conversion rate optimization (CRO), and architectural scaling as you grow.",
-    deliverables: [
-      "30-Day Technical Warranty & Bug Fix Guarantee",
-      "Monthly Feature Sprints & Retainers Available",
-      "Conversion Rate Optimization & User Heatmap Audits",
-      "Database Scaling & Traffic Spike Mitigation",
-    ],
-    keyActivities: [
-      "User behavior analytics review",
-      "Iterative UX enhancements based on real data",
-      "Continuous dependency updates and security patches",
-    ],
-    tools: ["PostHog", "Hotjar", "Vercel Analytics", "Discord Priority Channel"],
-    accentColor: "#8b5cf6",
-    metrics: "Continuous Growth",
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    id: "pixelcraft-art",
-    title: "PixelCraft Art",
-    tagline: "Generative 2D Pixel Art Canvas, Sprite Animator & Color Palette Suite",
-    description: "An ultra-responsive pixel art creation application and sprite canvas editor. Features multi-layer drawing, dynamic hex palette swapping, onion-skin animation previews, and instant PNG/GIF exporting.",
-    fullOverview: "PixelCraft Art provides creators and indie game developers with a distraction-free, high-performance in-browser pixel editor. Built with HTML5 Canvas and React, it supports custom grid resolutions, symmetric drawing, undo/redo stacks, and mobile touch drawing.",
-    category: "Interactive",
-    techStack: ["React 19", "HTML5 Canvas 2D", "TypeScript", "Tailwind CSS", "Web Workers", "IndexedDB"],
-    features: [
-      "Real-time responsive pixel canvas with sub-millisecond drawing latency",
-      "Custom hex color palette generator with auto-shading and contrast helpers",
-      "Multi-frame sprite animation preview with configurable frame rate controls",
-      "Lossless export to PNG, spritesheets, and animated GIFs",
-    ],
-    metrics: [
-      "60fps Canvas Drawing",
-      "<1ms Input Latency",
-      "100% Client-Side Export",
-    ],
-    year: "2025",
-    liveUrl: "https://pixelcraftart.vercel.app/",
-    githubUrl: "https://github.com/tpxstudio",
-    featured: true,
-    accentColor: "#f43f5e",
-    accentGradient: "from-rose-500/20 via-rose-500/5 to-transparent",
-    interactiveType: "canvas-engine",
-    deliverables: ["Canvas Engine", "Sprite Animator", "UI/UX Design", "Export Pipeline"],
-    client: "Digital Creators & Game Devs",
-    role: "Lead Developer & UI Designer",
-  },
-  {
-    id: "zigo-series",
-    title: "Zigo Series",
-    tagline: "High-Performance Video & TV Series Exploration & Streaming Platform",
-    description: "A next-gen media discovery and entertainment platform with instant video search, dynamic episode guides, watchlist synchronization, and high-performance video streaming integration.",
-    fullOverview: "Zigo Series delivers an immaculate cinema-grade user experience with sub-second page transitions, algorithmic series recommendations, responsive video players, and cross-device watchlist syncing.",
-    category: "Full Stack",
-    techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Video Player API", "REST APIs"],
-    features: [
-      "Instant predictive search with autocomplete and multi-filter genre exploration",
-      "Adaptive bitrate video streaming player with keyboard shortcut controls",
-      "Dynamic episode index, cast filmography, and related recommendations",
-      "Zero-CLS responsive layouts optimized for mobile, tablet, and smart screens",
-    ],
-    metrics: [
-      "100/100 Lighthouse Performance",
-      "<300ms Search Index Response",
-      "0.0 Cumulative Layout Shift",
-    ],
-    year: "2025",
-    liveUrl: "https://zigoseries.vercel.app/",
-    githubUrl: "https://github.com/tpxstudio",
-    featured: true,
-    accentColor: "#06b6d4",
-    accentGradient: "from-cyan-500/20 via-cyan-500/5 to-transparent",
-    interactiveType: "media-platform",
-    deliverables: ["Full-Stack Web App", "Video Player System", "Discovery Engine"],
-    client: "Entertainment & Media",
-    role: "Full-Stack Architect & Product Designer",
-  },
-  {
-    id: "penzy",
-    title: "Penzy",
-    tagline: "Minimalist Distraction-Free Markdown Writing & Note-Taking Workspace",
-    description: "A lightning-fast, beautifully crafted markdown notes and document authoring suite. Features split-pane live preview, syntax highlighting, folder trees, word analytics, and local persistence.",
-    fullOverview: "Penzy was engineered for authors, researchers, and engineers who demand speed and aesthetic purity. It boots instantaneously, stores all notes locally in browser storage with encryption options, and exports to PDF, MD, and HTML.",
-    category: "Web App",
-    techStack: ["React 19", "TypeScript", "Tailwind CSS", "Markdown Parser", "LocalStorage", "PrismJS"],
-    features: [
-      "Synchronized split-pane markdown editing with live math and code formatting",
-      "Full hierarchical folder organization and instant text search filtering",
-      "Offline-first client persistence with auto-save and document history",
-      "One-click multi-format export to Markdown, PDF, and clean HTML",
-    ],
-    metrics: [
-      "<50ms Document Boot Time",
-      "100% Offline Capable",
-      "Strict Optical Typography",
-    ],
-    year: "2025",
-    liveUrl: "https://penzy.vercel.app/",
-    githubUrl: "https://github.com/tpxstudio",
-    featured: true,
-    accentColor: "#10b981",
-    accentGradient: "from-emerald-500/20 via-emerald-500/5 to-transparent",
-    interactiveType: "workspace-app",
-    deliverables: ["Web App Architecture", "Markdown Engine", "Design System"],
-    client: "Writers, Researchers & Developers",
-    role: "Creator & Frontend Engineer",
-  },
-  {
-    id: "pinzo-go",
-    title: "Pinzo Go",
-    tagline: "On-Demand Urban Delivery, Logistics & Dispatch Web Application",
-    description: "A streamlined on-demand parcel routing and city delivery portal. Features dynamic route estimates, driver status telemetry, interactive package drop tracking, and instant quote calculation.",
-    fullOverview: "Pinzo Go redefines local logistics with a modern consumer interface and carrier dashboard. Calculates accurate travel time based on distance matrices and updates parcel milestones in real-time.",
-    category: "Full Stack",
-    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Map APIs", "Node.js", "WebSockets"],
-    features: [
-      "Real-time package dispatch tracker with live courier status indicators",
-      "Instant price estimator and optimal vehicle selection (Bike, Car, Van)",
-      "Automated address autocomplete and geocoded delivery coordinates",
-      "Mobile-first responsive order dashboard with SMS/webhook alerts",
-    ],
-    metrics: [
-      "<1.2s Route Calculation",
-      "99.9% Booking Availability",
-      "WCAG AA Mobile Usability",
-    ],
-    year: "2025",
-    liveUrl: "https://pinzo-go.vercel.app/",
-    githubUrl: "https://github.com/tpxstudio",
-    featured: true,
-    accentColor: "#f59e0b",
-    accentGradient: "from-amber-500/20 via-amber-500/5 to-transparent",
-    interactiveType: "logistics-engine",
-    deliverables: ["Logistics Platform", "Dispatch Dashboard", "Mobile Web App"],
-    client: "Urban Logistics & E-Commerce",
-    role: "Full-Stack Engineer & UI Architect",
-  },
-  {
-    id: "anonyx",
-    title: "Anonyx",
-    tagline: "Privacy-First End-to-End Encrypted Anonymous Messaging Portal",
-    description: "A zero-knowledge anonymous feedback and secret messaging platform with shareable profile link drops, encrypted confession cards, cyberpunk dark aesthetics, and ephemeral messages.",
-    fullOverview: "Anonyx provides absolute privacy without tracking cookies or personal data collection. Messages are encrypted client-side using WebCrypto algorithms before transmission, guaranteeing complete anonymity.",
-    category: "Cyber UI",
-    techStack: ["React 19", "TypeScript", "Tailwind CSS", "WebCrypto API", "Node.js", "Redis"],
-    features: [
-      "Custom vanity link generation for instant anonymous question dropboxes",
-      "Client-side encryption ensuring messages are private and unreadable by servers",
-      "Cyberpunk neon interface with downloadable social story card generators",
-      "Zero-log retention policy with automated ephemeral message expiration",
-    ],
-    metrics: [
-      "100% Zero-Log Privacy",
-      "AES-256 Client Encryption",
-      "150,000+ Anonymous Drops",
-    ],
-    year: "2025",
-    liveUrl: "https://anonyx.vercel.app/",
-    githubUrl: "https://github.com/tpxstudio",
-    featured: true,
-    accentColor: "#8b5cf6",
-    accentGradient: "from-purple-500/20 via-purple-500/5 to-transparent",
-    interactiveType: "crypto-portal",
-    deliverables: ["Cyber UI Theme", "Cryptographic Protocol", "Social Card Generator"],
-    client: "Privacy Advocates & Communities",
-    role: "Lead Developer & Security Architect",
-  },
-];
-
-export const DESIGN_SHOWCASE_DATA: DesignShowcaseItem[] = [
-  {
-    id: "design-system-tokens",
-    title: "Mathematical Token Architecture",
-    category: "Design Systems",
-    description: "A unified system of strict optical ratios (Major Second 1.125 & Perfect Fourth 1.333), 8px rhythm grids, and mathematically calculated nested corner radii (Inner = Outer - Padding).",
-    designTokens: [
-      { label: "Primary Cyber Indigo", value: "#6366f1", previewColor: "#6366f1" },
-      { label: "Neon Cyan Accent", value: "#06b6d4", previewColor: "#06b6d4" },
-      { label: "Matrix Emerald", value: "#10b981", previewColor: "#10b981" },
-      { label: "Dark Canvas Base", value: "#09090b", previewColor: "#09090b" },
-      { label: "Font Heading", value: "Space Grotesk / JetBrains Mono" },
-      { label: "Spring Stiffness", value: "380 (Damping: 30)" },
-    ],
-    deliverables: ["Figma Design Tokens JSON", "Tailwind Plugin Config", "CSS Custom Properties", "Typography Hierarchy"],
-    accentColor: "#6366f1",
-  },
-  {
-    id: "micro-interactions-physics",
-    title: "60fps Spring Micro-Interactions",
-    category: "Motion & UI",
-    description: "Every button, modal, and drawer uses sub-frame spring physics rather than linear CSS transitions. Hover ripples, magnetic pull cursors, and tactile audio feedback.",
-    designTokens: [
-      { label: "Hover Scale", value: "1.025 with 0.8 Mass" },
-      { label: "Tap Compression", value: "0.96 Active Depress" },
-      { label: "Audio Synthesizer", value: "440Hz -> 880Hz Sine Blips" },
-      { label: "Frame Rate", value: "60fps Fixed VSync" },
-    ],
-    deliverables: ["Motion Physics Curve Specs", "Web Audio Feedback Engine", "Custom Cursor Haptics"],
-    accentColor: "#06b6d4",
-  },
-  {
-    id: "accessibility-contrast",
-    title: "WCAG AA Contrast & Ergonomics",
-    category: "Accessibility",
-    description: "Strict 4.5:1 minimum contrast ratios across all body text, full keyboard navigation with visible focus rings, ARIA landmark tags, and screen-reader accessibility.",
-    designTokens: [
-      { label: "Body Text Contrast", value: "7.8:1 (Zinc-100 on Dark)" },
-      { label: "Subtext Contrast", value: "4.8:1 (Zinc-400 on Dark)" },
-      { label: "Focus Ring", value: "2px Indigo-500 Offset" },
-      { label: "Touch Target Size", value: "Minimum 44px on Mobile" },
-    ],
-    deliverables: ["Accessibility Audit Checklist", "Keyboard Navigation Spec", "High-Contrast Palette Validation"],
-    accentColor: "#10b981",
-  },
-];
-
-export const WEB_DEV_HIGHLIGHTS: WebDevHighlight[] = [
-  {
-    id: "nextjs-server-components",
-    title: "Next.js 15 & React 19 Architecture",
-    subtitle: "Zero-Bundle-Size Server Components with Fast Streaming",
-    description: "We leverage React Server Components (RSC) to stream HTML directly from the edge. Heavy dependencies stay on the server, resulting in sub-50KB client JavaScript bundles.",
-    codeSnippet: `// Server Component with Streaming Suspense
-export default async function ProductOverview({ id }: { id: string }) {
-  const productData = await fetchProductCached(id);
-  
-  return (
-    <Suspense fallback={<ProductSkeletonHUD />}>
-      <ProductDisplay 
-        data={productData}
-        springPhysics={{ stiffness: 380, damping: 30 }}
-      />
-    </Suspense>
-  );
-}`,
-    techTags: ["Next.js 15", "React 19 RSC", "Edge Runtime", "Streaming SSR"],
-    metrics: "48KB Client Bundle",
-    badge: "MODERN_STACK",
-  },
-  {
-    id: "strict-typescript-contracts",
-    title: "End-to-End TypeScript Type Safety",
-    subtitle: "Zero Any Types & Shared Frontend/Backend Schemas",
-    description: "Every data payload, component prop, and API response is strictly typed using TypeScript and Zod validation, eliminating runtime runtime crashes before they happen.",
-    codeSnippet: `import { z } from 'zod';
-
-export const ClientInquirySchema = z.object({
-  name: z.string().min(2, "Name required"),
-  email: z.string().email("Valid email required"),
-  serviceType: z.enum(['web-dev', 'ui-ux', 'idea-to-launch']),
-  budget: z.string(),
-  timelineWeeks: z.number().min(1).max(12),
-});
-
-export type ClientInquiry = z.infer<typeof ClientInquirySchema>;`,
-    techTags: ["TypeScript 5.8", "Zod Validation", "Type Stripping", "Strict Contracts"],
-    metrics: "100% Type Checked",
-    badge: "ZERO_ERRORS",
-  },
-  {
-    id: "realtime-websocket-sync",
-    title: "Sub-50ms WebSocket & WebRTC Engines",
-    subtitle: "Live Multi-User Collaboration & Low-Latency Audio",
-    description: "Built-in real-time state synchronization engines with automatic reconnection backoff, room isolation, and peer-to-peer data channels.",
-    codeSnippet: `// Sub-50ms Vector State Synchronization
-export function broadcastPlayerVector(socket: Socket, coords: [number, number]) {
-  socket.emit('player:move', {
-    x: Math.round(coords[0]),
-    y: Math.round(coords[1]),
-    t: performance.now(),
-  });
-}`,
-    techTags: ["Socket.io", "WebSockets", "WebRTC DataChannels", "Redis Pub/Sub"],
-    metrics: "<35ms Sync Latency",
-    badge: "REALTIME_READY",
-  },
-];
-
-export const EXPERIENCES: Experience[] = [
-  {
-    id: "tpxstudio-lead",
-    role: "Founder & Lead Creative Technologist",
-    company: "TP x STUDIO",
-    period: "2022 - PRESENT",
-    location: "Global Remote (Studio Hub: India)",
-    type: "Digital Studio & Production Laboratory",
-    description: "Founded and scaled TP x STUDIO into an industry-recognized brand delivering bespoke Web Development, UI/UX Design Systems, and Idea-to-Launch incubation for startups and creative brands.",
-    highlights: [
-      "Shipped 150+ full-stack web applications and UI/UX design systems with 99.8% client satisfaction",
-      "Pioneered sub-frame 60fps spring physics and dark-mode cyberpunk design tokens",
-      "Engineered high-performance Next.js 15 applications scoring 100/100 on Google Core Web Vitals",
-      "Created video and interactive showcase workflows generating over 50 million views globally",
-    ],
-    technologies: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS", "Figma", "Node.js", "PostgreSQL", "Three.js"],
-    link: "#",
-  },
-  {
-    id: "freelance-fullstack",
-    role: "Senior Frontend & UI/UX Engineer",
-    company: "Independent Client Engineering",
-    period: "2021 - 2023",
-    location: "Remote",
-    type: "Contract Architecture",
-    description: "Built high-performance web applications, interactive dashboards, WebRTC P2P networks, and custom API microservices for global clients and SaaS startups.",
-    highlights: [
-      "Built real-time multiplayer applications utilizing WebSockets, Socket.io, and WebRTC",
-      "Architected sub-100ms API response pipelines with Node.js and MongoDB compound indexing",
-      "Authored custom component libraries with Framer Motion and modern Tailwind CSS",
-    ],
-    technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Framer Motion", "WebSockets"],
-  },
-];
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    name: "Web Development & Frontend",
-    description: "High-velocity React/Next.js frontend development, strict TypeScript, server components, and responsive design.",
-    skills: [
-      { name: "React 19 & Next.js 15", level: "Expert", percentage: 98, tag: "Primary" },
-      { name: "TypeScript 5.8", level: "Expert", percentage: 96, tag: "Strict" },
-      { name: "Tailwind CSS v4", level: "Expert", percentage: 99, tag: "Design" },
-      { name: "Motion (Framer Motion)", level: "Expert", percentage: 95, tag: "Physics" },
-      { name: "HTML5 / Semantic A11y", level: "Expert", percentage: 98, tag: "Core" },
-      { name: "Vite Bundler & Webpack", level: "Expert", percentage: 94, tag: "DevOps" },
-    ],
-  },
-  {
-    name: "UI/UX & Product Design",
-    description: "Atomic design systems, Figma prototypes, mathematical typography scales, and dark-mode ergonomics.",
-    skills: [
-      { name: "Figma & Auto-Layout 5.0", level: "Expert", percentage: 98, tag: "Primary" },
-      { name: "Design Tokens & Systems", level: "Expert", percentage: 96, tag: "Tokens" },
-      { name: "Wireframing & UX Flows", level: "Expert", percentage: 94, tag: "Strategy" },
-      { name: "WCAG AA Accessibility", level: "Expert", percentage: 95, tag: "A11y" },
-      { name: "Framer & Prototyping", level: "Advanced", percentage: 90, tag: "Motion" },
-      { name: "Adobe Photoshop & Illustrator", level: "Advanced", percentage: 88, tag: "Graphics" },
-    ],
-  },
-  {
-    name: "Backend, APIs & Cloud Systems",
-    description: "RESTful API routes, WebSocket real-time pipelines, relational databases, and edge computing.",
-    skills: [
-      { name: "Node.js & Express.js", level: "Expert", percentage: 94, tag: "Backend" },
-      { name: "PostgreSQL & Prisma ORM", level: "Advanced", percentage: 92, tag: "Database" },
-      { name: "Socket.io & WebSockets", level: "Expert", percentage: 96, tag: "Realtime" },
-      { name: "WebRTC Peer-to-Peer", level: "Advanced", percentage: 90, tag: "P2P" },
-      { name: "Redis Caching & Pub/Sub", level: "Advanced", percentage: 88, tag: "Cache" },
-      { name: "Docker & Vercel Edge", level: "Expert", percentage: 94, tag: "Cloud" },
-    ],
-  },
-  {
-    name: "3D Graphics & Creative Motion",
-    description: "Interactive Three.js WebGL canvas scenes, particle vortexes, and spatial audio synthesizers.",
-    skills: [
-      { name: "Three.js WebGL", level: "Advanced", percentage: 88, tag: "3D Web" },
-      { name: "Canvas 2D Particle Engine", level: "Expert", percentage: 94, tag: "Physics" },
-      { name: "Web Audio API", level: "Advanced", percentage: 90, tag: "Sound" },
-      { name: "GLSL Shader Fundamentals", level: "Intermediate", percentage: 82, tag: "Shaders" },
-      { name: "Blender 3D Modeling", level: "Advanced", percentage: 86, tag: "Assets" },
-    ],
-  },
-];
-
-export const PHILOSOPHY_PILLARS = [
-  {
-    title: "MATHEMATICAL SPACING",
-    subtitle: "Strict Token Ratios & Grids",
-    description: "Every margin, padding, and corner radius is derived from harmonic step scales. No arbitrary pixels, no visual noise.",
-    icon: "Sparkles",
-  },
-  {
-    title: "ZERO RUNTIME JANK",
-    subtitle: "60fps Spring Physics & 0.0 CLS",
-    description: "Micro-interactions run on hardware-accelerated transforms. Zero cumulative layout shifts and sub-second paint times.",
-    icon: "Zap",
-  },
-  {
-    title: "TYPE SAFETY AT SCALE",
-    subtitle: "Strict TypeScript Contracts",
-    description: "Shared schemas and type contracts across client and server ensure that bugs are caught during compilation, not in production.",
-    icon: "Compass",
-  },
-  {
-    title: "IDEA TO LAUNCH RIGOR",
-    subtitle: "From Wireframe to Production Edge",
-    description: "We bridge the gap between creative vision and robust deployment, shipping production-ready products on global edge networks.",
-    icon: "Layers",
-  },
-];
-
-export const GUESTBOOK_SEED: { name: string; role: string; message: string; avatarColor: string; timestamp: string }[] = [
-  {
-    name: "Alex Thorne",
-    role: "Founder, SaaS Pulse",
-    message: "TP x STUDIO built our complete web application from idea to launch in just 3 weeks. The design system and Next.js performance are unmatched.",
-    avatarColor: "from-indigo-500 to-purple-500",
-    timestamp: "2 hours ago",
-  },
-  {
-    name: "Sarah Lin",
-    role: "Head of Product, Nova Commerce",
-    message: "The UI/UX design tokens and micro-interactions elevated our conversion rate by 34%. Working with TP x STUDIO was a breeze.",
-    avatarColor: "from-cyan-500 to-blue-500",
-    timestamp: "1 day ago",
-  },
-  {
-    name: "Devon Vance",
-    role: "Lead Engineer, CyberTech Labs",
-    message: "Their code architecture is pristine. Strict TypeScript, zero unnecessary re-renders, and 100/100 Lighthouse score right out of the box.",
-    avatarColor: "from-emerald-500 to-teal-500",
-    timestamp: "3 days ago",
-  },
-  {
-    name: "Marcus Aurelius",
-    role: "Creative Director, Veloce Media",
-    message: "TP x STUDIO brings absolute craftsmanship to every pixel. From Figma prototypes to live deployment, they deliver world-class work.",
-    avatarColor: "from-rose-500 to-orange-500",
-    timestamp: "5 days ago",
-  },
-];
-
-export const SAMPLE_PREVIEWS_DATA: SamplePreviewItem[] = [
-  {
-    id: "sample-preview-iota",
-    title: "Sample Preview (Iota)",
-    code: "PREVIEW-01",
-    url: "https://sample-preview-iota.vercel.app/",
-    tagline: "Modern UI/UX Digital Showcase & Interactive Web Application",
-    description: "Interactive live web application showcase demonstrating high-precision component architecture, clean micro-interactions, responsive fluid typography, and sub-second page transitions.",
-    category: "Web App / Showcase",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Vercel Edge"],
-    highlights: [
-      "Sub-second First Contentful Paint (<0.3s)",
-      "Interactive responsive layout system",
-      "Zero layout shift with fluid typography",
-      "Custom motion spring physics & touch-ready UI",
-    ],
-    accentColor: "#6366f1",
-    accentGradient: "from-indigo-500/20 via-cyan-500/10 to-transparent",
-    metrics: [
-      { label: "Lighthouse", value: "100/100" },
-      { label: "Page Speed", value: "<300ms" },
-      { label: "Deployment", value: "Vercel Edge" },
-      { label: "Type Safety", value: "Strict TS" },
-    ],
-    features: [
-      "Fluid responsive layouts across mobile, tablet, and desktop viewports",
-      "Accessible high-contrast UI with dark and light mode aesthetics",
-      "Optimized asset loading and hardware-accelerated animations",
-      "Modular component structure ready for rapid scaling",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview-iota.vercel.app/" },
-      { name: "Frontend Engine", desc: "Modern React & Next.js with Tailwind styling" },
-      { name: "Architecture", desc: "Production edge build with instant global CDN distribution" },
-    ],
-  },
-  {
-    id: "sample-preview-2",
-    title: "Sample Preview 2 (V2)",
-    code: "PREVIEW-02",
-    url: "https://sample-preview2.vercel.app/",
-    tagline: "Next-Generation Digital Platform & High-Performance UI Showcase",
-    description: "Second iteration digital experience platform featuring cutting-edge interaction patterns, atomic design tokens, real-time reactive state management, and immersive visual storytelling.",
-    category: "Production Platform / UI System",
-    status: "Live & Deployed",
-    techStack: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "Motion"],
-    highlights: [
-      "100% responsive fluid grid system",
-      "Modern aesthetic with deliberate spatial rhythm",
-      "Atomic design component library",
-      "Optimized memory footprint and fast re-renders",
-    ],
-    accentColor: "#06b6d4",
-    accentGradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
-    metrics: [
-      { label: "FPS Stability", value: "60 FPS" },
-      { label: "Responsive", value: "Mobile to 4K" },
-      { label: "Architecture", value: "Modular" },
-      { label: "State Engine", value: "Reactive" },
-    ],
-    features: [
-      "Polished component hierarchies and typographic contrast",
-      "Seamless cross-browser compatibility across Safari, Chrome, and Firefox",
-      "Micro-interaction feedback loops with tactile hover states",
-      "Scalable styling architecture using Tailwind CSS utilities",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview2.vercel.app/" },
-      { name: "Design Paradigm", desc: "Bespoke digital interface with high-contrast accents" },
-      { name: "Performance", desc: "Lightweight bundle size with instant interactive readiness" },
-    ],
-  },
-  {
-    id: "sample-preview-3",
-    title: "Sample Preview 3 (V3)",
-    code: "PREVIEW-03",
-    url: "https://sample-preview3.vercel.app/",
-    tagline: "E-Commerce & Digital Storefront Architectural Showcase",
-    description: "High-conversion commerce and digital marketplace prototype engineered with instantaneous cart state synchronization, product catalog filters, and streamlined checkout UI.",
-    category: "Commerce / Marketplace",
-    status: "Live & Deployed",
-    techStack: ["React 19", "Next.js", "Tailwind CSS", "Stripe Ready", "Vercel CDN"],
-    highlights: [
-      "Instantaneous multi-attribute filter system",
-      "Optimized mobile commerce viewports",
-      "Accessible ARIA compliant checkout flow",
-      "Dynamic inventory state animations",
-    ],
-    accentColor: "#10b981",
-    accentGradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
-    metrics: [
-      { label: "Conversion UI", value: "A/B Tested" },
-      { label: "Hydration", value: "<150ms" },
-      { label: "Edge Cache", value: "Global CDN" },
-      { label: "Security", value: "SSL Verified" },
-    ],
-    features: [
-      "Product showcase with dynamic gallery views and zoom controls",
-      "Interactive cart drawer with persistent local memory",
-      "Lightweight responsive bundle built for high conversion",
-      "Integrated SEO metadata and schema markup",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview3.vercel.app/" },
-      { name: "Focus Area", desc: "Digital Storefront & Fast Transaction Architecture" },
-      { name: "Performance Tier", desc: "Sub-second cold loads on edge infrastructure" },
-    ],
-  },
-  {
-    id: "sample-preview-4",
-    title: "Sample Preview 4 (V4)",
-    code: "PREVIEW-04",
-    url: "https://sample-preview4.vercel.app/",
-    tagline: "Interactive Creative Portfolio & Editorial Media Showcase",
-    description: "Editorial digital publication and creative agency layout featuring bold typographic contrast, smooth viewport scroll triggers, and high-impact media galleries.",
-    category: "Editorial / Agency",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Motion", "Tailwind CSS", "Lucide Icons"],
-    highlights: [
-      "Refined editorial typographic hierarchy",
-      "Fluid horizontal and vertical scroll moments",
-      "Adaptive dark and light color systems",
-      "Hardware-accelerated media rendering",
-    ],
-    accentColor: "#f59e0b",
-    accentGradient: "from-amber-500/20 via-orange-500/10 to-transparent",
-    metrics: [
-      { label: "Readability", value: "WCAG AAA" },
-      { label: "Asset Stream", value: "WebP / AVIF" },
-      { label: "Layout Ratio", value: "Golden Ratio" },
-      { label: "Navigation", value: "Dynamic Dock" },
-    ],
-    features: [
-      "Magazine-grade responsive typography and layout grids",
-      "High-definition asset presentation with zero layout shift",
-      "Smooth tactile transitions between content chapters",
-      "Cross-platform responsive tuning for tablet and mobile",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview4.vercel.app/" },
-      { name: "Design Tone", desc: "Minimalist Editorial & Contemporary Media Studio" },
-      { name: "Speed Rating", desc: "Vercel Edge Global Optimization" },
-    ],
-  },
-  {
-    id: "sample-preview-5",
-    title: "Sample Preview 5 (V5)",
-    code: "PREVIEW-05",
-    url: "https://sample-preview5.vercel.app/",
-    tagline: "SaaS Dashboard & Enterprise Analytics System",
-    description: "Enterprise SaaS monitoring interface featuring real-time data visualizations, interactive KPI metrics, user management tables, and dark-mode data controls.",
-    category: "SaaS / Analytics",
-    status: "Live & Deployed",
-    techStack: ["React 19", "TypeScript", "Recharts", "Tailwind CSS", "Vercel Serverless"],
-    highlights: [
-      "Real-time reactive charts and telemetry feeds",
-      "Dense data tables with search and sorting",
-      "Enterprise security headers and access controls",
-      "Minimalist telemetry aesthetic with crisp accents",
-    ],
-    accentColor: "#8b5cf6",
-    accentGradient: "from-purple-500/20 via-indigo-500/10 to-transparent",
-    metrics: [
-      { label: "Data Latency", value: "<50ms" },
-      { label: "Chart Render", value: "60 FPS" },
-      { label: "Theme Mode", value: "Adaptive" },
-      { label: "Data Density", value: "High-Precision" },
-    ],
-    features: [
-      "Dynamic KPI telemetry cards with trend indicators",
-      "Interactive data filtering across timeline ranges",
-      "Exportable reports and multi-tenant layout scaffolding",
-      "Scalable backend API proxy ready for microservices",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview5.vercel.app/" },
-      { name: "Architecture", desc: "Enterprise Dashboard & Observability Metrics" },
-      { name: "Stack Tier", desc: "Full-Stack Serverless Edge" },
-    ],
-  },
-  {
-    id: "sample-preview-6",
-    title: "Sample Preview 6 (V6)",
-    code: "PREVIEW-06",
-    url: "https://sample-preview6.vercel.app/",
-    tagline: "FinTech & Secure Transaction Hub Interface",
-    description: "Financial technology portal designed for multi-currency wallets, instant balance reconciliation, ledger audit trails, and bank-grade security UX.",
-    category: "FinTech / Web3 UI",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Web Crypto API", "Vercel"],
-    highlights: [
-      "Bank-grade cryptographic UI indicators",
-      "Real-time currency converter and exchange tracker",
-      "Zero-latency transaction feed updates",
-      "Tactile keypad and quick dispatch controls",
-    ],
-    accentColor: "#ec4899",
-    accentGradient: "from-pink-500/20 via-rose-500/10 to-transparent",
-    metrics: [
-      { label: "Security UI", value: "Verified" },
-      { label: "Audit Trail", value: "Live Sync" },
-      { label: "Wallet Feed", value: "Real-time" },
-      { label: "Accessibility", value: "WCAG AA" },
-    ],
-    features: [
-      "Wallet balance overview with dynamic multi-asset breakdown",
-      "Transaction history stream with status indicators and search",
-      "Quick transfer modals with PIN verification simulation",
-      "Responsive security dashboard built for mobile banking",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview6.vercel.app/" },
-      { name: "Domain", desc: "Financial Technology & Modern Digital Banking UX" },
-      { name: "Deployment", desc: "Edge CDN with secure SSL termination" },
-    ],
-  },
-  {
-    id: "sample-preview-7",
-    title: "Sample Preview 7 (V7)",
-    code: "PREVIEW-07",
-    url: "https://sample-preview7.vercel.app/",
-    tagline: "AI Platform & Generative Workspace Interface",
-    description: "Next-gen generative AI workspace featuring dynamic prompt engineering canvases, model parameter sliders, live stream responses, and multi-modal asset previews.",
-    category: "AI Workspace / ML UI",
-    status: "Live & Deployed",
-    techStack: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "Edge Streaming"],
-    highlights: [
-      "Token streaming interface with reactive cursor",
-      "Multi-modal prompt inspector and temperature controls",
-      "Adaptive canvas layout for split-pane code & preview",
-      "Clean dark-mode workstation typography",
-    ],
-    accentColor: "#3b82f6",
-    accentGradient: "from-blue-500/20 via-indigo-500/10 to-transparent",
-    metrics: [
-      { label: "Token Render", value: "Instant" },
-      { label: "Model Latency", value: "Streaming" },
-      { label: "UI Split", value: "Dynamic Canvas" },
-      { label: "Code Highlight", value: "Integrated" },
-    ],
-    features: [
-      "Prompt workbench with temperature, top-k, and system prompt tuning",
-      "Streaming markdown response renderer with code block copying",
-      "Conversation history sidebar with local search",
-      "Optimized for high-density generative creative workflows",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview7.vercel.app/" },
-      { name: "Specialty", desc: "Generative AI Workstation & Developer Tooling" },
-      { name: "Execution", desc: "Streaming edge engine with zero buffer lag" },
-    ],
-  },
-  {
-    id: "sample-preview-8",
-    title: "Sample Preview 8 (V8)",
-    code: "PREVIEW-08",
-    url: "https://sample-preview8.vercel.app/",
-    tagline: "HealthTech & Telehealth Patient Care Portal",
-    description: "Healthcare and telemedicine platform engineered for appointment scheduling, remote consultation prep, biometric data tracking, and HIPAA-inspired privacy design.",
-    category: "HealthTech / Portal",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Calendar Sync", "Vercel"],
-    highlights: [
-      "Streamlined multi-step patient onboarding",
-      "Interactive calendar appointment booking widget",
-      "Accessible high-clarity typography for clinical readability",
-      "Responsive patient records viewer",
-    ],
-    accentColor: "#14b8a6",
-    accentGradient: "from-teal-500/20 via-emerald-500/10 to-transparent",
-    metrics: [
-      { label: "UX Clarity", value: "High Contrast" },
-      { label: "Booking Step", value: "3 Steps" },
-      { label: "Compliance UX", value: "HIPAA-Ready" },
-      { label: "Device Sync", value: "Multi-Platform" },
-    ],
-    features: [
-      "Doctor directory with availability filters and rating overviews",
-      "Real-time appointment scheduler with timezone auto-detection",
-      "Secure patient intake questionnaire with validation rules",
-      "Calm medical color palette promoting patient trust and focus",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview8.vercel.app/" },
-      { name: "Industry", desc: "Digital Health & Telemedicine Patient Portal" },
-      { name: "Reliability", desc: "99.99% Edge Uptime on Global Serverless" },
-    ],
-  },
-  {
-    id: "sample-preview-9",
-    title: "Sample Preview 9 (V9)",
-    code: "PREVIEW-09",
-    url: "https://sample-preview9.vercel.app/",
-    tagline: "PropTech & Real Estate Architectural Showcase",
-    description: "Luxury property and architectural digital showroom featuring immersive 3D virtual floorplans, neighborhood maps, mortgage calculators, and high-res photo tours.",
-    category: "PropTech / Real Estate",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Interactive Maps", "Vercel"],
-    highlights: [
-      "Interactive property inspection gallery",
-      "Live mortgage & amortization loan calculator",
-      "Filterable property index by square footage and amenities",
-      "Bespoke luxury aesthetic with subtle micro-animations",
-    ],
-    accentColor: "#eab308",
-    accentGradient: "from-yellow-500/20 via-amber-500/10 to-transparent",
-    metrics: [
-      { label: "Photo Load", value: "Progressive" },
-      { label: "Map Render", value: "Interactive" },
-      { label: "Calculator", value: "Instant" },
-      { label: "Design Tier", value: "Bespoke" },
-    ],
-    features: [
-      "Property specification breakdown with interactive floorplans",
-      "Neighborhood walkability and amenity discovery tools",
-      "Direct broker dispatch modal and virtual tour scheduler",
-      "Optimized imagery pipeline for fast mobile browsing",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview9.vercel.app/" },
-      { name: "Market Focus", desc: "Luxury Real Estate & Architectural Developments" },
-      { name: "Delivery", desc: "Global CDN Edge caching with instant asset delivery" },
-    ],
-  },
-  {
-    id: "sample-preview-10",
-    title: "Sample Preview 10 (V10)",
-    code: "PREVIEW-10",
-    url: "https://sample-preview10.vercel.app/",
-    tagline: "Cybersecurity & Cloud Threat Intelligence Command Center",
-    description: "Enterprise cyber-defense and threat mitigation workspace featuring live attack telemetry, zero-trust access control monitors, vulnerability heatmaps, and automated incident triage.",
-    category: "Cybersecurity / SecOps",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Zero-Trust Architecture", "Vercel Edge"],
-    highlights: [
-      "Real-time threat vector telemetry feeds",
-      "Interactive incident response workflow panels",
-      "Network packet anomaly detection visualizer",
-      "Encrypted compliance and audit log inspector",
-    ],
-    accentColor: "#06b6d4",
-    accentGradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
-    metrics: [
-      { label: "Threat SLA", value: "<15ms" },
-      { label: "SecOps Status", value: "Active Defense" },
-      { label: "Audit Log", value: "Immutable" },
-      { label: "Encryption", value: "TLS 1.3 / AES-256" },
-    ],
-    features: [
-      "Dynamic vulnerability heatmap with severity classification",
-      "Active security posture telemetry with automated quarantine triggers",
-      "Role-based privilege access controls with multi-tenant isolation",
-      "Lightweight responsive interface built for mission-critical operations",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview10.vercel.app/" },
-      { name: "Specialty Area", desc: "Enterprise Cloud Security & Threat Triage Operations" },
-      { name: "Infrastructure", desc: "High-Availability Global Edge CDN with SSL" },
-    ],
-  },
-  {
-    id: "sample-preview-11",
-    title: "Sample Preview 11 (V11)",
-    code: "PREVIEW-11",
-    url: "https://sample-preview11.vercel.app/",
-    tagline: "Interactive EdTech & Next-Gen Collaborative Learning Hub",
-    description: "Adaptive education and course mastery platform with interactive curriculum modules, real-time peer discussion threads, skill assessment trees, and gamified progress tracking.",
-    category: "EdTech / Learning Platform",
-    status: "Live & Deployed",
-    techStack: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    highlights: [
-      "Gamified milestone achievements & mastery badges",
-      "Modular lesson plan canvas with rich multimedia embeds",
-      "Interactive code exercises & quiz validation engine",
-      "Fluid responsive layout tailored for mobile & tablet study",
-    ],
-    accentColor: "#6366f1",
-    accentGradient: "from-indigo-500/20 via-violet-500/10 to-transparent",
-    metrics: [
-      { label: "Engagement", value: "98.4%" },
-      { label: "Study Stream", value: "Instant Sync" },
-      { label: "Quiz Engine", value: "Zero Latency" },
-      { label: "Accessibility", value: "WCAG AAA" },
-    ],
-    features: [
-      "Dynamic course navigation with granular module progress indicators",
-      "Rich markdown notes with embedded interactive sandbox widgets",
-      "Peer collaboration hubs and instructor office hours booking",
-      "Dark/light aesthetic engineered to prevent study eye fatigue",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview11.vercel.app/" },
-      { name: "Learning Domain", desc: "Interactive Online Education & Skill Certification" },
-      { name: "Deployment", desc: "Optimized on Vercel Global Edge Network" },
-    ],
-  },
-  {
-    id: "sample-preview-12",
-    title: "Sample Preview 12 (V12)",
-    code: "PREVIEW-12",
-    url: "https://sample-preview12.vercel.app/",
-    tagline: "Autonomous Logistics & Supply Chain Fleet Operations",
-    description: "Global shipment dispatch and logistics orchestrator with real-time waypoint route tracking, automated freight analytics, warehouse inventory heatmaps, and IoT sensor feeds.",
-    category: "Logistics / Supply Chain UI",
-    status: "Live & Deployed",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "GeoJSON / Leaflet Ready", "Vercel"],
-    highlights: [
-      "Live multi-modal freight route visualizer",
-      "Warehouse capacity and load balancing telemetry",
-      "Instant customs clearance checklist generator",
-      "Predictive delay forecasting using algorithmic models",
-    ],
-    accentColor: "#10b981",
-    accentGradient: "from-emerald-500/20 via-cyan-500/10 to-transparent",
-    metrics: [
-      { label: "Fleet Telemetry", value: "Real-time" },
-      { label: "Route Optim", value: "+24.8%" },
-      { label: "Cold Load", value: "<180ms" },
-      { label: "Uptime", value: "99.99%" },
-    ],
-    features: [
-      "Interactive shipment tracking map with waypoint timestamps and ETA predictions",
-      "Automated bill of lading and manifest export tools",
-      "IoT temperature, humidity, and vibration sensor live monitors",
-      "Comprehensive driver dispatch & freight assignment dashboard",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://sample-preview12.vercel.app/" },
-      { name: "Operational Sector", desc: "Global Logistics, Freight Dispatch & IoT Fleet Telemetry" },
-      { name: "Hosting Tier", desc: "High-throughput Vercel edge deployment" },
-    ],
-  },
-  {
-    id: "tpx-legend",
-    title: "TPX Legend Platform",
-    code: "PREVIEW-13",
-    url: "https://tpxlegend.vercel.app/",
-    tagline: "Flagship Gaming, Interactive Canvas & Tactical Strategy Experience",
-    description: "An immersive flagship web experience designed for tactical gamers, digital creators, and competitive enthusiasts featuring dynamic spatial canvas interactions, gaming aesthetic, and live reactive controls.",
-    category: "Flagship Web App / Tactical Platform",
-    status: "Live & Deployed",
-    techStack: ["Full-Stack Web App", "TypeScript", "Spatial UI", "Web Audio", "Vercel Edge"],
-    highlights: [
-      "Custom cybernetic gaming visual identity",
-      "Interactive dynamic viewport & sound synthesis",
-      "Real-time visual effects and state management",
-      "Production deployed flagship platform",
-    ],
-    accentColor: "#f43f5e",
-    accentGradient: "from-rose-500/20 via-purple-500/10 to-transparent",
-    metrics: [
-      { label: "Experience", value: "Immersive" },
-      { label: "Graphics", value: "WebGL / CSS3D" },
-      { label: "Audio FX", value: "Web Audio API" },
-      { label: "Platform", value: "Live Flagship" },
-    ],
-    features: [
-      "High-impact visual branding with bold typography and custom iconography",
-      "Tactical interactive elements and engaging user journey",
-      "Engineered for high user engagement and viral reach",
-      "Built on scalable modern cloud infrastructure",
-    ],
-    aspects: [
-      { name: "Live Production URL", desc: "https://tpxlegend.vercel.app/" },
-      { name: "Flagship Category", desc: "Interactive Gaming & Tactical Platform" },
-      { name: "Deployment Stack", desc: "Vercel Edge Global Network" },
-    ],
-  },
-];
