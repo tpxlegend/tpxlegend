@@ -64,11 +64,12 @@ export default function Navbar({
               e.preventDefault();
               handleLinkClick('home');
             }}
-            className="font-display text-2xl font-extrabold tracking-tight text-[#141414] whitespace-nowrap shrink-0 flex items-baseline transition-transform duration-150 hover:scale-[1.02]"
-            aria-label="Tayan Patra Home"
+            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141414] whitespace-nowrap shrink-0 flex items-baseline gap-1.5 transition-transform duration-150 hover:scale-[1.02]"
+            aria-label="TP x STUDIO Home"
           >
             <span>TP</span>
-            <span className="text-[#F26722]">.</span>
+            <span className="text-[#F26722]">x</span>
+            <span>STUDIO</span>
           </a>
 
           {/* Zone 2: Desktop Nav Links */}
