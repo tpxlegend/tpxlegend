@@ -12,11 +12,21 @@ export interface ProjectItem {
   description: string;
   fullDescription: string;
   stack: string[];
-  mockupType: 'pixelcraft' | 'zigoseries' | 'penzy' | 'pinzogo' | 'anonyx';
+  mockupType:
+    | 'pixelcraft'
+    | 'zigoseries'
+    | 'penzy'
+    | 'pinzogo'
+    | 'anonyx'
+    | 'wavebits'
+    | 'momemovies'
+    | 'getiy'
+    | 'siabrawl';
   year: string;
   role: string;
   highlights: string[];
-  liveUrl: string;
+  liveUrl?: string;
+  githubUrl?: string;
   featured: boolean;
 }
 
@@ -156,6 +166,80 @@ export const MORE_SKILLS: SkillItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'wavebits',
+    title: 'WaveBits',
+    description: 'Open-source Android music player with multi-source streaming, offline downloads, and synchronized lyrics.',
+    fullDescription:
+      'An open-source Android music player engineered with Kotlin, Jetpack Compose, and Material 3, paired with a dedicated web showcase. Aggregates multiple music sources with offline downloads, synchronized lyrics, glassmorphism/AMOLED themes, and Discord RPC integration.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3'],
+    mockupType: 'wavebits',
+    year: '2025',
+    role: 'Creator & Android / Web Developer',
+    highlights: [
+      'Built an expressive Material 3 & AMOLED glass player interface with synchronized lyrics.',
+      'Engineered multi-source audio aggregation, offline downloads, and isolated extension support.',
+      'Published open-source repository alongside a responsive Vercel showcase site.',
+    ],
+    liveUrl: 'https://wavebits.vercel.app/',
+    githubUrl: 'https://github.com/tpxlegend/WaveBits',
+    featured: true,
+  },
+  {
+    id: 'mome-movies',
+    title: 'MOME Movies',
+    description: 'Native Android movie & show streaming app featuring modular providers, offline downloads, and glass UI.',
+    fullDescription:
+      'A native Android movie and television streaming application accompanied by an official web portal. Designed around modular streaming providers, ad-free HD+ playback, offline downloads, and a dynamic glass-inspired media discovery interface.',
+    stack: ['Kotlin', 'Android', 'Glass UI'],
+    mockupType: 'momemovies',
+    year: '2025',
+    role: 'Lead Developer & UI Designer',
+    highlights: [
+      'Architected modular content provider pipelines with fast search and catalog browsing.',
+      'Delivered ad-free HD+ streaming, offline download queues, and smooth media playback.',
+      'Built a clean web landing experience deployed on Vercel alongside the GitHub repository.',
+    ],
+    liveUrl: 'https://mome-movies.vercel.app/',
+    githubUrl: 'https://github.com/tpxlegend/mome-movies',
+    featured: true,
+  },
+  {
+    id: 'siabrawl',
+    title: 'SiaBrawl',
+    description: 'Fast-paced interactive browser brawl web experience with responsive controls and lively UI.',
+    fullDescription:
+      'An interactive browser-based brawl experience built for instant arcade play directly on the web. Combines crisp visual feedback, responsive keyboard/touch controls, and lightweight deployment on Vercel.',
+    stack: ['React', 'JavaScript', 'Vercel'],
+    mockupType: 'siabrawl',
+    year: '2025',
+    role: 'Creator & Frontend Developer',
+    highlights: [
+      'Designed an energetic arcade-inspired web interface tuned for desktop and mobile play.',
+      'Implemented smooth frame-synced animations and responsive combat state feedback.',
+      'Deployed on Vercel for instant zero-install browser access.',
+    ],
+    liveUrl: 'https://siabrawl.vercel.app/',
+    featured: true,
+  },
+  {
+    id: 'getiy',
+    title: 'Getiy',
+    description: 'Open-source Android media downloader supporting fast downloads across 1,800+ websites.',
+    fullDescription:
+      'A lightweight, open-source Android media downloader engineered to extract and save video and audio streams from over 1,800 supported websites directly onto mobile devices with clean format controls.',
+    stack: ['Kotlin', 'Android', 'Media Engine'],
+    mockupType: 'getiy',
+    year: '2025',
+    role: 'Creator & Android Developer',
+    highlights: [
+      'Built universal media link parsing supporting 1,800+ web video and audio platforms.',
+      'Designed a streamlined mobile queue with resolution, audio extraction, and progress tracking.',
+      'Maintained open-source releases and documentation on GitHub.',
+    ],
+    githubUrl: 'https://github.com/tpxlegend/Getiy',
+    featured: true,
+  },
   {
     id: 'pixel-craft',
     title: 'Pixel Craft',
@@ -311,98 +395,48 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-export interface LiveDemoItem {
+export interface FaqItem {
   id: string;
-  title: string;
-  tagline: string;
-  category: string;
-  liveUrl: string;
-  stack: string[];
-  description: string;
-  highlights: string[];
-  year: string;
+  question: string;
+  answer: string;
 }
 
-export const LIVE_DEMOS: LiveDemoItem[] = [
+export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'pixel-craft',
-    title: 'Pixel Craft Studio',
-    tagline: 'Online Photo Editing & Creative Canvas Studio',
-    category: 'Creative Tool',
-    liveUrl: 'https://pixelcraftart.vercel.app/',
-    stack: ['React', 'TypeScript', 'HTML5 Canvas', 'Tailwind CSS'],
-    description:
-      'Interactive browser-based photo editing workspace with real-time filter pipelines, color grading sliders, and instant canvas export.',
-    highlights: [
-      'Real-time non-destructive image adjustment sliders',
-      'Zero-latency HTML5 Canvas rendering pipeline',
-      'Responsive desktop and mobile editing interface',
-    ],
-    year: '2025',
+    id: 'faq-services',
+    question: 'What services does TP x STUDIO offer?',
+    answer:
+      'TP x STUDIO specializes in full-stack web development (React, Next.js, TypeScript, Node.js, PHP, and MySQL), responsive landing pages, interactive web apps, and cinematic video editing & motion graphics in Premiere Pro and After Effects.',
   },
   {
-    id: 'zigo-series',
-    title: 'Zigo Series',
-    tagline: 'Modern Streaming Directory & Content Discovery Platform',
-    category: 'Streaming Platform',
-    liveUrl: 'https://zigoseries.vercel.app/',
-    stack: ['React', 'JavaScript', 'CSS3', 'Vercel'],
-    description:
-      'High-speed streaming directory engineered with instant search, category filtering, and responsive media cards.',
-    highlights: [
-      'Instant client-side search and genre filtering',
-      'Adaptive grid layout for mobile, tablet, and desktop',
-      'Sub-second navigation transitions',
-    ],
-    year: '2025',
+    id: 'faq-timeline',
+    question: 'How long does a typical project take to launch?',
+    answer:
+      'A focused portfolio or landing page typically ships in 1 to 2 weeks, while custom full-stack web applications take 3 to 6 weeks depending on backend integrations and interactive scope. Video and motion editing turnarounds usually range from 2 to 5 days.',
   },
   {
-    id: 'penzy',
-    title: 'Penzy Arena',
-    tagline: 'Interactive Browser-Based Penfight Game',
-    category: 'Web Game',
-    liveUrl: 'https://penzy.vercel.app/',
-    stack: ['JavaScript', 'HTML5 Physics', 'CSS3'],
-    description:
-      'Tactile turn-based penfight game built for the browser with custom collision physics, power meters, and instant rematch loops.',
-    highlights: [
-      'Custom 2D impulse and friction physics engine',
-      'Turn-based local multiplayer & bot opponent modes',
-      'Smooth 60fps canvas animation loop',
-    ],
-    year: '2024',
+    id: 'faq-pricing',
+    question: 'How do pricing and project milestones work?',
+    answer:
+      'Every engagement starts with a clear, fixed-scope or milestone-based estimate agreed upfront after our discovery call—so you always know deliverables, timelines, and costs before development begins.',
   },
   {
-    id: 'pinzo-go',
-    title: 'Pinzo Go',
-    tagline: 'Responsive Interactive Web Application',
-    category: 'Web App',
-    liveUrl: 'https://pinzo-go.vercel.app/',
-    stack: ['React', 'TypeScript', 'CSS3'],
-    description:
-      'Modern interactive web application showcasing clean user flows, fluid micro-interactions, and cross-device responsiveness.',
-    highlights: [
-      'Fluid responsive layout across all breakpoints',
-      'Clean component architecture & state management',
-      'Optimized Lighthouse performance metrics',
-    ],
-    year: '2024',
+    id: 'faq-revisions',
+    question: 'What does communication and revision feedback look like?',
+    answer:
+      'You work directly with Tayan Patra from concept through launch. You receive live staging preview links at each milestone with dedicated revision rounds to fine-tune layout, animations, responsiveness, and copy.',
   },
   {
-    id: 'anonyx',
-    title: 'Anonyx Chat',
-    tagline: 'Anonymous Real-Time Messaging Web App',
-    category: 'Communication',
-    liveUrl: 'https://anonyx.vercel.app/',
-    stack: ['Node.js', 'JavaScript', 'MySQL'],
-    description:
-      'Privacy-first anonymous messaging application featuring distraction-free conversation threads and fast session routing.',
-    highlights: [
-      'Low-latency message delivery architecture',
-      'Zero-friction anonymous session onboarding',
-      'Clean mobile-first chat interface',
-    ],
-    year: '2024',
+    id: 'faq-tech-hosting',
+    question: 'Do you handle hosting, domains, and SEO setup?',
+    answer:
+      'Yes. Production builds are deployed with clean GitHub version control, zero-downtime Vercel or custom server hosting, SSL, Open Graph metadata, and Lighthouse performance optimization out of the box.',
+  },
+  {
+    id: 'faq-support',
+    question: 'Do you provide post-launch support and updates?',
+    answer:
+      'Absolutely. After launch, TP x STUDIO offers ongoing maintenance, UI refinements, new feature additions, and video/creative updates whenever your product or brand grows.',
   },
 ];
 
@@ -419,8 +453,8 @@ export const CONTACT_INFO = {
   portfolioUrl: 'https://tpxstudio.vercel.app',
   socials: {
     github: 'https://github.com/tpxlegend',
-    linkedin: 'https://linkedin.com',
-    twitter: 'https://x.com',
+    discord: 'https://discord.gg/h6RNyJ3H',
+    discordCommunity: 'https://discord.gg/naHMrvT72j',
     email: 'mailto:captainbl1z3.in@gmail.com',
   },
 };

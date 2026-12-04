@@ -365,6 +365,118 @@ export function PgsAppMockup() {
   );
 }
 
+export function WaveBitsMockup() {
+  return (
+    <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+      {/* Sleek Mobile Music Player */}
+      <rect x="108" y="14" width="104" height="164" rx="18" fill="#18181B" />
+      <rect x="113" y="19" width="94" height="154" rx="14" fill="#141414" />
+      {/* Album Art Card */}
+      <rect x="123" y="30" width="74" height="62" rx="9" fill="#27272A" />
+      <circle cx="160" cy="61" r="18" fill="#F26722" />
+      <circle cx="160" cy="61" r="6" fill="#141414" />
+      {/* Track Title + Equalizer */}
+      <rect x="123" y="100" width="48" height="5" rx="2.5" fill="#FFFFFF" />
+      <rect x="123" y="109" width="32" height="3.5" rx="1.75" fill="#A1A1AA" />
+      {/* Audio Waveform Bars */}
+      <rect x="123" y="124" width="4" height="12" rx="2" fill="#F26722" />
+      <rect x="131" y="120" width="4" height="16" rx="2" fill="#F26722" />
+      <rect x="139" y="125" width="4" height="11" rx="2" fill="#F26722" />
+      <rect x="147" y="118" width="4" height="18" rx="2" fill="#FFFFFF" />
+      <rect x="155" y="122" width="4" height="14" rx="2" fill="#FFFFFF" />
+      <rect x="163" y="126" width="4" height="10" rx="2" fill="#52525B" />
+      <rect x="171" y="121" width="4" height="15" rx="2" fill="#52525B" />
+      <rect x="179" y="124" width="4" height="12" rx="2" fill="#52525B" />
+      <rect x="187" y="127" width="4" height="9" rx="2" fill="#52525B" />
+      {/* Player Controls */}
+      <circle cx="160" cy="154" r="10" fill="#F26722" />
+      <path d="M157 149L165 154L157 159V149Z" fill="#FFFFFF" />
+      <rect x="132" y="151" width="8" height="6" rx="2" fill="#A1A1AA" />
+      <rect x="180" y="151" width="8" height="6" rx="2" fill="#A1A1AA" />
+    </svg>
+  );
+}
+
+export function MomeMoviesMockup() {
+  return (
+    <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+      {/* Cinema Tablet Frame */}
+      <rect x="44" y="24" width="232" height="142" rx="13" fill="#18181B" />
+      <rect x="51" y="31" width="218" height="128" rx="8" fill="#141414" />
+      {/* Top Bar */}
+      <rect x="61" y="40" width="44" height="6" rx="2" fill="#F26722" />
+      <rect x="220" y="39" width="38" height="8" rx="4" fill="#27272A" />
+      {/* Hero Movie Spotlight */}
+      <rect x="61" y="54" width="198" height="50" rx="7" fill="#27272A" />
+      <circle cx="84" cy="79" r="12" fill="#F26722" />
+      <path d="M81 74L90 79L81 84V74Z" fill="#FFFFFF" />
+      <rect x="104" y="70" width="84" height="6" rx="2" fill="#FFFFFF" />
+      <rect x="104" y="81" width="56" height="4" rx="2" fill="#A1A1AA" />
+      <rect x="218" y="71" width="30" height="14" rx="4" fill="#F26722" />
+      {/* Poster Row */}
+      <rect x="61" y="112" width="44" height="38" rx="5" fill="#F26722" opacity="0.9" />
+      <rect x="112" y="112" width="44" height="38" rx="5" fill="#3F3F46" />
+      <rect x="163" y="112" width="44" height="38" rx="5" fill="#FAF6F3" />
+      <rect x="214" y="112" width="45" height="38" rx="5" fill="#27272A" />
+    </svg>
+  );
+}
+
+export function GetiyMockup() {
+  return (
+    <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+      {/* Downloader App Card */}
+      <rect x="60" y="24" width="200" height="142" rx="14" fill="#FFFFFF" stroke="#18181B" strokeWidth="2.5" />
+      <rect x="68" y="32" width="184" height="126" rx="9" fill="#FAF6F3" />
+      {/* Header + URL Input */}
+      <rect x="80" y="44" width="52" height="7" rx="2.5" fill="#141414" />
+      <rect x="206" y="43" width="34" height="9" rx="4.5" fill="#F26722" />
+      <rect x="80" y="60" width="160" height="22" rx="6" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1.2" />
+      <rect x="88" y="69" width="96" height="4" rx="2" fill="#A1A1AA" />
+      {/* Format Selection Chips */}
+      <rect x="80" y="90" width="48" height="18" rx="5" fill="#141414" />
+      <rect x="134" y="90" width="48" height="18" rx="5" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1" />
+      <rect x="188" y="90" width="52" height="18" rx="5" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1" />
+      {/* Download Progress Row */}
+      <rect x="80" y="118" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1" />
+      <circle cx="96" cy="132" r="7" fill="#F26722" />
+      <path d="M96 128V135M96 135L93 132M96 135L99 132" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="110" y="127" width="76" height="4" rx="2" fill="#141414" />
+      <rect x="110" y="135" width="116" height="4" rx="2" fill="#E4E4E7" />
+      <rect x="110" y="135" width="82" height="4" rx="2" fill="#F26722" />
+    </svg>
+  );
+}
+
+export function SiaBrawlMockup() {
+  return (
+    <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+      {/* Arcade Browser Frame */}
+      <rect x="46" y="24" width="228" height="142" rx="12" fill="#18181B" />
+      <rect x="52" y="30" width="216" height="130" rx="8" fill="#141414" />
+      {/* Top Health Bars */}
+      <rect x="64" y="42" width="76" height="9" rx="4.5" fill="#27272A" />
+      <rect x="64" y="42" width="58" height="9" rx="4.5" fill="#F26722" />
+      <circle cx="160" cy="46.5" r="9" fill="#FFFFFF" />
+      <rect x="180" y="42" width="76" height="9" rx="4.5" fill="#27272A" />
+      <rect x="200" y="42" width="56" height="9" rx="4.5" fill="#FFFFFF" />
+      {/* Arena Stage */}
+      <rect x="64" y="62" width="192" height="82" rx="8" fill="#1F1F23" stroke="#3F3F46" strokeWidth="1.2" />
+      {/* Left Fighter */}
+      <circle cx="114" cy="100" r="18" fill="#F26722" />
+      <path d="M126 94L146 86L134 106Z" fill="#FFFFFF" />
+      {/* Impact Spark */}
+      <path d="M156 88L162 96L172 92L165 102L173 110L161 107L155 116L154 105L145 101L154 96Z" fill="#F26722" />
+      {/* Right Fighter */}
+      <circle cx="206" cy="102" r="18" fill="#FFFFFF" />
+      <rect x="196" y="96" width="10" height="5" rx="2.5" fill="#141414" />
+      {/* Floor Shadow */}
+      <line x1="78" y1="130" x2="242" y2="130" stroke="#3F3F46" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+
 export function SkillIcon({ id }: { id: string }) {
   switch (id) {
     case 'javascript':

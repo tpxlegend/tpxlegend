@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
   Download,
-  ExternalLink,
   Lightbulb,
   Target,
   Code2,
@@ -22,15 +21,14 @@ import {
   Phone,
   MapPin,
   Github,
-  Linkedin,
-  Twitter,
+  ExternalLink,
   Heart,
   Check,
-  Play,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import MagneticButton from './components/MagneticButton';
-import LiveDemoPage from './components/LiveDemoPage';
+import SelectedWorkCarousel from './components/SelectedWorkCarousel';
+import FaqSection from './components/FaqSection';
 import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
 import CvModal from './components/CvModal';
@@ -40,6 +38,10 @@ import {
   BigBrainsMockup,
   BoardInsightMockup,
   PgsAppMockup,
+  WaveBitsMockup,
+  MomeMoviesMockup,
+  GetiyMockup,
+  SiaBrawlMockup,
   OrangeUnderline,
   SkillIcon,
 } from './components/Illustrations';
@@ -50,6 +52,7 @@ import {
   PROJECTS,
   EXPERIENCES,
   PROCESS_STEPS,
+  FAQ_ITEMS,
   CONTACT_INFO,
   ProjectItem,
   SkillItem,
@@ -59,6 +62,19 @@ import {
 } from './data/portfolioData';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+function DiscordIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+    </svg>
+  );
+}
 
 function renderTraitIcon(icon: TraitItem['icon']) {
   const cls = 'w-4 h-4 text-[#F26722] shrink-0';
@@ -108,6 +124,14 @@ function renderProcessIcon(icon: ProcessStep['icon']) {
 
 function renderProjectMockup(type: ProjectItem['mockupType']) {
   switch (type) {
+    case 'wavebits':
+      return <WaveBitsMockup />;
+    case 'momemovies':
+      return <MomeMoviesMockup />;
+    case 'getiy':
+      return <GetiyMockup />;
+    case 'siabrawl':
+      return <SiaBrawlMockup />;
     case 'pixelcraft':
       return <BigBrainsMockup />;
     case 'zigoseries':
@@ -124,8 +148,6 @@ function renderProjectMockup(type: ProjectItem['mockupType']) {
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<'portfolio' | 'live-demo'>('portfolio');
-  const [initialLiveDemoId, setInitialLiveDemoId] = useState<string | undefined>(undefined);
   const [activeSection, setActiveSection] = useState('home');
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
@@ -165,9 +187,8 @@ export default function App() {
     };
   }, []);
 
-  // Scroll-spy to update active navigation underline when on portfolio view
+  // Scroll-spy to update active navigation underline
   useEffect(() => {
-    if (activePage !== 'portfolio') return;
     const sectionIds = ['home', 'about', 'skills', 'work', 'experience', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 140;
@@ -181,32 +202,9 @@ export default function App() {
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activePage]);
-
-  const scrollToTopSmooth = () => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 0.9 });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  }, []);
 
   const navigateToSection = (id: string) => {
-    if (activePage !== 'portfolio') {
-      setActivePage('portfolio');
-      setActiveSection(id);
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el && lenisRef.current) {
-          lenisRef.current.scrollTo(el, { offset: -72, duration: 1.1 });
-        } else if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 72;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 120);
-      return;
-    }
-
     setActiveSection(id);
     const el = document.getElementById(id);
     if (el && lenisRef.current) {
@@ -217,51 +215,26 @@ export default function App() {
     }
   };
 
-  const handleOpenLiveDemoPage = (demoId?: string) => {
-    setInitialLiveDemoId(demoId);
-    setActivePage('live-demo');
-    scrollToTopSmooth();
-  };
-
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(CONTACT_INFO.email);
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2000);
   };
 
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
-
   return (
     <div className="min-h-screen bg-white text-[#141414]">
       {/* Sticky Top Header */}
       <Navbar
         activeSection={activeSection}
-        activePage={activePage}
         onNavigate={navigateToSection}
-        onOpenLiveDemo={() => handleOpenLiveDemoPage()}
         onOpenContact={() => setIsContactOpen(true)}
       />
 
-      <AnimatePresence mode="wait">
-        {activePage === 'live-demo' ? (
-          <div key="live-demo-page">
-            <LiveDemoPage
-              initialDemoId={initialLiveDemoId}
-              onBackToPortfolio={() => {
-                setActivePage('portfolio');
-                scrollToTopSmooth();
-              }}
-              onOpenContact={() => setIsContactOpen(true)}
-            />
-          </div>
-        ) : (
-          <motion.main
-            key="portfolio-page"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-          >
+      <motion.main
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+      >
             {/* 1. HERO SECTION */}
             <section id="home" className="bg-white pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden">
               <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -518,88 +491,29 @@ export default function App() {
                     <OrangeUnderline className="w-11 h-2 mt-1" />
                   </div>
 
-                  <div className="flex items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenLiveDemoPage()}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F26722] hover:text-[#DC5816] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b border-transparent hover:border-[#F26722]"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-[#F26722]" />
-                      <span>Live Demonstration</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveProject(null);
-                        setShowAllProjects(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#F26722] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b border-transparent hover:border-[#F26722]"
-                    >
-                      <span>View All Projects</span>
-                      <ArrowRight className="w-4 h-4 text-[#F26722]" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveProject(null);
+                      setShowAllProjects(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#F26722] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b border-transparent hover:border-[#F26722]"
+                  >
+                    <span>View All Projects</span>
+                    <ArrowRight className="w-4 h-4 text-[#F26722]" />
+                  </button>
                 </motion.div>
 
-                {/* 3-Card Project Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {featuredProjects.map((project, idx) => (
-                    <motion.article
-                      key={project.id}
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
-                      onClick={() => {
-                        setShowAllProjects(false);
-                        setActiveProject(project);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setShowAllProjects(false);
-                          setActiveProject(project);
-                        }
-                      }}
-                      tabIndex={0}
-                      role="button"
-                      className="group rounded-2xl border border-zinc-200/80 bg-white overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:border-zinc-300 hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col"
-                    >
-                      {/* Top Device Mockup Canvas */}
-                      <div className="bg-[#FBF5F0] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden">
-                        <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.04]">
-                          {renderProjectMockup(project.mockupType)}
-                        </div>
-                      </div>
-
-                      {/* Card Content */}
-                      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5">
-                              <h3 className="font-display text-[17px] font-bold text-[#141414] group-hover:text-[#F26722] transition-colors">
-                                {project.title}
-                              </h3>
-                              <ExternalLink className="w-3.5 h-3.5 text-[#F26722] shrink-0" />
-                            </div>
-                          </div>
-                          <p className="text-[13px] leading-relaxed text-[#52525B]">{project.description}</p>
-                        </div>
-
-                        {/* Clean Unboxed Metadata */}
-                        <div className="flex items-center gap-2 text-[12px] font-medium text-[#71717A] pt-1">
-                          {project.stack.map((tech, techIdx) => (
-                            <React.Fragment key={tech}>
-                              {techIdx > 0 && <span aria-hidden="true">·</span>}
-                              <span>{tech}</span>
-                            </React.Fragment>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
+                {/* 1x3 Auto-Sliding Project Carousel */}
+                <SelectedWorkCarousel
+                  projects={PROJECTS}
+                  isPausedByModal={Boolean(activeProject) || showAllProjects || isContactOpen || isCvOpen}
+                  onSelectProject={(project) => {
+                    setShowAllProjects(false);
+                    setActiveProject(project);
+                  }}
+                  renderMockup={renderProjectMockup}
+                />
               </div>
             </section>
 
@@ -656,7 +570,7 @@ export default function App() {
             </section>
 
             {/* 6. MY PROCESS SECTION */}
-            <section id="process" className="bg-white pt-10 pb-20 sm:pt-12 sm:pb-24">
+            <section id="process" className="bg-white pt-10 pb-14 sm:pt-12 sm:pb-16">
               <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
@@ -732,9 +646,10 @@ export default function App() {
                 </div>
               </div>
             </section>
-          </motion.main>
-        )}
-      </AnimatePresence>
+
+            {/* 7. FAQ SECTION */}
+            <FaqSection items={FAQ_ITEMS} onOpenContact={() => setIsContactOpen(true)} />
+      </motion.main>
 
       {/* 7. FOOTER / CONTACT BAND */}
       <footer id="contact" className="bg-[#FAF6F3]">
@@ -789,37 +704,41 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
+                  title="GitHub"
                   className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
                 >
                   <Github className="w-4 h-4" />
                 </a>
                 <a
-                  href={CONTACT_INFO.socials.linkedin}
+                  href={CONTACT_INFO.socials.discord}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
+                  aria-label="Discord"
+                  title="Discord"
                   className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
                 >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={CONTACT_INFO.socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Twitter"
-                  className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
-                >
-                  <Twitter className="w-4 h-4" />
+                  <DiscordIcon className="w-4 h-4" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setIsContactOpen(true)}
                   aria-label="Open contact form"
+                  title="Send a message"
                   className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                 </button>
               </div>
+              <a
+                href={CONTACT_INFO.socials.discordCommunity}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-zinc-200/80 text-[12px] font-semibold text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
+              >
+                <DiscordIcon className="w-3.5 h-3.5 text-[#F26722]" />
+                <span>Discord Community</span>
+                <ExternalLink className="w-3 h-3 text-[#71717A]" />
+              </a>
             </div>
           </div>
         </div>

@@ -4,9 +4,7 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
-  activePage: 'portfolio' | 'live-demo';
   onNavigate: (id: string) => void;
-  onOpenLiveDemo: () => void;
   onOpenContact: () => void;
 }
 
@@ -16,15 +14,12 @@ const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'live-demo', label: 'Live Demo' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export default function Navbar({
   activeSection,
-  activePage,
   onNavigate,
-  onOpenLiveDemo,
   onOpenContact,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -40,11 +35,7 @@ export default function Navbar({
 
   const handleLinkClick = (id: string) => {
     setMobileMenuOpen(false);
-    if (id === 'live-demo') {
-      onOpenLiveDemo();
-    } else {
-      onNavigate(id);
-    }
+    onNavigate(id);
   };
 
   return (
@@ -82,15 +73,12 @@ export default function Navbar({
           {/* Zone 2: Desktop Nav Links */}
           <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
             {NAV_LINKS.map((link) => {
-              const isActive =
-                link.id === 'live-demo'
-                  ? activePage === 'live-demo'
-                  : activePage === 'portfolio' && activeSection === link.id;
+              const isActive = activeSection === link.id;
 
               return (
                 <a
                   key={link.id}
-                  href={link.id === 'live-demo' ? '#live-demo' : `#${link.id}`}
+                  href={`#${link.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(link.id);
@@ -150,14 +138,11 @@ export default function Navbar({
               className="md:hidden border-t border-zinc-100 px-5 py-4 space-y-1.5 rounded-b-2xl"
             >
               {NAV_LINKS.map((link) => {
-                const isActive =
-                  link.id === 'live-demo'
-                    ? activePage === 'live-demo'
-                    : activePage === 'portfolio' && activeSection === link.id;
+                const isActive = activeSection === link.id;
                 return (
                   <a
                     key={link.id}
-                    href={link.id === 'live-demo' ? '#live-demo' : `#${link.id}`}
+                    href={`#${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(link.id);

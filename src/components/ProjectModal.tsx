@@ -1,7 +1,15 @@
 import React, { useEffect } from 'react';
-import { X, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { X, ArrowUpRight, CheckCircle2, Github } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
-import { BigBrainsMockup, BoardInsightMockup, PgsAppMockup } from './Illustrations';
+import {
+  BigBrainsMockup,
+  BoardInsightMockup,
+  PgsAppMockup,
+  WaveBitsMockup,
+  MomeMoviesMockup,
+  GetiyMockup,
+  SiaBrawlMockup,
+} from './Illustrations';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -13,6 +21,14 @@ interface ProjectModalProps {
 
 function renderMockup(type: ProjectItem['mockupType']) {
   switch (type) {
+    case 'wavebits':
+      return <WaveBitsMockup />;
+    case 'momemovies':
+      return <MomeMoviesMockup />;
+    case 'getiy':
+      return <GetiyMockup />;
+    case 'siabrawl':
+      return <SiaBrawlMockup />;
     case 'pixelcraft':
       return <BigBrainsMockup />;
     case 'zigoseries':
@@ -96,15 +112,31 @@ export default function ProjectModal({
                     </React.Fragment>
                   ))}
                 </div>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F26722] hover:text-[#DC5816] transition-colors"
-                >
-                  <span>Visit Live Site</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141414] hover:text-[#F26722] transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>View on GitHub</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F26722] hover:text-[#DC5816] transition-colors"
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <p className="text-[15px] leading-relaxed text-[#3F3F46]">{project.fullDescription}</p>
