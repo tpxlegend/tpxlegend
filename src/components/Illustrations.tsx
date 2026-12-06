@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export function OrangeUnderline({ className = 'w-12 h-2.5' }: { className?: string }) {
   return (
@@ -20,16 +21,46 @@ export function OrangeUnderline({ className = 'w-12 h-2.5' }: { className?: stri
 }
 
 export function HeroIllustration() {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isTapped, setIsTapped] = useState(false);
+  const tapTimeoutRef = useRef<number | null>(null);
+
+  const isActive = isHovered || isTapped;
+
+  useEffect(() => {
+    return () => {
+      if (tapTimeoutRef.current) window.clearTimeout(tapTimeoutRef.current);
+    };
+  }, []);
+
+  const handleTap = () => {
+    if (tapTimeoutRef.current) window.clearTimeout(tapTimeoutRef.current);
+    setIsTapped(true);
+    tapTimeoutRef.current = window.setTimeout(() => {
+      setIsTapped(false);
+    }, 2800);
+  };
+
   return (
     <svg
       viewBox="0 0 540 420"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-auto max-w-[520px] mx-auto select-none animate-sailing"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleTap}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleTap();
+        }
+      }}
+      tabIndex={0}
+      className="w-full h-auto max-w-[520px] mx-auto select-none animate-sailing cursor-pointer outline-none"
       role="img"
-      aria-label="Illustration of Tayan Patra working on a laptop in an orange beanbag chair"
+      aria-label="Interactive illustration of Tayan Patra coding on a laptop in an orange beanbag chair — hover or tap to play doodle animation"
     >
-      {/* Hanging Pendant Lamp with smooth pendulum sway */}
+      {/* Hanging Pendant Lamp with smooth pendulum sway + active warm glow */}
       <g className="animate-pendulum">
         <line x1="176" y1="18" x2="176" y2="74" stroke="#141414" strokeWidth="2.2" strokeLinecap="round" />
         <path
@@ -39,11 +70,34 @@ export function HeroIllustration() {
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        <path d="M167 98C167 104 171 108 176 108C181 108 185 104 185 98" fill="#F26722" stroke="#141414" strokeWidth="1.8" />
+        <motion.path
+          d="M167 98C167 104 171 108 176 108C181 108 185 104 185 98"
+          fill="#F26722"
+          stroke="#141414"
+          strokeWidth="1.8"
+          animate={isActive ? { scale: [1, 1.12, 1] } : { scale: 1 }}
+          transition={{ duration: 0.7, repeat: isActive ? Infinity : 0 }}
+          style={{ transformOrigin: '176px 98px' }}
+        />
         {/* Warm light rays */}
-        <line x1="162" y1="115" x2="157" y2="124" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="176" y1="117" x2="176" y2="127" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="190" y1="115" x2="195" y2="124" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+        <motion.g
+          animate={
+            isActive
+              ? { opacity: [1, 0.45, 1], y: [0, 3, 0] }
+              : { opacity: 1, y: 0 }
+          }
+          transition={{ duration: 0.85, repeat: isActive ? Infinity : 0 }}
+        >
+          <line x1="162" y1="115" x2="157" y2="124" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="176" y1="117" x2="176" y2="127" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="190" y1="115" x2="195" y2="124" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+          {isActive && (
+            <>
+              <line x1="150" y1="112" x2="143" y2="120" stroke="#F26722" strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="202" y1="112" x2="209" y2="120" stroke="#F26722" strokeWidth="1.6" strokeLinecap="round" />
+            </>
+          )}
+        </motion.g>
       </g>
 
       {/* Wall Shelf + Books + Plant */}
@@ -55,13 +109,28 @@ export function HeroIllustration() {
       <rect x="364" y="40" width="13" height="48" rx="1.5" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
       <line x1="367" y1="50" x2="374" y2="50" stroke="#F26722" strokeWidth="2" />
       <rect x="377" y="46" width="12" height="42" rx="1.5" fill="#F26722" stroke="#141414" strokeWidth="2" />
-      <path d="M393 44L405 41L414 87L402 88L393 44Z" fill="#FFFFFF" stroke="#141414" strokeWidth="2" strokeLinejoin="round" />
+      <motion.path
+        d="M393 44L405 41L414 87L402 88L393 44Z"
+        fill="#FFFFFF"
+        stroke="#141414"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        animate={isActive ? { rotate: [0, 4, 0] } : { rotate: 0 }}
+        transition={{ duration: 0.7, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '405px 88px' }}
+      />
 
-      {/* Potted Plant on Shelf */}
+      {/* Potted Plant on Shelf with leaf wiggle */}
       <path d="M432 58H466L461 88H437L432 58Z" fill="#F26722" stroke="#141414" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M449 58C449 44 441 32 432 28C434 40 440 49 449 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
-      <path d="M449 58C449 40 451 26 456 18C460 30 457 44 449 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
-      <path d="M450 58C456 46 466 38 475 36C470 47 461 54 450 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
+      <motion.g
+        animate={isActive ? { rotate: [0, -6, 6, 0] } : { rotate: 0 }}
+        transition={{ duration: 1.1, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '449px 58px' }}
+      >
+        <path d="M449 58C449 44 441 32 432 28C434 40 440 49 449 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
+        <path d="M449 58C449 40 451 26 456 18C460 30 457 44 449 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
+        <path d="M450 58C456 46 466 38 475 36C470 47 461 54 450 58Z" fill="#FFFFFF" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
+      </motion.g>
 
       {/* Orange Beanbag Chair */}
       <path
@@ -92,16 +161,22 @@ export function HeroIllustration() {
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
-      {/* Left Sneaker */}
-      <path
-        d="M94 345L120 351L116 364H68C63 364 62 358 66 355L94 345Z"
-        fill="#FFFFFF"
-        stroke="#141414"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path d="M84 348L98 351L93 364H69C65 364 65 359 68 356L84 348Z" fill="#F26722" stroke="#141414" strokeWidth="1.8" />
-      <rect x="65" y="361" width="53" height="5" rx="2" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+      {/* Left Sneaker (taps to the beat when active) */}
+      <motion.g
+        animate={isActive ? { rotate: [0, -7, 0] } : { rotate: 0 }}
+        transition={{ duration: 0.42, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '115px 358px' }}
+      >
+        <path
+          d="M94 345L120 351L116 364H68C63 364 62 358 66 355L94 345Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path d="M84 348L98 351L93 364H69C65 364 65 359 68 356L84 348Z" fill="#F26722" stroke="#141414" strokeWidth="1.8" />
+        <rect x="65" y="361" width="53" height="5" rx="2" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+      </motion.g>
 
       {/* Right Sneaker */}
       <path
@@ -122,42 +197,55 @@ export function HeroIllustration() {
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
-      {/* Back sleeve / arm reaching to laptop */}
-      <path
+      {/* Back sleeve / arm reaching to laptop (typing bounce when active) */}
+      <motion.path
         d="M294 218L318 242C322 246 318 255 310 256L242 256L242 243L294 238"
         fill="#FFFFFF"
         stroke="#141414"
         strokeWidth="2.2"
         strokeLinejoin="round"
+        animate={isActive ? { y: [0, -2.5, 0, -1.8, 0] } : { y: 0 }}
+        transition={{ duration: 0.36, repeat: isActive ? Infinity : 0 }}
       />
 
-      {/* Head & Neck */}
-      <path d="M254 166V184C254 188 268 189 272 184V166" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-      {/* Face */}
-      <path
-        d="M242 132C240 152 248 169 266 169C283 169 292 154 291 136C290 120 278 112 263 112C249 112 243 121 242 132Z"
-        fill="#FFFFFF"
-        stroke="#141414"
-        strokeWidth="2.2"
-      />
-      {/* Hair */}
-      <path
-        d="M239 131C234 118 244 102 262 100C278 98 294 106 297 121C302 124 303 134 295 140C291 134 290 126 283 123C275 119 261 124 251 123C245 123 242 127 239 131Z"
-        fill="#141414"
-        stroke="#141414"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {/* Ear */}
-      <path d="M291 138C296 137 298 143 294 147C291 149 289 147 289 144" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-      {/* Glasses & Smile */}
-      <circle cx="254" cy="138" r="7" fill="none" stroke="#141414" strokeWidth="2" />
-      <circle cx="272" cy="138" r="7" fill="none" stroke="#141414" strokeWidth="2" />
-      <line x1="261" y1="138" x2="265" y2="138" stroke="#141414" strokeWidth="2" />
-      <line x1="279" y1="138" x2="290" y2="136" stroke="#141414" strokeWidth="1.8" />
-      <circle cx="253" cy="138" r="1.4" fill="#141414" />
-      <circle cx="271" cy="138" r="1.4" fill="#141414" />
-      <path d="M256 154C260 157 265 157 268 154" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Head & Neck (bobs while coding) */}
+      <motion.g
+        animate={isActive ? { rotate: [0, -2.8, 1.5, 0], y: [0, 1.5, 0] } : { rotate: 0, y: 0 }}
+        transition={{ duration: 0.9, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '266px 172px' }}
+      >
+        <path d="M254 166V184C254 188 268 189 272 184V166" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+        {/* Face */}
+        <path
+          d="M242 132C240 152 248 169 266 169C283 169 292 154 291 136C290 120 278 112 263 112C249 112 243 121 242 132Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2.2"
+        />
+        {/* Hair */}
+        <path
+          d="M239 131C234 118 244 102 262 100C278 98 294 106 297 121C302 124 303 134 295 140C291 134 290 126 283 123C275 119 261 124 251 123C245 123 242 127 239 131Z"
+          fill="#141414"
+          stroke="#141414"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {/* Ear */}
+        <path d="M291 138C296 137 298 143 294 147C291 149 289 147 289 144" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+        {/* Glasses & Smile */}
+        <circle cx="254" cy="138" r="7" fill="none" stroke="#141414" strokeWidth="2" />
+        <circle cx="272" cy="138" r="7" fill="none" stroke="#141414" strokeWidth="2" />
+        <line x1="261" y1="138" x2="265" y2="138" stroke="#141414" strokeWidth="2" />
+        <line x1="279" y1="138" x2="290" y2="136" stroke="#141414" strokeWidth="1.8" />
+        <circle cx="253" cy="138" r="1.4" fill="#141414" />
+        <circle cx="271" cy="138" r="1.4" fill="#141414" />
+        <path
+          d={isActive ? 'M255 153C259 158 266 158 270 153' : 'M256 154C260 157 265 157 268 154'}
+          stroke="#141414"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </motion.g>
 
       {/* Laptop on Lap */}
       <path
@@ -167,8 +255,117 @@ export function HeroIllustration() {
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
-      <circle cx="166" cy="231" r="6.5" fill="#F26722" />
+      <motion.circle
+        cx="166"
+        cy="231"
+        r="6.5"
+        fill="#F26722"
+        animate={isActive ? { scale: [1, 1.25, 1] } : { scale: 1 }}
+        transition={{ duration: 0.6, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '166px 231px' }}
+      />
       <path d="M214 261H272C276 261 278 266 274 267H204L214 261Z" fill="#FFFFFF" stroke="#141414" strokeWidth="2.2" strokeLinejoin="round" />
+
+      {/* Interactive Mini React & Code Doodle Animation Overlay */}
+      <AnimatePresence>
+        {isActive && (
+          <motion.g
+            key="hero-doodles"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {/* Typing action ticks above keyboard */}
+            <motion.path
+              d="M225 234L221 226M234 232L235 223M243 234L247 226"
+              stroke="#F26722"
+              strokeWidth="2"
+              strokeLinecap="round"
+              animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+              transition={{ duration: 0.35, repeat: Infinity }}
+            />
+
+            {/* Floating Mini React Atom Doodle rising from laptop */}
+            <motion.g
+              initial={{ opacity: 0, y: 14, scale: 0.6 }}
+              animate={{ opacity: 1, y: [6, -6, 6], scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.6 }}
+              transition={{
+                opacity: { duration: 0.25 },
+                scale: { duration: 0.25 },
+                y: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
+              <g transform="translate(106, 152)">
+                <motion.g
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
+                  style={{ transformOrigin: '0px 0px' }}
+                >
+                  <ellipse cx="0" cy="0" rx="16" ry="6.2" stroke="#F26722" strokeWidth="1.9" />
+                  <ellipse cx="0" cy="0" rx="16" ry="6.2" transform="rotate(60)" stroke="#141414" strokeWidth="1.8" />
+                  <ellipse cx="0" cy="0" rx="16" ry="6.2" transform="rotate(120)" stroke="#141414" strokeWidth="1.8" />
+                </motion.g>
+                <circle cx="0" cy="0" r="3" fill="#F26722" />
+              </g>
+            </motion.g>
+
+            {/* Hand-drawn </> Code Tag Bubble Doodle */}
+            <motion.g
+              initial={{ opacity: 0, y: 10, scale: 0.7 }}
+              animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+              exit={{ opacity: 0, scale: 0.7 }}
+              transition={{
+                opacity: { duration: 0.25, delay: 0.06 },
+                scale: { duration: 0.25, delay: 0.06 },
+                y: { duration: 1.9, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
+              <rect
+                x="170"
+                y="148"
+                width="46"
+                height="24"
+                rx="8"
+                fill="#FFFFFF"
+                stroke="#141414"
+                strokeWidth="2"
+              />
+              <path
+                d="M183 156L178 160L183 164M203 156L208 160L203 164M195 154L191 166"
+                stroke="#F26722"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </motion.g>
+
+            {/* Idea Spark Rays above developer's head */}
+            <motion.g
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: [0.6, 1, 0.6], scale: [0.92, 1.06, 0.92] }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{ duration: 0.9, repeat: Infinity }}
+              style={{ transformOrigin: '312px 96px' }}
+            >
+              <path
+                d="M304 102L314 92M312 110L324 104M297 93L303 81"
+                stroke="#F26722"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M326 84L328 90L334 92L328 94L326 100L324 94L318 92L324 90L326 84Z"
+                fill="#F26722"
+                stroke="#141414"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+            </motion.g>
+          </motion.g>
+        )}
+      </AnimatePresence>
 
       {/* Ground Line */}
       <line x1="26" y1="371" x2="508" y2="371" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
@@ -177,14 +374,44 @@ export function HeroIllustration() {
 }
 
 export function AboutIllustration() {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isTapped, setIsTapped] = useState(false);
+  const tapTimeoutRef = useRef<number | null>(null);
+
+  const isActive = isHovered || isTapped;
+
+  useEffect(() => {
+    return () => {
+      if (tapTimeoutRef.current) window.clearTimeout(tapTimeoutRef.current);
+    };
+  }, []);
+
+  const handleTap = () => {
+    if (tapTimeoutRef.current) window.clearTimeout(tapTimeoutRef.current);
+    setIsTapped(true);
+    tapTimeoutRef.current = window.setTimeout(() => {
+      setIsTapped(false);
+    }, 2800);
+  };
+
   return (
     <svg
       viewBox="0 0 420 340"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-auto max-w-[380px] mx-auto select-none animate-sailing-slow"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleTap}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleTap();
+        }
+      }}
+      tabIndex={0}
+      className="w-full h-auto max-w-[380px] mx-auto select-none animate-sailing-slow cursor-pointer outline-none"
       role="img"
-      aria-label="Illustration of Tayan Patra enjoying coffee while reading next to a window"
+      aria-label="Interactive illustration of Tayan Patra enjoying coffee next to a window — hover or tap to play doodle animation"
     >
       {/* Arched Window on Left */}
       <path
@@ -196,10 +423,33 @@ export function AboutIllustration() {
       {/* Window Mullions */}
       <line x1="106" y1="34" x2="106" y2="176" stroke="#141414" strokeWidth="1.8" />
       <line x1="44" y1="112" x2="168" y2="112" stroke="#141414" strokeWidth="1.8" />
-      {/* Subtle outdoor trees/clouds inside window */}
-      <path d="M54 96C62 84 78 86 84 96C90 90 100 94 102 104" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M114 78C124 68 142 70 150 84" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Subtle outdoor trees/clouds inside window (drift gently when active) */}
+      <motion.g
+        animate={isActive ? { x: [0, 3.5, 0] } : { x: 0 }}
+        transition={{ duration: 2, repeat: isActive ? Infinity : 0, ease: 'easeInOut' }}
+      >
+        <path d="M54 96C62 84 78 86 84 96C90 90 100 94 102 104" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M114 78C124 68 142 70 150 84" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" />
+      </motion.g>
       <path d="M58 158C68 142 84 142 94 158" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" />
+
+      {/* Sun doodle inside window when active */}
+      <AnimatePresence>
+        {isActive && (
+          <motion.circle
+            cx="134"
+            cy="58"
+            r="7"
+            fill="#F26722"
+            stroke="#141414"
+            strokeWidth="1.5"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: [1, 1.15, 1], opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            transition={{ duration: 1.2, repeat: Infinity }}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Developer Character */}
       {/* Shoulders / Shirt */}
@@ -214,55 +464,160 @@ export function AboutIllustration() {
       <path d="M126 248L142 290" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
       <path d="M244 244L236 276" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
 
-      {/* Neck & Face */}
-      <path d="M174 196V220C174 226 198 226 198 220V196" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-      <path
-        d="M162 152C162 180 176 202 198 202C220 202 232 182 232 154C232 130 216 116 196 116C174 116 162 132 162 152Z"
-        fill="#FFFFFF"
-        stroke="#141414"
-        strokeWidth="2.2"
-      />
-      {/* Hair */}
-      <path
-        d="M160 156C148 146 146 122 162 110C172 96 198 94 214 106C228 106 238 118 234 134C224 128 216 124 202 128C194 131 186 142 184 152C176 148 168 150 160 156Z"
-        fill="#141414"
-        stroke="#141414"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {/* Ear */}
-      <path d="M162 156C155 155 154 164 160 168" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-      {/* Eyes & Smile */}
-      <circle cx="204" cy="154" r="2.2" fill="#141414" />
-      <circle cx="222" cy="154" r="2.2" fill="#141414" />
-      <path d="M214 156L217 166L212 168" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M204 176C209 180 215 180 219 176" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+      {/* Neck & Face (friendly nod when active) */}
+      <motion.g
+        animate={isActive ? { rotate: [0, -3.5, 2, 0], y: [0, -2, 0] } : { rotate: 0, y: 0 }}
+        transition={{ duration: 1.1, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '192px 202px' }}
+      >
+        <path d="M174 196V220C174 226 198 226 198 220V196" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+        <path
+          d="M162 152C162 180 176 202 198 202C220 202 232 182 232 154C232 130 216 116 196 116C174 116 162 132 162 152Z"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2.2"
+        />
+        {/* Hair */}
+        <path
+          d="M160 156C148 146 146 122 162 110C172 96 198 94 214 106C228 106 238 118 234 134C224 128 216 124 202 128C194 131 186 142 184 152C176 148 168 150 160 156Z"
+          fill="#141414"
+          stroke="#141414"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {/* Ear */}
+        <path d="M162 156C155 155 154 164 160 168" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+        {/* Eyes & Smile */}
+        <circle cx="204" cy="154" r="2.2" fill="#141414" />
+        <circle cx="222" cy="154" r="2.2" fill="#141414" />
+        <path d="M214 156L217 166L212 168" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d={isActive ? 'M202 175C208 182 216 182 221 175' : 'M204 176C209 180 215 180 219 176'}
+          stroke="#141414"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </motion.g>
 
-      {/* Orange Coffee Mug & Hand */}
-      <path d="M170 278L204 268" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
-      <rect x="210" y="252" width="32" height="36" rx="4" fill="#F26722" stroke="#141414" strokeWidth="2.2" />
-      <path d="M242 260H248C252 260 254 264 254 268C254 272 252 276 248 276H242" stroke="#141414" strokeWidth="2.2" />
-      {/* Hand wrapping mug */}
-      <path
-        d="M190 270C196 266 212 264 216 270C220 276 216 286 204 286H190"
-        fill="#FFFFFF"
-        stroke="#141414"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {/* Steam wisps */}
-      <g className="animate-steam">
-        <path d="M220 242C217 235 223 230 220 224" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M231 244C228 237 234 232 231 226" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
-      </g>
+      {/* Orange Coffee Mug & Hand (lifts for a coffee sip when active) */}
+      <motion.g
+        animate={
+          isActive
+            ? { y: [0, -10, 0], rotate: [0, -8, 0] }
+            : { y: 0, rotate: 0 }
+        }
+        transition={{ duration: 1.25, repeat: isActive ? Infinity : 0, ease: 'easeInOut' }}
+        style={{ transformOrigin: '216px 270px' }}
+      >
+        <path d="M170 278L204 268" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+        <rect x="210" y="252" width="32" height="36" rx="4" fill="#F26722" stroke="#141414" strokeWidth="2.2" />
+        <path d="M242 260H248C252 260 254 264 254 268C254 272 252 276 248 276H242" stroke="#141414" strokeWidth="2.2" />
+        {/* Hand wrapping mug */}
+        <path
+          d="M190 270C196 266 212 264 216 270C220 276 216 286 204 286H190"
+          fill="#FFFFFF"
+          stroke="#141414"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {/* Steam wisps */}
+        <g className="animate-steam">
+          <path d="M220 242C217 235 223 230 220 224" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M231 244C228 237 234 232 231 226" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" />
+        </g>
+      </motion.g>
 
-      {/* Stack of Books on Right */}
+      {/* Stack of Books on Right (top book hops slightly when active) */}
       <rect x="278" y="286" width="96" height="18" rx="3" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
       <line x1="292" y1="295" x2="316" y2="295" stroke="#F26722" strokeWidth="2.4" strokeLinecap="round" />
       <rect x="284" y="268" width="84" height="18" rx="3" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
       <line x1="334" y1="277" x2="354" y2="277" stroke="#F26722" strokeWidth="2.4" strokeLinecap="round" />
-      <rect x="276" y="250" width="92" height="18" rx="3" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-      <line x1="288" y1="259" x2="306" y2="259" stroke="#F26722" strokeWidth="2.4" strokeLinecap="round" />
+      <motion.g
+        animate={isActive ? { y: [0, -4, 0], rotate: [0, 1.5, 0] } : { y: 0, rotate: 0 }}
+        transition={{ duration: 0.9, repeat: isActive ? Infinity : 0 }}
+        style={{ transformOrigin: '322px 259px' }}
+      >
+        <rect x="276" y="250" width="92" height="18" rx="3" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+        <line x1="288" y1="259" x2="306" y2="259" stroke="#F26722" strokeWidth="2.4" strokeLinecap="round" />
+      </motion.g>
+
+      {/* Interactive Mini React & Creative Doodle Overlay */}
+      <AnimatePresence>
+        {isActive && (
+          <motion.g
+            key="about-doodles"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {/* Spinning Mini React Atom Doodle above books & mug */}
+            <motion.g
+              initial={{ opacity: 0, y: 12, scale: 0.6 }}
+              animate={{ opacity: 1, y: [4, -6, 4], scale: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={{
+                opacity: { duration: 0.25 },
+                scale: { duration: 0.25 },
+                y: { duration: 2.1, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
+              <g transform="translate(312, 198)">
+                <motion.g
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }}
+                  style={{ transformOrigin: '0px 0px' }}
+                >
+                  <ellipse cx="0" cy="0" rx="15" ry="5.8" stroke="#F26722" strokeWidth="1.9" />
+                  <ellipse cx="0" cy="0" rx="15" ry="5.8" transform="rotate(60)" stroke="#141414" strokeWidth="1.8" />
+                  <ellipse cx="0" cy="0" rx="15" ry="5.8" transform="rotate(120)" stroke="#141414" strokeWidth="1.8" />
+                </motion.g>
+                <circle cx="0" cy="0" r="2.8" fill="#F26722" />
+              </g>
+            </motion.g>
+
+            {/* Idea Lightbulb / Spark Doodle near character head */}
+            <motion.g
+              initial={{ opacity: 0, scale: 0.5, y: 8 }}
+              animate={{ opacity: 1, scale: [0.95, 1.08, 0.95], y: [0, -4, 0] }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{ duration: 1.1, repeat: Infinity }}
+              style={{ transformOrigin: '268px 116px' }}
+            >
+              {/* Bulb outline */}
+              <path
+                d="M260 118C260 111.5 265 107 271 107C277 107 282 111.5 282 118C282 122 279 125 276 127V131H266V127C263 125 260 122 260 118Z"
+                fill="#FFFFFF"
+                stroke="#141414"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path d="M268 135H274" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+              <path d="M268 119L271 115L274 119" stroke="#F26722" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Doodle rays around bulb */}
+              <path
+                d="M271 98V102M285 105L282 108M290 118H286M257 105L260 108"
+                stroke="#F26722"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Extra Coffee Aroma Heart / Swirl Doodle */}
+            <motion.path
+              d="M225 212C220 207 215 202 220 196C224 192 228 197 226 202C230 198 235 202 231 207L225 212Z"
+              fill="#F26722"
+              stroke="#141414"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+              initial={{ opacity: 0, y: 6, scale: 0.7 }}
+              animate={{ opacity: [0.5, 1, 0.5], y: [2, -8, 2], scale: [0.9, 1.05, 0.9] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+          </motion.g>
+        )}
+      </AnimatePresence>
 
       {/* Desk Ground Line */}
       <line x1="20" y1="304" x2="398" y2="304" stroke="#141414" strokeWidth="2.2" strokeLinecap="round" />

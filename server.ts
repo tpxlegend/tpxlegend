@@ -1,10 +1,5 @@
 import express from "express";
 import path from "path";
-import { fileURLToPath } from "url";
-import { createServer as createViteServer } from "vite";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 interface GuestbookEntry {
   id: string;
@@ -56,7 +51,7 @@ const guestbookEntries: GuestbookEntry[] = [
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json());
 
@@ -69,11 +64,11 @@ async function startServer() {
     pageViews += 1;
     res.json({
       views: pageViews,
-      projectsCount: 40,
+      projectsCount: 50,
       yearsShipping: 3,
       pixelPrecision: 100,
       uptime: "99.98%",
-      location: "India (IST, UTC+5:30)",
+      location: "West Bengal, India (IST, UTC+5:30)",
       status: "Available for freelance & full-time engineering roles",
     });
   });
@@ -225,6 +220,7 @@ Sitemap: https://tpxstudio.vercel.app/sitemap.xml`
 
   // Vite middleware in dev or static files in production
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -239,7 +235,7 @@ Sitemap: https://tpxstudio.vercel.app/sitemap.xml`
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Arnav Upadhyay Portfolio server running on http://localhost:${PORT}`);
+    console.log(`TP x STUDIO server running on http://0.0.0.0:${PORT}`);
   });
 }
 
