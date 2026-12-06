@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -12,11 +13,25 @@
     --ink-secondary: #52525B;
   }
 
+  .dark {
+    --surface-warm: #141417;
+    --surface-card: #1A1A1E;
+    --ink-primary: #F4F4F5;
+    --ink-secondary: #A1A1AA;
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #ffffff;
     color: #141414;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark {
+    background-color: #0D0D0F;
+    color: #F4F4F5;
   }
 
   body {
@@ -26,6 +41,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body,
+  body.dark {
+    background-color: #0D0D0F;
+    color: #F4F4F5;
   }
 
   h1, h2, h3, .font-display {

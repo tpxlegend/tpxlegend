@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
+import { HoverDoodleBadge, DoodleVariant } from './HoverDoodle';
 
 interface SelectedWorkCarouselProps {
   projects: ProjectItem[];
@@ -10,6 +11,7 @@ interface SelectedWorkCarouselProps {
 }
 
 const AUTO_SLIDE_INTERVAL_MS = 3800;
+const DOODLE_VARIANTS: DoodleVariant[] = ['atom', 'code', 'spark', 'crown'];
 
 export default function SelectedWorkCarousel({
   projects,
@@ -152,6 +154,7 @@ export default function SelectedWorkCarousel({
         >
           {extendedSlides.map((project, slideIdx) => {
             const isClone = slideIdx >= total;
+            const doodleVariant = DOODLE_VARIANTS[slideIdx % DOODLE_VARIANTS.length];
             return (
               <div
                 key={`${project.id}-${slideIdx}`}
@@ -169,13 +172,15 @@ export default function SelectedWorkCarousel({
                   }}
                   tabIndex={isClone ? -1 : 0}
                   role="button"
-                  className="group w-full rounded-2xl border border-zinc-200/80 bg-white overflow-hidden shadow-[0_2px_12px_rgba(20,20,20,0.03)] hover:shadow-[0_20px_44px_-12px_rgba(242,103,34,0.22),0_12px_28px_-8px_rgba(20,20,20,0.10)] hover:border-[#F26722]/35 hover:-translate-y-1.5 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col"
+                  className="group relative w-full rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#141417] overflow-hidden shadow-[0_2px_12px_rgba(20,20,20,0.03)] hover:shadow-[0_20px_44px_-12px_rgba(242,103,34,0.22),0_12px_28px_-8px_rgba(20,20,20,0.10)] dark:hover:shadow-[0_20px_44px_-12px_rgba(242,103,34,0.28),0_12px_28px_-8px_rgba(0,0,0,0.6)] hover:border-[#F26722]/40 dark:hover:border-[#F26722]/45 hover:-translate-y-1.5 transition-[transform,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col"
                 >
+                  <HoverDoodleBadge variant={doodleVariant} className="top-3 right-3" />
+
                   {/* Top Device Mockup Canvas */}
-                  <div className="relative bg-[#FBF5F0] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden">
+                  <div className="relative bg-[#FBF5F0] dark:bg-[#1B1B20] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden transition-colors duration-250">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(242,103,34,0.14),transparent_72%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(242,103,34,0.15),transparent_72%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     />
                     <div className="relative z-10 w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
                       {renderMockup(project.mockupType)}
@@ -187,19 +192,19 @@ export default function SelectedWorkCarousel({
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
-                          <h3 className="font-display text-[17px] font-bold text-[#141414] group-hover:text-[#F26722] transition-colors duration-300">
+                          <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] group-hover:text-[#F26722] dark:group-hover:text-[#F26722] transition-colors duration-300">
                             {project.title}
                           </h3>
                           <ExternalLink className="w-3.5 h-3.5 text-[#F26722] shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                       </div>
-                      <p className="text-[13px] leading-relaxed text-[#52525B] line-clamp-2">
+                      <p className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 line-clamp-2">
                         {project.description}
                       </p>
                     </div>
 
                     {/* Clean Unboxed Metadata */}
-                    <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#71717A] pt-1">
+                    <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#71717A] dark:text-zinc-500 pt-1">
                       {project.stack.map((tech, techIdx) => (
                         <React.Fragment key={tech}>
                           {techIdx > 0 && <span aria-hidden="true">·</span>}
@@ -232,7 +237,7 @@ export default function SelectedWorkCarousel({
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     isCurrent
                       ? 'w-6 bg-[#F26722]'
-                      : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+                      : 'w-2 bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400 dark:hover:bg-zinc-500'
                   }`}
                 />
               );
@@ -244,7 +249,7 @@ export default function SelectedWorkCarousel({
               type="button"
               onClick={goPrev}
               aria-label="Previous project slide"
-              className="w-9 h-9 rounded-xl border border-zinc-200/90 bg-white hover:border-[#F26722]/50 hover:text-[#F26722] text-[#141414] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#141417] hover:border-[#F26722]/50 hover:text-[#F26722] text-[#141414] dark:text-[#F4F4F5] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -252,7 +257,7 @@ export default function SelectedWorkCarousel({
               type="button"
               onClick={goNext}
               aria-label="Next project slide"
-              className="w-9 h-9 rounded-xl border border-zinc-200/90 bg-white hover:border-[#F26722]/50 hover:text-[#F26722] text-[#141414] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#141417] hover:border-[#F26722]/50 hover:text-[#F26722] text-[#141414] dark:text-[#F4F4F5] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

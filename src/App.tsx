@@ -26,6 +26,14 @@ import {
   Check,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
+import ScrollProgressBar from './components/ScrollProgressBar';
+import {
+  HoverDoodleBadge,
+  TabHoverDoodle,
+  ScrollAnimatedHeading,
+  ScrollAnimatedText,
+  DoodleVariant,
+} from './components/HoverDoodle';
 import MagneticButton from './components/MagneticButton';
 import SelectedWorkCarousel from './components/SelectedWorkCarousel';
 import FaqSection from './components/FaqSection';
@@ -62,6 +70,7 @@ import {
 } from './data/portfolioData';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const DOODLE_VARIANTS: DoodleVariant[] = ['atom', 'spark', 'code', 'crown'];
 
 function DiscordIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -95,7 +104,7 @@ function renderTraitIcon(icon: TraitItem['icon']) {
 }
 
 function renderExperienceIcon(icon: ExperienceItem['icon']) {
-  const cls = 'w-5 h-5 text-[#141414]';
+  const cls = 'w-5 h-5 text-[#141414] dark:text-[#F4F4F5]';
   switch (icon) {
     case 'briefcase':
       return <Briefcase className={cls} strokeWidth={1.9} />;
@@ -107,7 +116,7 @@ function renderExperienceIcon(icon: ExperienceItem['icon']) {
 }
 
 function renderProcessIcon(icon: ProcessStep['icon']) {
-  const cls = 'w-5 h-5 text-[#141414]';
+  const cls = 'w-5 h-5 text-[#141414] dark:text-[#F4F4F5]';
   switch (icon) {
     case 'discover':
       return <Search className={cls} strokeWidth={1.8} />;
@@ -148,6 +157,12 @@ function renderProjectMockup(type: ProjectItem['mockupType']) {
 }
 
 export default function App() {
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('tpx-theme') === 'dark';
+    }
+    return false;
+  });
   const [activeSection, setActiveSection] = useState('home');
   const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
@@ -158,6 +173,23 @@ export default function App() {
   const [activeProcessStep, setActiveProcessStep] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
+
+  // Sync Tailwind dark mode class and body background/text colors
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    if (isDarkMode) {
+      root.classList.add('dark');
+      body.classList.add('dark', 'bg-[#0D0D0F]', 'text-[#F4F4F5]');
+      body.classList.remove('bg-white', 'text-[#141414]');
+      localStorage.setItem('tpx-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      body.classList.remove('dark', 'bg-[#0D0D0F]', 'text-[#F4F4F5]');
+      body.classList.add('bg-white', 'text-[#141414]');
+      localStorage.setItem('tpx-theme', 'light');
+    }
+  }, [isDarkMode]);
 
   // Initialize Lenis smooth-sailing inertia scrolling
   useEffect(() => {
@@ -222,12 +254,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#141414]">
+    <div className="min-h-screen bg-white dark:bg-[#0D0D0F] text-[#141414] dark:text-[#F4F4F5] transition-colors duration-300">
+      {/* Thin Animated Top Scroll Progress Bar */}
+      <ScrollProgressBar />
+
       {/* Sticky Top Header */}
       <Navbar
         activeSection={activeSection}
         onNavigate={navigateToSection}
         onOpenContact={() => setIsContactOpen(true)}
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
       />
 
       <motion.main
@@ -235,469 +272,541 @@ export default function App() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
       >
-            {/* 1. HERO SECTION */}
-            <section id="home" className="bg-white pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                {/* Left Copy */}
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-                  className="lg:col-span-6 space-y-5"
+        {/* 1. HERO SECTION */}
+        <section
+          id="home"
+          className="bg-white dark:bg-[#0D0D0F] pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Copy */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-6 space-y-5"
+            >
+              <div className="space-y-1.5">
+                <ScrollAnimatedText className="text-sm sm:text-base font-medium text-[#4A4A4A] dark:text-zinc-400">
+                  Hi, I&apos;m
+                </ScrollAnimatedText>
+                <ScrollAnimatedHeading
+                  as="h1"
+                  text={CONTACT_INFO.firstName}
+                  highlight={CONTACT_INFO.lastName}
+                  className="font-display text-5xl sm:text-[58px] font-bold tracking-tight leading-[1.06] text-[#141414] dark:text-[#F4F4F5]"
+                />
+                <ScrollAnimatedText
+                  delay={0.08}
+                  className="text-base sm:text-[18px] font-medium text-[#52525B] dark:text-zinc-300 pt-1"
                 >
-                  <div className="space-y-1.5">
-                    <p className="text-sm sm:text-base font-medium text-[#4A4A4A]">Hi, I&apos;m</p>
-                    <h1 className="font-display text-5xl sm:text-[58px] font-bold tracking-tight leading-[1.06] text-[#141414]">
-                      {CONTACT_INFO.firstName} <span className="text-[#F26722]">{CONTACT_INFO.lastName}</span>
-                    </h1>
-                    <p className="text-base sm:text-[18px] font-medium text-[#52525B] pt-1">
-                      {CONTACT_INFO.title}
-                    </p>
-                  </div>
-
-                  <p className="text-[14px] sm:text-[15px] leading-[1.7] text-[#52525B] max-w-[440px]">
-                    I build responsive websites, interactive web applications, and cinematic digital media. With 3+
-                    years of experience and 50+ projects shipped, I turn ambitious ideas into polished digital
-                    products.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                    <MagneticButton
-                      onClick={() => navigateToSection('work')}
-                      className="px-5 py-2.5 rounded-lg bg-[#F26722] hover:bg-[#DC5816] text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer shadow-xs"
-                    >
-                      <span>View My Work</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </MagneticButton>
-
-                    <MagneticButton
-                      onClick={() => setIsCvOpen(true)}
-                      className="px-5 py-2.5 rounded-lg border border-[#27272A]/85 bg-white hover:bg-zinc-50 text-[#141414] text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <span>Download CV</span>
-                      <Download className="w-4 h-4 text-[#F26722]" />
-                    </MagneticButton>
-                  </div>
-                </motion.div>
-
-                {/* Right Illustration */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.75, delay: 0.08, ease: EASE_OUT_EXPO }}
-                  className="lg:col-span-6 flex justify-center lg:justify-end"
-                >
-                  <HeroIllustration />
-                </motion.div>
+                  {CONTACT_INFO.title}
+                </ScrollAnimatedText>
               </div>
-            </section>
 
-            {/* 2. ABOUT ME SECTION */}
-            <section id="about" className="bg-[#FAF6F3] py-16 sm:py-20">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Left Illustration */}
-                <motion.div
-                  initial={{ opacity: 0, x: -24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-                  className="lg:col-span-5 flex justify-center"
+              <ScrollAnimatedText
+                delay={0.14}
+                className="text-[14px] sm:text-[15px] leading-[1.7] text-[#52525B] dark:text-zinc-400 max-w-[440px]"
+              >
+                I build responsive websites, interactive web applications, and cinematic digital media. With 3+
+                years of experience and 50+ projects shipped, I turn ambitious ideas into polished digital
+                products.
+              </ScrollAnimatedText>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <MagneticButton
+                  onClick={() => navigateToSection('work')}
+                  className="group relative px-5 py-2.5 rounded-lg bg-[#F26722] hover:bg-[#DC5816] text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer shadow-xs"
                 >
-                  <AboutIllustration />
-                </motion.div>
+                  <span>View My Work</span>
+                  <ArrowRight className="w-4 h-4" />
+                  <TabHoverDoodle />
+                </MagneticButton>
 
-                {/* Right Bio & 6 Traits */}
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
-                  className="lg:col-span-7 space-y-6"
+                <MagneticButton
+                  onClick={() => setIsCvOpen(true)}
+                  className="group relative px-5 py-2.5 rounded-lg border border-[#27272A]/85 dark:border-zinc-700 bg-white dark:bg-[#18181C] hover:bg-zinc-50 dark:hover:bg-zinc-800 text-[#141414] dark:text-[#F4F4F5] text-sm font-medium inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
-                  <div className="inline-block">
-                    <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] tracking-tight">
-                      About Me
-                    </h2>
-                    <OrangeUnderline className="w-11 h-2 mt-1" />
-                  </div>
-
-                  <p className="text-[14px] sm:text-[15px] leading-[1.7] text-[#52525B] max-w-[540px]">
-                    Creative and technically driven Full-Stack Web Developer &amp; Video Editor combining frontend and
-                    backend engineering with visual storytelling, motion graphics, and performance-first UI/UX.
-                  </p>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-2">
-                    {ABOUT_TRAITS.map((trait, idx) => (
-                      <motion.div
-                        key={trait.label}
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE_OUT_EXPO }}
-                        className="flex items-center gap-2.5"
-                      >
-                        {renderTraitIcon(trait.icon)}
-                        <span className="text-[13px] font-medium text-[#141414] whitespace-nowrap">{trait.label}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
+                  <span>Download CV</span>
+                  <Download className="w-4 h-4 text-[#F26722]" />
+                  <TabHoverDoodle />
+                </MagneticButton>
               </div>
-            </section>
+            </motion.div>
 
-            {/* 3. SKILLS & TECHNOLOGIES SECTION */}
-            <section id="skills" className="bg-white pt-16 pb-12 sm:pt-20 sm:pb-14">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                  className="inline-block mb-8"
-                >
-                  <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] tracking-tight">
-                    Skills &amp; Technologies
-                  </h2>
-                  <OrangeUnderline className="w-11 h-2 mt-1" />
-                </motion.div>
+            {/* Right Illustration */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-6 flex justify-center lg:justify-end"
+            >
+              <HeroIllustration />
+            </motion.div>
+          </div>
+        </section>
 
-                {/* 9-tile Horizontal Row */}
-                <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3.5">
-                  {PRIMARY_SKILLS.map((skill, idx) => {
-                    const isSelected = selectedSkill?.id === skill.id;
-                    return (
-                      <motion.button
-                        key={skill.id}
-                        type="button"
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
-                        onClick={() => setSelectedSkill(isSelected ? null : skill)}
-                        className={`flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
-                          isSelected
-                            ? 'bg-[#FFF5EE] border-[#F26722]/50 -translate-y-1 shadow-xs'
-                            : 'bg-[#FAF6F3] border-transparent hover:border-[#F26722]/25 hover:-translate-y-1'
-                        }`}
-                      >
-                        <SkillIcon id={skill.id} />
-                        <span className="text-[12px] font-medium text-[#141414] text-center whitespace-nowrap">
-                          {skill.name}
-                        </span>
-                      </motion.button>
-                    );
-                  })}
+        {/* 2. ABOUT ME SECTION */}
+        <section
+          id="about"
+          className="bg-[#FAF6F3] dark:bg-[#141417] py-16 sm:py-20 transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Illustration */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-5 flex justify-center"
+            >
+              <AboutIllustration />
+            </motion.div>
 
-                  {/* "More" Tile */}
+            {/* Right Bio & 6 Traits */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div className="inline-block">
+                <ScrollAnimatedHeading
+                  text="About Me"
+                  className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+                />
+                <OrangeUnderline className="w-11 h-2 mt-1" />
+              </div>
+
+              <ScrollAnimatedText className="text-[14px] sm:text-[15px] leading-[1.7] text-[#52525B] dark:text-zinc-400 max-w-[540px]">
+                Creative and technically driven Full-Stack Web Developer &amp; Video Editor combining frontend and
+                backend engineering with visual storytelling, motion graphics, and performance-first UI/UX.
+              </ScrollAnimatedText>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
+                {ABOUT_TRAITS.map((trait, idx) => (
+                  <motion.div
+                    key={trait.label}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE_OUT_EXPO }}
+                    tabIndex={0}
+                    className="group relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-[#1A1A1F] border border-transparent hover:border-[#F26722]/30 hover:-translate-y-0.5 transition-all duration-200 cursor-default"
+                  >
+                    <HoverDoodleBadge
+                      variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+                      className="-top-2 -right-1.5"
+                    />
+                    {renderTraitIcon(trait.icon)}
+                    <span className="text-[13px] font-medium text-[#141414] dark:text-[#F4F4F5] whitespace-nowrap">
+                      {trait.label}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* 3. SKILLS & TECHNOLOGIES SECTION */}
+        <section
+          id="skills"
+          className="bg-white dark:bg-[#0D0D0F] pt-16 pb-12 sm:pt-20 sm:pb-14 transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              className="inline-block mb-8"
+            >
+              <ScrollAnimatedHeading
+                text="Skills & Technologies"
+                className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+              />
+              <OrangeUnderline className="w-11 h-2 mt-1" />
+            </motion.div>
+
+            {/* 9-tile Horizontal Row */}
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3.5">
+              {PRIMARY_SKILLS.map((skill, idx) => {
+                const isSelected = selectedSkill?.id === skill.id;
+                return (
                   <motion.button
+                    key={skill.id}
                     type="button"
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: PRIMARY_SKILLS.length * 0.04, ease: EASE_OUT_EXPO }}
-                    onClick={() => setShowMoreSkills((prev) => !prev)}
-                    aria-expanded={showMoreSkills}
-                    className={`flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
-                      showMoreSkills
-                        ? 'bg-[#FFF5EE] border-[#F26722]/50'
-                        : 'bg-[#FAF6F3] border-transparent hover:border-[#F26722]/25 hover:-translate-y-1'
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
+                    onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                    className={`group relative flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50 -translate-y-1 shadow-xs'
+                        : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-1'
                     }`}
                   >
-                    <SkillIcon id="more" />
-                    <span className="text-[12px] font-medium text-[#141414] text-center whitespace-nowrap">
-                      {showMoreSkills ? 'Less' : 'More'}
+                    <HoverDoodleBadge
+                      variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+                      className="top-1.5 right-1.5"
+                    />
+                    <SkillIcon id={skill.id} />
+                    <span className="text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
+                      {skill.name}
                     </span>
                   </motion.button>
-                </div>
+                );
+              })}
 
-                {/* Selected Skill Detail Callout */}
-                <AnimatePresence>
-                  {selectedSkill && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                      className="mt-4 px-4 py-3 rounded-xl bg-[#FAF6F3] border border-[#F26722]/20 flex flex-wrap items-center justify-between gap-2 text-xs"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#141414]">{selectedSkill.name}</span>
-                        <span aria-hidden="true" className="text-zinc-400">·</span>
-                        <span className="text-[#F26722] font-medium">{selectedSkill.experience}</span>
-                        <span aria-hidden="true" className="text-zinc-400">·</span>
-                        <span className="text-[#52525B]">{selectedSkill.summary}</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSkill(null)}
-                        className="text-zinc-400 hover:text-[#141414] font-medium cursor-pointer"
-                      >
-                        Dismiss
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+              {/* "More" Tile */}
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: PRIMARY_SKILLS.length * 0.04, ease: EASE_OUT_EXPO }}
+                onClick={() => setShowMoreSkills((prev) => !prev)}
+                aria-expanded={showMoreSkills}
+                className={`group relative flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
+                  showMoreSkills
+                    ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50'
+                    : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-1'
+                }`}
+              >
+                <HoverDoodleBadge variant="spark" className="top-1.5 right-1.5" />
+                <SkillIcon id="more" />
+                <span className="text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
+                  {showMoreSkills ? 'Less' : 'More'}
+                </span>
+              </motion.button>
+            </div>
 
-                {/* Expanded Additional Skills */}
-                <AnimatePresence>
-                  {showMoreSkills && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-                      className="mt-4 pt-4 border-t border-zinc-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
-                    >
-                      {MORE_SKILLS.map((skill) => {
-                        const isSelected = selectedSkill?.id === skill.id;
-                        return (
-                          <button
-                            key={skill.id}
-                            type="button"
-                            onClick={() => setSelectedSkill(isSelected ? null : skill)}
-                            className={`px-3.5 py-3 rounded-xl text-left transition-all cursor-pointer border ${
-                              isSelected
-                                ? 'bg-[#FFF5EE] border-[#F26722]/50'
-                                : 'bg-[#FAF6F3] border-transparent hover:border-[#F26722]/25'
-                            }`}
-                          >
-                            <div className="text-xs font-semibold text-[#141414]">{skill.name}</div>
-                            <div className="text-[11px] text-[#71717A] mt-0.5">
-                              {skill.category} · {skill.experience}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </section>
-
-            {/* 4. SELECTED WORK SECTION */}
-            <section id="work" className="bg-white py-12 sm:py-16">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            {/* Selected Skill Detail Callout */}
+            <AnimatePresence>
+              {selectedSkill && (
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                  className="flex flex-wrap items-end justify-between gap-4 mb-8"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                  className="mt-4 px-4 py-3 rounded-xl bg-[#FAF6F3] dark:bg-[#18181C] border border-[#F26722]/25 flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
-                  <div>
-                    <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] tracking-tight">
-                      Selected Work
-                    </h2>
-                    <OrangeUnderline className="w-11 h-2 mt-1" />
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold text-[#141414] dark:text-[#F4F4F5]">{selectedSkill.name}</span>
+                    <span aria-hidden="true" className="text-zinc-400">·</span>
+                    <span className="text-[#F26722] font-medium">{selectedSkill.experience}</span>
+                    <span aria-hidden="true" className="text-zinc-400">·</span>
+                    <span className="text-[#52525B] dark:text-zinc-400">{selectedSkill.summary}</span>
                   </div>
-
                   <button
                     type="button"
-                    onClick={() => {
-                      setActiveProject(null);
-                      setShowAllProjects(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#F26722] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b border-transparent hover:border-[#F26722]"
+                    onClick={() => setSelectedSkill(null)}
+                    className="text-zinc-400 hover:text-[#141414] dark:hover:text-white font-medium cursor-pointer"
                   >
-                    <span>View All Projects</span>
-                    <ArrowRight className="w-4 h-4 text-[#F26722]" />
+                    Dismiss
                   </button>
                 </motion.div>
+              )}
+            </AnimatePresence>
 
-                {/* 1x3 Auto-Sliding Project Carousel */}
-                <SelectedWorkCarousel
-                  projects={PROJECTS}
-                  isPausedByModal={Boolean(activeProject) || showAllProjects || isContactOpen || isCvOpen}
-                  onSelectProject={(project) => {
-                    setShowAllProjects(false);
-                    setActiveProject(project);
-                  }}
-                  renderMockup={renderProjectMockup}
-                />
-              </div>
-            </section>
-
-            {/* 5. EXPERIENCE SECTION */}
-            <section id="experience" className="bg-white py-12 sm:py-16">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            {/* Expanded Additional Skills */}
+            <AnimatePresence>
+              {showMoreSkills && (
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                  className="inline-block mb-9"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                  className="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
                 >
-                  <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] tracking-tight">
-                    Experience
-                  </h2>
-                  <OrangeUnderline className="w-11 h-2 mt-1" />
-                </motion.div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-                  {EXPERIENCES.map((exp, idx) => (
-                    <motion.div
-                      key={exp.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
-                      className="relative flex items-start gap-4"
-                    >
-                      {/* Circle Icon */}
-                      <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105">
-                        {renderExperienceIcon(exp.icon)}
-                      </div>
-
-                      {/* Dashed Connector on Desktop */}
-                      {idx < EXPERIENCES.length - 1 && (
-                        <div
-                          aria-hidden="true"
-                          className="hidden md:block absolute top-6 left-[calc(100%-10px)] w-6 border-t border-dashed border-[#F26722]/45"
+                  {MORE_SKILLS.map((skill, idx) => {
+                    const isSelected = selectedSkill?.id === skill.id;
+                    return (
+                      <button
+                        key={skill.id}
+                        type="button"
+                        onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                        className={`group relative px-3.5 py-3 rounded-xl text-left transition-all cursor-pointer border ${
+                          isSelected
+                            ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50'
+                            : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-0.5'
+                        }`}
+                      >
+                        <HoverDoodleBadge
+                          variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+                          className="top-1.5 right-1.5"
                         />
-                      )}
+                        <div className="text-xs font-semibold text-[#141414] dark:text-[#F4F4F5]">{skill.name}</div>
+                        <div className="text-[11px] text-[#71717A] dark:text-zinc-400 mt-0.5">
+                          {skill.category} · {skill.experience}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </section>
 
-                      {/* Details */}
-                      <div className="space-y-1">
-                        <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
-                        <h3 className="font-display text-[17px] font-bold text-[#141414] leading-snug">{exp.role}</h3>
-                        <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
-                        <p className="text-[13px] leading-relaxed text-[#52525B] pt-1">{exp.description}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+        {/* 4. SELECTED WORK SECTION */}
+        <section
+          id="work"
+          className="bg-white dark:bg-[#0D0D0F] py-12 sm:py-16 transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              className="flex flex-wrap items-end justify-between gap-4 mb-8"
+            >
+              <div>
+                <ScrollAnimatedHeading
+                  text="Selected Work"
+                  className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+                />
+                <OrangeUnderline className="w-11 h-2 mt-1" />
               </div>
-            </section>
 
-            {/* 6. MY PROCESS SECTION */}
-            <section id="process" className="bg-white pt-10 pb-14 sm:pt-12 sm:pb-16">
-              <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveProject(null);
+                  setShowAllProjects(true);
+                }}
+                className="group relative inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#141414] dark:text-[#F4F4F5] hover:text-[#F26722] dark:hover:text-[#F26722] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b border-transparent hover:border-[#F26722]"
+              >
+                <span>View All Projects</span>
+                <ArrowRight className="w-4 h-4 text-[#F26722]" />
+                <TabHoverDoodle />
+              </button>
+            </motion.div>
+
+            {/* 1x3 Auto-Sliding Project Carousel */}
+            <SelectedWorkCarousel
+              projects={PROJECTS}
+              isPausedByModal={Boolean(activeProject) || showAllProjects || isContactOpen || isCvOpen}
+              onSelectProject={(project) => {
+                setShowAllProjects(false);
+                setActiveProject(project);
+              }}
+              renderMockup={renderProjectMockup}
+            />
+          </div>
+        </section>
+
+        {/* 5. EXPERIENCE SECTION */}
+        <section
+          id="experience"
+          className="bg-white dark:bg-[#0D0D0F] py-12 sm:py-16 transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              className="inline-block mb-9"
+            >
+              <ScrollAnimatedHeading
+                text="Experience"
+                className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+              />
+              <OrangeUnderline className="w-11 h-2 mt-1" />
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+              {EXPERIENCES.map((exp, idx) => (
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
+                  key={exp.id}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                  className="inline-block mb-10"
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+                  tabIndex={0}
+                  className="group relative flex items-start gap-4 p-4 -m-4 rounded-2xl border border-transparent hover:border-[#F26722]/25 hover:bg-[#FAF6F3]/60 dark:hover:bg-[#16161B] transition-all duration-200"
                 >
-                  <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] tracking-tight">
-                    My Process
-                  </h2>
-                  <OrangeUnderline className="w-11 h-2 mt-1" />
-                </motion.div>
-
-                <div className="relative">
-                  {/* Connecting dashed line across 5 steps on desktop */}
-                  <div
-                    aria-hidden="true"
-                    className="hidden md:block absolute top-7 left-[10%] right-[10%] border-t border-dashed border-[#F26722]/45"
+                  <HoverDoodleBadge
+                    variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+                    className="top-3 right-3"
                   />
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 relative z-10">
-                    {PROCESS_STEPS.map((step, idx) => {
-                      const isActive = activeProcessStep === step.number;
-                      return (
-                        <motion.button
-                          key={step.number}
-                          type="button"
-                          initial={{ opacity: 0, y: 18 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true, amount: 0.2 }}
-                          transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
-                          onClick={() => setActiveProcessStep(isActive ? null : step.number)}
-                          className="flex flex-col items-center text-center group cursor-pointer"
-                        >
-                          <div
-                            className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-150 mb-4 group-hover:-translate-y-1 ${
-                              isActive
-                                ? 'bg-[#FFE8D9] ring-2 ring-[#F26722]/40'
-                                : 'bg-[#FAF4EF] group-hover:bg-[#FFEFE4]'
-                            }`}
-                          >
-                            {renderProcessIcon(step.icon)}
-                          </div>
-
-                          <span className="text-[11px] font-bold text-[#F26722] tabular-nums">{step.number}</span>
-                          <span className="font-display text-[15px] font-bold text-[#141414] mt-0.5">{step.title}</span>
-                          <span className="text-[12px] leading-snug text-[#52525B] mt-1 max-w-[155px]">
-                            {step.description}
-                          </span>
-                        </motion.button>
-                      );
-                    })}
+                  {/* Circle Icon */}
+                  <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] dark:bg-[#1C1C22] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    {renderExperienceIcon(exp.icon)}
                   </div>
 
-                  <AnimatePresence>
-                    {activeProcessStep && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                        className="mt-7 max-w-xl mx-auto px-4 py-3 rounded-xl bg-[#FAF6F3] border border-[#F26722]/20 text-center text-xs text-[#3F3F46]"
-                      >
-                        <span className="font-semibold text-[#F26722] mr-1.5">
-                          Step {activeProcessStep} —{' '}
-                          {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.title}:
-                        </span>
-                        {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.detail}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
-            </section>
+                  {/* Dashed Connector on Desktop */}
+                  {idx < EXPERIENCES.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden md:block absolute top-10 left-[calc(100%-10px)] w-6 border-t border-dashed border-[#F26722]/45"
+                    />
+                  )}
 
-            {/* 7. FAQ SECTION */}
-            <FaqSection items={FAQ_ITEMS} onOpenContact={() => setIsContactOpen(true)} />
+                  {/* Details */}
+                  <div className="space-y-1">
+                    <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
+                    <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] leading-snug">
+                      {exp.role}
+                    </h3>
+                    <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
+                    <ScrollAnimatedText className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 pt-1">
+                      {exp.description}
+                    </ScrollAnimatedText>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. MY PROCESS SECTION */}
+        <section
+          id="process"
+          className="bg-white dark:bg-[#0D0D0F] pt-10 pb-14 sm:pt-12 sm:pb-16 transition-colors duration-300"
+        >
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+              className="inline-block mb-10"
+            >
+              <ScrollAnimatedHeading
+                text="My Process"
+                className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+              />
+              <OrangeUnderline className="w-11 h-2 mt-1" />
+            </motion.div>
+
+            <div className="relative">
+              {/* Connecting dashed line across 5 steps on desktop */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-7 left-[10%] right-[10%] border-t border-dashed border-[#F26722]/45"
+              />
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 relative z-10">
+                {PROCESS_STEPS.map((step, idx) => {
+                  const isActive = activeProcessStep === step.number;
+                  return (
+                    <motion.button
+                      key={step.number}
+                      type="button"
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
+                      onClick={() => setActiveProcessStep(isActive ? null : step.number)}
+                      className="group relative flex flex-col items-center text-center cursor-pointer p-3 rounded-2xl hover:bg-[#FAF6F3]/60 dark:hover:bg-[#16161B] transition-colors"
+                    >
+                      <HoverDoodleBadge
+                        variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+                        className="top-1 right-2"
+                      />
+
+                      <div
+                        className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-150 mb-4 group-hover:-translate-y-1 ${
+                          isActive
+                            ? 'bg-[#FFE8D9] dark:bg-[#2B1D16] ring-2 ring-[#F26722]/40'
+                            : 'bg-[#FAF4EF] dark:bg-[#1A1A20] group-hover:bg-[#FFEFE4] dark:group-hover:bg-[#251B16]'
+                        }`}
+                      >
+                        {renderProcessIcon(step.icon)}
+                      </div>
+
+                      <span className="text-[11px] font-bold text-[#F26722] tabular-nums">{step.number}</span>
+                      <span className="font-display text-[15px] font-bold text-[#141414] dark:text-[#F4F4F5] mt-0.5">
+                        {step.title}
+                      </span>
+                      <span className="text-[12px] leading-snug text-[#52525B] dark:text-zinc-400 mt-1 max-w-[155px]">
+                        {step.description}
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence>
+                {activeProcessStep && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                    className="mt-7 max-w-xl mx-auto px-4 py-3 rounded-xl bg-[#FAF6F3] dark:bg-[#18181C] border border-[#F26722]/25 text-center text-xs text-[#3F3F46] dark:text-zinc-300"
+                  >
+                    <span className="font-semibold text-[#F26722] mr-1.5">
+                      Step {activeProcessStep} —{' '}
+                      {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.title}:
+                    </span>
+                    {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.detail}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQ SECTION */}
+        <FaqSection items={FAQ_ITEMS} onOpenContact={() => setIsContactOpen(true)} />
       </motion.main>
 
-      {/* 7. FOOTER / CONTACT BAND */}
-      <footer id="contact" className="bg-[#FAF6F3]">
+      {/* 8. FOOTER / CONTACT BAND */}
+      <footer id="contact" className="bg-[#FAF6F3] dark:bg-[#141417] transition-colors duration-300">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start md:items-center">
             {/* Left Heading */}
             <div className="md:col-span-4 space-y-1.5">
-              <h2 className="font-display text-2xl sm:text-[26px] font-bold leading-snug text-[#141414]">
-                Let&apos;s build something
-                <br />
-                meaningful <span className="text-[#F26722]">together.</span>
-              </h2>
+              <ScrollAnimatedHeading
+                text="Let's build something meaningful"
+                highlight="together."
+                className="font-display text-2xl sm:text-[26px] font-bold leading-snug text-[#141414] dark:text-[#F4F4F5]"
+              />
               <OrangeUnderline className="w-12 h-2" />
             </div>
 
             {/* Center Contact Info */}
-            <div className="md:col-span-4 space-y-3 text-[13px] font-medium text-[#141414]">
+            <div className="md:col-span-4 space-y-3 text-[13px] font-medium text-[#141414] dark:text-[#F4F4F5]">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex items-center gap-3 hover:text-[#F26722] transition-colors cursor-pointer"
+                className="group relative flex items-center gap-3 hover:text-[#F26722] transition-colors cursor-pointer"
                 title="Click to copy email address"
               >
                 {emailCopied ? (
                   <Check className="w-4 h-4 text-[#F26722] shrink-0" />
                 ) : (
-                  <Mail className="w-4 h-4 text-[#3F3F46] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#3F3F46] dark:text-zinc-400 shrink-0" />
                 )}
                 <span>{emailCopied ? `Copied ${CONTACT_INFO.email}` : CONTACT_INFO.email}</span>
+                <TabHoverDoodle />
               </button>
 
               <a
                 href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-3 hover:text-[#F26722] transition-colors"
+                className="group relative inline-flex items-center gap-3 hover:text-[#F26722] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#3F3F46] shrink-0" />
+                <Phone className="w-4 h-4 text-[#3F3F46] dark:text-zinc-400 shrink-0" />
                 <span className="tabular-nums">{CONTACT_INFO.phone}</span>
+                <TabHoverDoodle />
               </a>
 
               <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-[#3F3F46] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#3F3F46] dark:text-zinc-400 shrink-0" />
                 <span>{CONTACT_INFO.location}</span>
               </div>
             </div>
 
             {/* Right Social Links */}
             <div className="md:col-span-4 md:justify-self-end space-y-3">
-              <div className="text-[13px] font-bold text-[#141414]">Let&apos;s Connect</div>
+              <div className="text-[13px] font-bold text-[#141414] dark:text-[#F4F4F5]">Let&apos;s Connect</div>
               <div className="flex items-center gap-3">
                 <a
                   href={CONTACT_INFO.socials.github}
@@ -705,9 +814,10 @@ export default function App() {
                   rel="noopener noreferrer"
                   aria-label="GitHub"
                   title="GitHub"
-                  className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
+                  className="group relative w-10 h-10 rounded-lg bg-white dark:bg-[#1C1C22] border border-zinc-200/80 dark:border-zinc-700/80 flex items-center justify-center text-[#141414] dark:text-[#F4F4F5] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
                 >
                   <Github className="w-4 h-4" />
+                  <TabHoverDoodle />
                 </a>
                 <a
                   href={CONTACT_INFO.socials.discord}
@@ -715,37 +825,40 @@ export default function App() {
                   rel="noopener noreferrer"
                   aria-label="Discord"
                   title="Discord"
-                  className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
+                  className="group relative w-10 h-10 rounded-lg bg-white dark:bg-[#1C1C22] border border-zinc-200/80 dark:border-zinc-700/80 flex items-center justify-center text-[#141414] dark:text-[#F4F4F5] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
                 >
                   <DiscordIcon className="w-4 h-4" />
+                  <TabHoverDoodle />
                 </a>
                 <button
                   type="button"
                   onClick={() => setIsContactOpen(true)}
                   aria-label="Open contact form"
                   title="Send a message"
-                  className="w-10 h-10 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs cursor-pointer"
+                  className="group relative w-10 h-10 rounded-lg bg-white dark:bg-[#1C1C22] border border-zinc-200/80 dark:border-zinc-700/80 flex items-center justify-center text-[#141414] dark:text-[#F4F4F5] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
+                  <TabHoverDoodle />
                 </button>
               </div>
               <a
                 href={CONTACT_INFO.socials.discordCommunity}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-zinc-200/80 text-[12px] font-semibold text-[#141414] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
+                className="group relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#1C1C22] border border-zinc-200/80 dark:border-zinc-700/80 text-[12px] font-semibold text-[#141414] dark:text-[#F4F4F5] hover:border-[#F26722] hover:text-[#F26722] hover:-translate-y-0.5 transition-all shadow-2xs"
               >
                 <DiscordIcon className="w-3.5 h-3.5 text-[#F26722]" />
                 <span>Discord Community</span>
-                <ExternalLink className="w-3 h-3 text-[#71717A]" />
+                <ExternalLink className="w-3 h-3 text-[#71717A] dark:text-zinc-400" />
+                <TabHoverDoodle />
               </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="bg-white border-t border-zinc-100 py-5">
-          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 flex items-center justify-center gap-1.5 text-xs text-[#71717A]">
+        <div className="bg-white dark:bg-[#0D0D0F] border-t border-zinc-100 dark:border-zinc-800/80 py-5 transition-colors duration-300">
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 flex items-center justify-center gap-1.5 text-xs text-[#71717A] dark:text-zinc-400">
             <span>&copy; 2026 {CONTACT_INFO.name}. All rights reserved.</span>
             <Heart className="w-3.5 h-3.5 text-[#F26722] fill-[#F26722]" aria-hidden="true" />
           </div>
@@ -773,3 +886,4 @@ export default function App() {
     </div>
   );
 }
+

@@ -47,27 +47,27 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Let's Talk"
     >
       <div
-        className="w-full max-w-lg bg-white rounded-2xl border border-zinc-200 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[#141417] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <h3 className="font-display text-lg font-bold text-[#141414]">
+            <h3 className="font-display text-lg font-bold text-[#141414] dark:text-[#F4F4F5]">
               Let&apos;s build something <span className="text-[#F26722]">together.</span>
             </h3>
-            <p className="text-xs text-[#52525B]">Send a quick message or reach out directly.</p>
+            <p className="text-xs text-[#52525B] dark:text-zinc-400">Send a quick message or reach out directly.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-zinc-500 hover:text-[#141414] hover:bg-zinc-100 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -77,19 +77,19 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         <div className="p-6">
           {submitted ? (
             <div className="py-6 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#FAF6F3] text-[#F26722] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-[#FAF6F3] dark:bg-zinc-800 text-[#F26722] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-display text-lg font-bold text-[#141414]">Message received!</h4>
-                <p className="text-sm text-[#52525B] max-w-sm mx-auto">
+                <h4 className="font-display text-lg font-bold text-[#141414] dark:text-[#F4F4F5]">Message received!</h4>
+                <p className="text-sm text-[#52525B] dark:text-zinc-400 max-w-sm mx-auto">
                   Thanks for reaching out, {name}. Tayan will reply to {email} shortly.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-5 py-2.5 rounded-lg bg-[#141414] text-white text-sm font-medium hover:bg-[#27272A] transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#141414] dark:bg-[#F26722] text-white text-sm font-medium hover:bg-[#27272A] dark:hover:bg-[#DC5816] transition-colors cursor-pointer"
               >
                 Back to Portfolio
               </button>
@@ -97,7 +97,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block text-xs font-semibold text-[#141414] mb-1.5">
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-[#141414] dark:text-[#F4F4F5] mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -107,12 +107,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 text-sm text-[#141414] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1B1B20] text-sm text-[#141414] dark:text-[#F4F4F5] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-xs font-semibold text-[#141414] mb-1.5">
+                <label htmlFor="contact-email" className="block text-xs font-semibold text-[#141414] dark:text-[#F4F4F5] mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -122,12 +122,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 text-sm text-[#141414] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1B1B20] text-sm text-[#141414] dark:text-[#F4F4F5] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-[#141414] mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-[#141414] dark:text-[#F4F4F5] mb-1.5">
                   Project Details
                 </label>
                 <textarea
@@ -137,7 +137,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about what you want to build..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 text-sm text-[#141414] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1B1B20] text-sm text-[#141414] dark:text-[#F4F4F5] placeholder:text-zinc-400 focus:border-[#F26722] focus:outline-none resize-none"
                 />
               </div>
 
@@ -145,7 +145,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#141414] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-[#F26722]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Email copied!' : CONTACT_INFO.email}</span>

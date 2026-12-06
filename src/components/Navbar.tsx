@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X, Sun, Moon } from 'lucide-react';
+import { TabHoverDoodle } from './HoverDoodle';
 
 interface NavbarProps {
   activeSection: string;
+  isDarkMode: boolean;
+  onToggleDarkMode: () => void;
   onNavigate: (id: string) => void;
   onOpenContact: () => void;
 }
@@ -19,6 +22,8 @@ const NAV_LINKS = [
 
 export default function Navbar({
   activeSection,
+  isDarkMode,
+  onToggleDarkMode,
   onNavigate,
   onOpenContact,
 }: NavbarProps) {
@@ -41,13 +46,13 @@ export default function Navbar({
   return (
     <div className="sticky top-3 sm:top-4 z-40 w-full px-4 sm:px-6 pointer-events-none">
       <header
-        className={`max-w-[1140px] mx-auto pointer-events-auto rounded-2xl bg-white/90 backdrop-blur-md border transition-all duration-200 ${
+        className={`max-w-[1140px] mx-auto pointer-events-auto rounded-2xl bg-white/90 dark:bg-[#141417]/90 backdrop-blur-md border transition-all duration-200 ${
           isScrolled
-            ? 'border-zinc-200/90 shadow-[0_10px_32px_rgba(20,20,20,0.08)]'
-            : 'border-zinc-200/75 shadow-[0_6px_24px_rgba(20,20,20,0.05)]'
+            ? 'border-zinc-200/90 dark:border-zinc-800 shadow-[0_10px_32px_rgba(20,20,20,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+            : 'border-zinc-200/75 dark:border-zinc-800/80 shadow-[0_6px_24px_rgba(20,20,20,0.05)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.3)]'
         }`}
       >
-        <div className="px-5 sm:px-7 h-[64px] sm:h-[68px] flex items-center justify-between gap-8">
+        <div className="px-5 sm:px-7 h-[64px] sm:h-[68px] flex items-center justify-between gap-6">
           {/* Zone 1: Brand Icon + Wordmark */}
           <a
             href="#home"
@@ -55,7 +60,7 @@ export default function Navbar({
               e.preventDefault();
               handleLinkClick('home');
             }}
-            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141414] whitespace-nowrap shrink-0 flex items-center gap-2.5 transition-transform duration-150 hover:scale-[1.02]"
+            className="group relative font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141414] dark:text-[#F4F4F5] whitespace-nowrap shrink-0 flex items-center gap-2.5 transition-transform duration-150 hover:scale-[1.02]"
             aria-label="TP x STUDIO Home"
           >
             <img
@@ -68,6 +73,7 @@ export default function Navbar({
               <span className="text-[#F26722]">x</span>
               <span>STUDIO</span>
             </span>
+            <TabHoverDoodle />
           </a>
 
           {/* Zone 2: Desktop Nav Links */}
@@ -83,11 +89,14 @@ export default function Navbar({
                     e.preventDefault();
                     handleLinkClick(link.id);
                   }}
-                  className={`relative text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 ${
-                    isActive ? 'text-[#F26722]' : 'text-[#3F3F46] hover:text-[#141414]'
+                  className={`group relative text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 ${
+                    isActive
+                      ? 'text-[#F26722]'
+                      : 'text-[#3F3F46] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <TabHoverDoodle />
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-underline"
@@ -101,24 +110,61 @@ export default function Navbar({
             })}
           </nav>
 
-          {/* Zone 3: Primary CTA */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Theme Toggle + Primary CTA */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Dark Mode Toggle Button */}
+            <button
+              type="button"
+              onClick={onToggleDarkMode}
+              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80 bg-[#FAF6F3] dark:bg-[#1E1E24] text-[#141414] dark:text-[#F4F4F5] hover:border-[#F26722]/60 dark:hover:border-[#F26722]/60 hover:text-[#F26722] dark:hover:text-[#F26722] flex items-center justify-center transition-all duration-200 cursor-pointer"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isDarkMode ? (
+                  <motion.span
+                    key="sun"
+                    initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center justify-center"
+                  >
+                    <Sun className="w-4 h-4 text-[#F26722]" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon"
+                    initial={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center justify-center"
+                  >
+                    <Moon className="w-4 h-4" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <TabHoverDoodle />
+            </button>
+
             <button
               type="button"
               onClick={onOpenContact}
-              className="hidden sm:inline-flex items-center gap-2.5 group cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2.5 group relative cursor-pointer"
             >
-              <span className="px-4 py-2 rounded-xl bg-[#141414] group-hover:bg-[#27272A] text-white text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150">
+              <span className="px-4 py-2 rounded-xl bg-[#141414] dark:bg-[#F26722] group-hover:bg-[#27272A] dark:group-hover:bg-[#DC5816] text-white text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150">
                 Let&apos;s Talk
               </span>
               <ArrowRight className="w-4 h-4 text-[#F26722] transition-transform duration-150 group-hover:translate-x-0.5" />
+              <TabHoverDoodle />
             </button>
 
             {/* Mobile Menu Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 rounded-xl text-[#141414] hover:bg-zinc-100 transition-colors cursor-pointer"
+              className="md:hidden p-2 rounded-xl text-[#141414] dark:text-[#F4F4F5] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -135,7 +181,7 @@ export default function Navbar({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden border-t border-zinc-100 px-5 py-4 space-y-1.5 rounded-b-2xl"
+              className="md:hidden border-t border-zinc-100 dark:border-zinc-800 px-5 py-4 space-y-1.5 rounded-b-2xl"
             >
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -147,13 +193,13 @@ export default function Navbar({
                       e.preventDefault();
                       handleLinkClick(link.id);
                     }}
-                    className={`block py-2 text-sm font-medium rounded-xl px-3 transition-colors ${
+                    className={`group relative block py-2 text-sm font-medium rounded-xl px-3 transition-colors ${
                       isActive
-                        ? 'text-[#F26722] bg-[#FAF6F3]'
-                        : 'text-[#3F3F46] hover:text-[#141414] hover:bg-zinc-50'
+                        ? 'text-[#F26722] bg-[#FAF6F3] dark:bg-zinc-800/80'
+                        : 'text-[#3F3F46] dark:text-zinc-300 hover:text-[#141414] dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
                   </a>
                 );
               })}
@@ -164,10 +210,10 @@ export default function Navbar({
                     setMobileMenuOpen(false);
                     onOpenContact();
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#141414] text-white text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#141414] dark:bg-[#F26722] text-white text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Let&apos;s Talk</span>
-                  <ArrowRight className="w-4 h-4 text-[#F26722]" />
+                  <ArrowRight className="w-4 h-4 text-[#F26722] dark:text-white" />
                 </button>
               </div>
             </motion.div>

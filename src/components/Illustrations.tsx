@@ -833,10 +833,11 @@ export function SiaBrawlMockup() {
 
 
 export function SkillIcon({ id }: { id: string }) {
+  const cls = 'w-7 h-7 text-[#141414] dark:text-[#F4F4F5]';
   switch (id) {
     case 'javascript':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="#141414" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 32 32" className={cls} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M10 10L4 16L10 22" />
           <path d="M22 10L28 16L22 22" />
           <path d="M18 8L14 24" />
@@ -844,17 +845,17 @@ export function SkillIcon({ id }: { id: string }) {
       );
     case 'typescript':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="3" stroke="#141414" strokeWidth="1.9" />
-          <text x="16" y="21" textAnchor="middle" fill="#141414" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+        <svg viewBox="0 0 32 32" className={cls} fill="none">
+          <rect x="4" y="4" width="24" height="24" rx="3" stroke="currentColor" strokeWidth="1.9" />
+          <text x="16" y="21" textAnchor="middle" fill="currentColor" fontSize="11.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             TS
           </text>
         </svg>
       );
     case 'react':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="#141414" strokeWidth="1.6">
-          <circle cx="16" cy="16" r="2.2" fill="#141414" />
+        <svg viewBox="0 0 32 32" className={cls} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
           <ellipse cx="16" cy="16" rx="12" ry="4.8" />
           <ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(60 16 16)" />
           <ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(120 16 16)" />
@@ -862,33 +863,33 @@ export function SkillIcon({ id }: { id: string }) {
       );
     case 'nextjs':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-          <circle cx="16" cy="16" r="11.5" stroke="#141414" strokeWidth="1.9" />
-          <path d="M11.5 21V11L22 24" stroke="#141414" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="20.5" y1="11" x2="20.5" y2="17.5" stroke="#141414" strokeWidth="1.9" strokeLinecap="round" />
+        <svg viewBox="0 0 32 32" className={cls} fill="none">
+          <circle cx="16" cy="16" r="11.5" stroke="currentColor" strokeWidth="1.9" />
+          <path d="M11.5 21V11L22 24" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="20.5" y1="11" x2="20.5" y2="17.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
         </svg>
       );
     case 'nodejs':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-          <path d="M16 3.5L26.8 9.75V22.25L16 28.5L5.2 22.25V9.75L16 3.5Z" stroke="#141414" strokeWidth="1.9" strokeLinejoin="round" />
-          <text x="16" y="20" textAnchor="middle" fill="#141414" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+        <svg viewBox="0 0 32 32" className={cls} fill="none">
+          <path d="M16 3.5L26.8 9.75V22.25L16 28.5L5.2 22.25V9.75L16 3.5Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+          <text x="16" y="20" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             JS
           </text>
         </svg>
       );
     case 'php':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-          <ellipse cx="16" cy="16" rx="13" ry="8.5" stroke="#141414" strokeWidth="1.9" />
-          <text x="16" y="19.5" textAnchor="middle" fill="#141414" fontSize="9.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+        <svg viewBox="0 0 32 32" className={cls} fill="none">
+          <ellipse cx="16" cy="16" rx="13" ry="8.5" stroke="currentColor" strokeWidth="1.9" />
+          <text x="16" y="19.5" textAnchor="middle" fill="currentColor" fontSize="9.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             PHP
           </text>
         </svg>
       );
     case 'mysql':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 32 32" className={cls} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <ellipse cx="16" cy="8.5" rx="9" ry="3.5" />
           <path d="M7 8.5V23.5C7 25.4 11 27 16 27C21 27 25 25.4 25 23.5V8.5" />
           <path d="M7 16C7 17.9 11 19.5 16 19.5C21 19.5 25 17.9 25 16" />
@@ -896,21 +897,21 @@ export function SkillIcon({ id }: { id: string }) {
       );
     case 'htmlcss':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="#141414" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 32 32" className={cls} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 5H26L24.2 24.5L16 27L7.8 24.5L6 5Z" />
           <path d="M11 11H21L20.5 16H11.5L12 20.5L16 21.8L20 20.5" />
         </svg>
       );
     case 'git':
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 32 32" className={cls} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12.5 25.5V22.2C12.5 21.2 12.8 20.4 13.3 19.8C10.2 19.4 7 18.2 7 13.2C7 11.8 7.5 10.6 8.4 9.7C8.2 9.2 7.8 7.6 8.5 5.8C8.5 5.8 9.7 5.4 12.4 7.2C13.5 6.9 14.8 6.7 16 6.7C17.2 6.7 18.5 6.9 19.6 7.2C22.3 5.4 23.5 5.8 23.5 5.8C24.2 7.6 23.8 9.2 23.6 9.7C24.5 10.6 25 11.8 25 13.2C25 18.2 21.8 19.4 18.7 19.8C19.2 20.4 19.5 21.3 19.5 22.4V25.5" />
           <path d="M12.5 23.2C9.5 24.2 8.5 21.5 7 21.2" />
         </svg>
       );
     default:
       return (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="#141414">
+        <svg viewBox="0 0 32 32" className={cls} fill="currentColor">
           <circle cx="8" cy="16" r="2.2" />
           <circle cx="16" cy="16" r="2.2" />
           <circle cx="24" cy="16" r="2.2" />

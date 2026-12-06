@@ -10,6 +10,7 @@ import {
   GetiyMockup,
   SiaBrawlMockup,
 } from './Illustrations';
+import { HoverDoodleBadge, DoodleVariant } from './HoverDoodle';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -18,6 +19,8 @@ interface ProjectModalProps {
   onSelectProject: (project: ProjectItem) => void;
   onClose: () => void;
 }
+
+const DOODLE_VARIANTS: DoodleVariant[] = ['atom', 'code', 'spark', 'crown'];
 
 function renderMockup(type: ProjectItem['mockupType']) {
   switch (type) {
@@ -64,23 +67,23 @@ export default function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={project ? project.title : 'All Projects'}
     >
       <div
-        className="w-full max-w-3xl max-h-[88vh] overflow-y-auto bg-white rounded-2xl border border-zinc-200 shadow-2xl"
+        className="w-full max-w-3xl max-h-[88vh] overflow-y-auto bg-white dark:bg-[#141417] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 backdrop-blur-xs border-b border-zinc-100">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-[#141417]/95 backdrop-blur-xs border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <h3 className="font-display text-lg font-bold text-[#141414]">
+            <h3 className="font-display text-lg font-bold text-[#141414] dark:text-[#F4F4F5]">
               {project ? project.title : 'All Projects'}
             </h3>
-            <p className="text-xs text-[#52525B] mt-0.5">
+            <p className="text-xs text-[#52525B] dark:text-zinc-400 mt-0.5">
               {project
                 ? `${project.role} · ${project.year}`
                 : `${allProjects.length} shipped products & digital experiences`}
@@ -89,7 +92,7 @@ export default function ProjectModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-zinc-500 hover:text-[#141414] hover:bg-zinc-100 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -98,13 +101,13 @@ export default function ProjectModal({
 
         {project ? (
           <div className="p-6 space-y-6">
-            <div className="bg-[#FBF5F0] rounded-xl p-6 h-56 flex items-center justify-center">
+            <div className="bg-[#FBF5F0] dark:bg-[#1B1B20] rounded-xl p-6 h-56 flex items-center justify-center">
               {renderMockup(project.mockupType)}
             </div>
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#52525B]">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-zinc-400">
                   {project.stack.map((tech, idx) => (
                     <React.Fragment key={tech}>
                       {idx > 0 && <span aria-hidden="true">·</span>}
@@ -118,7 +121,7 @@ export default function ProjectModal({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141414] hover:text-[#F26722] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141414] dark:text-[#F4F4F5] hover:text-[#F26722] dark:hover:text-[#F26722] transition-colors"
                     >
                       <Github className="w-4 h-4" />
                       <span>View on GitHub</span>
@@ -139,14 +142,14 @@ export default function ProjectModal({
                 </div>
               </div>
 
-              <p className="text-[15px] leading-relaxed text-[#3F3F46]">{project.fullDescription}</p>
+              <p className="text-[15px] leading-relaxed text-[#3F3F46] dark:text-zinc-300">{project.fullDescription}</p>
             </div>
 
-            <div className="bg-[#FAF6F3] rounded-xl p-5 space-y-2.5">
-              <h4 className="text-sm font-semibold text-[#141414]">Key Engineering Highlights</h4>
+            <div className="bg-[#FAF6F3] dark:bg-[#1B1B20] rounded-xl p-5 space-y-2.5">
+              <h4 className="text-sm font-semibold text-[#141414] dark:text-[#F4F4F5]">Key Engineering Highlights</h4>
               <ul className="space-y-2">
                 {project.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#3F3F46]">
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#3F3F46] dark:text-zinc-300">
                     <CheckCircle2 className="w-4 h-4 text-[#F26722] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -156,28 +159,29 @@ export default function ProjectModal({
           </div>
         ) : (
           <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {allProjects.map((item) => (
+            {allProjects.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectProject(item)}
-                className="text-left border border-zinc-200 rounded-xl overflow-hidden bg-white hover:border-[#F26722]/50 hover:shadow-md transition-all cursor-pointer group"
+                className="group relative text-left border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-[#18181D] hover:border-[#F26722]/50 hover:shadow-md transition-all cursor-pointer"
               >
-                <div className="bg-[#FBF5F0] h-36 p-3 flex items-center justify-center">
+                <HoverDoodleBadge variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]} className="top-2.5 right-2.5" />
+                <div className="bg-[#FBF5F0] dark:bg-[#1F1F26] h-36 p-3 flex items-center justify-center">
                   {renderMockup(item.mockupType)}
                 </div>
                 <div className="p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display font-bold text-[#141414] group-hover:text-[#F26722] transition-colors">
+                    <span className="font-display font-bold text-[#141414] dark:text-[#F4F4F5] group-hover:text-[#F26722] transition-colors">
                       {item.title}
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-[#F26722] shrink-0" />
                   </div>
-                  <p className="text-xs text-[#52525B] line-clamp-2">{item.description}</p>
-                  <div className="pt-1 flex items-center gap-1.5 text-[11px] text-[#71717A]">
-                    {item.stack.map((tech, idx) => (
+                  <p className="text-xs text-[#52525B] dark:text-zinc-400 line-clamp-2">{item.description}</p>
+                  <div className="pt-1 flex items-center gap-1.5 text-[11px] text-[#71717A] dark:text-zinc-500">
+                    {item.stack.map((tech, tIdx) => (
                       <React.Fragment key={tech}>
-                        {idx > 0 && <span aria-hidden="true">·</span>}
+                        {tIdx > 0 && <span aria-hidden="true">·</span>}
                         <span>{tech}</span>
                       </React.Fragment>
                     ))}
