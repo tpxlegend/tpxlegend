@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 
 export type DoodleVariant = 'atom' | 'spark' | 'code' | 'crown';
 
@@ -176,43 +176,40 @@ export function ScrollAnimatedHeading({
   className = '',
   as: Tag = 'h2',
 }: ScrollAnimatedHeadingProps) {
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const isInView = useInView(headingRef, { once: false, amount: 0.15 });
   const words = text.split(' ');
 
   return (
-    <Tag className={className}>
+    <Tag ref={headingRef} className={className}>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
-          <motion.span
-            initial={{ y: '100%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: false, amount: 0.35 }}
-            transition={{
-              duration: 0.55,
-              delay: idx * 0.045,
-              ease: EASE_OUT_EXPO,
-            }}
-            className="inline-block"
-          >
-            {word}
-          </motion.span>
-        </span>
+        <motion.span
+          key={`${word}-${idx}`}
+          initial={{ y: 14, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : { y: 14, opacity: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: idx * 0.045,
+            ease: EASE_OUT_EXPO,
+          }}
+          className="inline-block mr-[0.26em] last:mr-0"
+        >
+          {word}
+        </motion.span>
       ))}
       {highlight && (
-        <span className="inline-block overflow-hidden ml-[0.26em] align-bottom">
-          <motion.span
-            initial={{ y: '100%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: false, amount: 0.35 }}
-            transition={{
-              duration: 0.55,
-              delay: words.length * 0.045,
-              ease: EASE_OUT_EXPO,
-            }}
-            className="inline-block text-[#F26722]"
-          >
-            {highlight}
-          </motion.span>
-        </span>
+        <motion.span
+          initial={{ y: 14, opacity: 0 }}
+          animate={isInView ? { y: 0, opacity: 1 } : { y: 14, opacity: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: words.length * 0.045,
+            ease: EASE_OUT_EXPO,
+          }}
+          className="inline-block ml-[0.26em] text-[#F26722]"
+        >
+          {highlight}
+        </motion.span>
       )}
     </Tag>
   );
