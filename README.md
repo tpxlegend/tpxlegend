@@ -4,7 +4,7 @@
 I also build Android apps with Kotlin on the side.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-tpxstudio.vercel.app-1e2327?style=for-the-badge&logo=vercel&logoColor=white)](https://tpxstudio.vercel.app)
-[![Email](https://img.shields.io/badge/Email-your.email@example.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your.email@example.com)
+[![Email](https://img.shields.io/badge/Email-captainbl1z3.00@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your.email@example.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-handle)
 
 ---
