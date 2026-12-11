@@ -55,9 +55,9 @@ export interface TraitItem {
 export const ABOUT_TRAITS: TraitItem[] = [
   { label: 'Creative Problem Solver', icon: 'lightbulb' },
   { label: 'Attention to Detail', icon: 'target' },
-  { label: 'Interactive UI & Motion', icon: 'code' },
+  { label: 'Interactive UI Systems', icon: 'code' },
   { label: 'Fast Learner', icon: 'book' },
-  { label: 'Visual Storyteller', icon: 'team' },
+  { label: 'Clean Architecture', icon: 'team' },
   { label: '50+ Projects Shipped', icon: 'curious' },
 ];
 
@@ -122,101 +122,101 @@ export const PRIMARY_SKILLS: SkillItem[] = [
 
 export const MORE_SKILLS: SkillItem[] = [
   {
-    id: 'premiere',
-    name: 'Premiere Pro',
-    category: 'Video Editing',
-    experience: '3+ years',
-    summary: 'Cinematic editing, color correction & grading, pacing, and short-form content.',
-  },
-  {
-    id: 'aftereffects',
-    name: 'After Effects',
-    category: 'Motion Graphics',
-    experience: '3+ years',
-    summary: 'Motion graphics, visual effects, custom transitions, and kinetic storytelling.',
+    id: 'kotlin',
+    name: 'Kotlin & Android',
+    category: 'Mobile (Android)',
+    experience: '2+ years',
+    summary: 'Jetpack Compose, Material 3, Native Android SDK, and offline media storage.',
   },
   {
     id: 'nextjs',
-    name: 'Next.js',
-    category: 'Full-Stack',
+    name: 'Next.js & Angular',
+    category: 'Frontend Web',
     experience: '2+ years',
-    summary: 'App Router, server rendering, fast static generation, and SEO optimization.',
+    summary: 'Modern web frameworks, Vite bundling, SSR/SSG, and modular component architecture.',
+  },
+  {
+    id: 'restapi',
+    name: 'REST APIs & Providers',
+    category: 'Backend & Data',
+    experience: '3+ years',
+    summary: 'Node.js, PHP, MySQL, RESTful endpoints, and modular provider architectures.',
   },
   {
     id: 'tailwind',
-    name: 'Tailwind CSS',
+    name: 'Tailwind & Bootstrap',
     category: 'Styling',
     experience: '3+ years',
-    summary: 'Rapid UI architecture, consistent spacing scales, and adaptive theming.',
+    summary: 'Responsive design systems, clean UI hierarchy, smooth motion, and adaptive theming.',
   },
   {
     id: 'vercel',
-    name: 'Vercel',
-    category: 'Deployment',
+    name: 'Vercel & CI/CD',
+    category: 'Tools & Hosting',
     experience: '3+ years',
-    summary: 'Zero-downtime global hosting, edge caching, and 100/100 Lighthouse tuning.',
+    summary: 'Automated CI/CD deployment workflows, edge caching, and reliable cloud hosting.',
   },
   {
     id: 'devtools',
-    name: 'UI/UX & DevTools',
-    category: 'Craft',
+    name: 'UI/UX & Performance',
+    category: 'Engineering',
     experience: '3+ years',
-    summary: 'Performance profiling, responsive device auditing, and interactive prototyping.',
+    summary: 'Core Web Vitals tuning, modular code structure, and real-world performance optimization.',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'wavebits',
-    title: 'WaveBits',
-    description: 'Open-source Android music player with multi-source streaming, offline downloads, and synchronized lyrics.',
+    title: 'WaveBits Music',
+    description: 'Open-source, multi-source Android music player built with Kotlin, Jetpack Compose, and Material 3.',
     fullDescription:
-      'An open-source Android music player engineered with Kotlin, Jetpack Compose, and Material 3, paired with a dedicated web showcase. Aggregates multiple music sources with offline downloads, synchronized lyrics, glassmorphism/AMOLED themes, and Discord RPC integration.',
+      'Open-source, multi-source Android music player built with Kotlin, Jetpack Compose, and Material 3—featuring fluid glassmorphism animations, high-speed playback, synchronized lyrics, and offline downloads.',
     stack: ['Kotlin', 'Jetpack Compose', 'Material 3'],
     mockupType: 'wavebits',
     year: '2025',
-    role: 'Creator & Android / Web Developer',
+    role: 'Creator & Android Developer',
     highlights: [
-      'Built an expressive Material 3 & AMOLED glass player interface with synchronized lyrics.',
-      'Engineered multi-source audio aggregation, offline downloads, and isolated extension support.',
+      'Built an expressive Material 3 & glassmorphism player interface with fluid animations.',
+      'Engineered multi-source audio aggregation, high-speed playback, and offline downloads.',
       'Published open-source repository alongside a responsive Vercel showcase site.',
     ],
     liveUrl: 'https://wavebits.vercel.app/',
-    githubUrl: 'https://github.com/tpxlegend/WaveBits',
+    githubUrl: 'https://github.com/tpxlegend/WaveBits-Music',
     featured: true,
   },
   {
     id: 'mome-movies',
     title: 'MOME Movies',
-    description: 'Native Android movie & show streaming app featuring modular providers, offline downloads, and glass UI.',
+    description: 'Native Android movie, anime, and TV series streaming app with modular providers and offline downloads.',
     fullDescription:
-      'A native Android movie and television streaming application accompanied by an official web portal. Designed around modular streaming providers, ad-free HD+ playback, offline downloads, and a dynamic glass-inspired media discovery interface.',
-    stack: ['Kotlin', 'Android', 'Glass UI'],
+      'Native Android movie, anime, and TV series streaming application engineered with Kotlin and Jetpack Compose, supporting modular content providers, torrent streaming, and offline downloads alongside an official web portal.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Modular Providers'],
     mockupType: 'momemovies',
     year: '2025',
-    role: 'Lead Developer & UI Designer',
+    role: 'Lead Android & Web Developer',
     highlights: [
-      'Architected modular content provider pipelines with fast search and catalog browsing.',
-      'Delivered ad-free HD+ streaming, offline download queues, and smooth media playback.',
+      'Architected modular content provider pipelines supporting movies, anime, and TV series.',
+      'Delivered torrent streaming, ad-free HD+ playback, and offline download queues.',
       'Built a clean web landing experience deployed on Vercel alongside the GitHub repository.',
     ],
     liveUrl: 'https://mome-movies.vercel.app/',
-    githubUrl: 'https://github.com/tpxlegend/mome-movies',
+    githubUrl: 'https://github.com/tpxlegend/MOME-Movies',
     featured: true,
   },
   {
     id: 'siabrawl',
     title: 'SiaBrawl',
-    description: 'Fast-paced interactive browser brawl web experience with responsive controls and lively UI.',
+    description: 'Fast-paced browser-based brawler web game with responsive controls and real-time arena mechanics.',
     fullDescription:
-      'An interactive browser-based brawl experience built for instant arcade play directly on the web. Combines crisp visual feedback, responsive keyboard/touch controls, and lightweight deployment on Vercel.',
+      'Fast-paced browser-based brawler web game engineered with responsive controls, real-time arena mechanics, and lightweight frontend rendering for instant online play.',
     stack: ['React', 'JavaScript', 'Vercel'],
     mockupType: 'siabrawl',
     year: '2025',
     role: 'Creator & Frontend Developer',
     highlights: [
-      'Designed an energetic arcade-inspired web interface tuned for desktop and mobile play.',
-      'Implemented smooth frame-synced animations and responsive combat state feedback.',
+      'Designed an energetic arcade-inspired web arena tuned for desktop and mobile play.',
+      'Implemented smooth frame-synced animations and responsive real-time combat controls.',
       'Deployed on Vercel for instant zero-install browser access.',
     ],
     liveUrl: 'https://siabrawl.vercel.app/',
@@ -225,16 +225,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'getiy',
     title: 'Getiy',
-    description: 'Open-source Android media downloader supporting fast downloads across 1,800+ websites.',
+    description: 'Native Kotlin media downloader supporting 1,800+ platforms with direct extraction and inline clip trimming.',
     fullDescription:
-      'A lightweight, open-source Android media downloader engineered to extract and save video and audio streams from over 1,800 supported websites directly onto mobile devices with clean format controls.',
+      'Native Kotlin media downloader supporting 1,800+ platforms (YouTube, TikTok, Instagram, X/Twitter, Reddit, SoundCloud) with direct on-device extraction, format/quality selection, and inline clip trimming.',
     stack: ['Kotlin', 'Android', 'Media Engine'],
     mockupType: 'getiy',
     year: '2025',
     role: 'Creator & Android Developer',
     highlights: [
-      'Built universal media link parsing supporting 1,800+ web video and audio platforms.',
-      'Designed a streamlined mobile queue with resolution, audio extraction, and progress tracking.',
+      'Built universal media link parsing supporting 1,800+ platforms directly on-device.',
+      'Engineered format/quality selection, audio extraction, and inline clip trimming.',
       'Maintained open-source releases and documentation on GitHub.',
     ],
     githubUrl: 'https://github.com/tpxlegend/Getiy',
@@ -242,17 +242,17 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'pixel-craft',
-    title: 'Pixel Craft',
-    description: 'Online photo editing studio focused on an accessible digital editing experience.',
+    title: 'PixelCraft Art',
+    description: 'Browser-based creative studio built for canvas manipulation and streamlined digital design workflows.',
     fullDescription:
-      'A modern web-based creative photo editing studio designed to give creators instant browser-based editing controls, color adjustments, and responsive canvas tools without heavy desktop software.',
+      'Browser-based creative studio built for canvas manipulation, visual editing, and streamlined digital design workflows directly in the web client without heavy desktop software.',
     stack: ['React', 'TypeScript', 'HTML5 Canvas'],
     mockupType: 'pixelcraft',
     year: '2025',
     role: 'Full-Stack Web Developer',
     highlights: [
-      'Engineered an accessible browser-based photo editing workspace with real-time previews.',
-      'Built responsive canvas controls, filters, and export workflows for desktop and mobile.',
+      'Engineered an accessible browser-based canvas workspace with real-time previews.',
+      'Built responsive canvas manipulation controls, filters, and export workflows.',
       'Optimized rendering performance for smooth zero-lag creative adjustments.',
     ],
     liveUrl: 'https://pixelcraftart.vercel.app/',
@@ -260,8 +260,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'zigo-series',
-    title: 'Zigo Series',
-    description: 'Modern streaming-directory web platform with organized content discovery.',
+    title: 'ZIGO SERIES',
+    description: 'Streaming-directory web platform with structured catalog browsing and search filtering.',
     fullDescription:
       'A sleek streaming-directory platform engineered with a clean catalog architecture, fast category filtering, and responsive card layouts built for effortless content discovery across devices.',
     stack: ['JavaScript', 'React', 'CSS3'],
@@ -340,11 +340,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     icon: 'briefcase',
   },
   {
-    id: 'video-editor',
+    id: 'android-opensource',
     period: '2022 – Present',
-    role: 'Video Editor & Motion Artist',
-    company: 'Premiere Pro & After Effects',
-    description: 'Crafted cinematic edits, motion graphics, color grading, and visual effects.',
+    role: 'Android & Open-Source Developer',
+    company: 'Kotlin & Jetpack Compose',
+    description: 'Engineered native Android apps, modular architectures, and open-source tools on GitHub.',
     icon: 'code',
   },
   {
@@ -361,36 +361,36 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
     title: 'Discover',
-    description: 'Understand the idea deeply.',
-    detail: 'Clarify project goals, audience needs, and creative direction before building.',
+    description: 'Decode the vision & goals.',
+    detail: 'Clarify project goals, audience needs, and technical direction before writing a single line of code.',
     icon: 'discover',
   },
   {
     number: '02',
     title: 'Design',
-    description: 'Craft intuitive UI & motion.',
-    detail: 'Shape responsive layouts, visual hierarchy, and interactive user flows.',
+    description: 'Shape interfaces people love.',
+    detail: 'Craft responsive layouts, clean component hierarchy, and intuitive user flows built to convert.',
     icon: 'design',
   },
   {
     number: '03',
     title: 'Develop',
-    description: 'Build frontend & backend systems.',
-    detail: 'Write clean React, TypeScript, Node.js, PHP, and MySQL code with polish.',
+    description: 'Engineer fast, clean code.',
+    detail: 'Write modular React, TypeScript, Node.js, PHP, MySQL, and Kotlin code built for real-world scale.',
     icon: 'develop',
   },
   {
     number: '04',
     title: 'Deploy',
-    description: 'Optimize, test and launch.',
-    detail: 'Verify cross-device responsiveness, speed, and production hosting on Vercel.',
+    description: 'Ship fast, test everything.',
+    detail: 'Verify cross-device responsiveness, speed, and zero-downtime production hosting on Vercel.',
     icon: 'deploy',
   },
   {
     number: '05',
     title: 'Improve',
-    description: 'Refine visuals and performance.',
-    detail: 'Iterate based on feedback, polish animations, and keep every detail sharp.',
+    description: 'Polish speed & scale effortlessly.',
+    detail: 'Iterate based on feedback, tune Core Web Vitals, and ship seamless feature updates.',
     icon: 'improve',
   },
 ];
@@ -406,13 +406,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-services',
     question: 'What services does TP x STUDIO offer?',
     answer:
-      'TP x STUDIO specializes in full-stack web development (React, Next.js, TypeScript, Node.js, PHP, and MySQL), responsive landing pages, interactive web apps, and cinematic video editing & motion graphics in Premiere Pro and After Effects.',
+      'TP x STUDIO specializes in full-stack web development (React, Next.js, TypeScript, Node.js, PHP, and MySQL), native Android development with Kotlin & Jetpack Compose, REST API architecture, responsive landing pages, and interactive web applications.',
   },
   {
     id: 'faq-timeline',
     question: 'How long does a typical project take to launch?',
     answer:
-      'A focused portfolio or landing page typically ships in 1 to 2 weeks, while custom full-stack web applications take 3 to 6 weeks depending on backend integrations and interactive scope. Video and motion editing turnarounds usually range from 2 to 5 days.',
+      'A focused portfolio or landing page typically ships in 1 to 2 weeks, while custom full-stack web applications or Android apps take 3 to 6 weeks depending on backend integrations, database design, and interactive scope.',
   },
   {
     id: 'faq-pricing',
@@ -436,7 +436,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-support',
     question: 'Do you provide post-launch support and updates?',
     answer:
-      'Absolutely. After launch, TP x STUDIO offers ongoing maintenance, UI refinements, new feature additions, and video/creative updates whenever your product or brand grows.',
+      'Absolutely. After launch, TP x STUDIO offers ongoing maintenance, performance tuning, security updates, API integrations, and new feature development whenever your product grows.',
   },
 ];
 
@@ -446,16 +446,173 @@ export const CONTACT_INFO = {
   name: 'Tayan Patra',
   firstName: 'Tayan',
   lastName: 'Patra',
-  title: 'Full-Stack Web Developer & Video Editor',
+  title: 'Full-Stack Web & Android Developer',
+  tagline: 'WEB DEVELOPER • ANDROID BUILDER • CREATIVE CODER',
   email: 'captainbl1z3.in@gmail.com',
   phone: '+91 7047336254',
+  whatsappNumber: '917047336254',
   location: 'West Bengal, India',
-  portfolioUrl: 'https://tpxstudio.vercel.app',
+  portfolioUrl: 'https://tpxstudio.runs-on.dev',
   socials: {
     github: 'https://github.com/tpxlegend',
     discord: 'https://discord.gg/h6RNyJ3H',
     discordCommunity: 'https://discord.gg/naHMrvT72j',
+    whatsapp:
+      'https://wa.me/917047336254?text=Hi%20Tayan%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!',
     email: 'mailto:captainbl1z3.in@gmail.com',
+  },
+};
+
+export interface CvProjectEntry {
+  name: string;
+  type: string;
+  description: string;
+  liveUrl?: string;
+  githubUrl?: string;
+}
+
+export const CV_DATA = {
+  eyebrow: 'WEB DEVELOPER • ANDROID BUILDER • CREATIVE CODER',
+  heroIntro:
+    'Full-stack web developer and native Android builder at TP x STUDIO focused on crafting fast, modern websites, scalable applications, and polished user experiences.',
+  aboutRole: 'Full-Stack Web & Native Android Developer (TP x STUDIO)',
+  aboutBio:
+    'I enjoy turning ideas into real, production-ready software—ranging from responsive web platforms and interactive browser experiences to open-source native Android applications built with Kotlin and Jetpack Compose. Working across both frontend interfaces and backend architecture, I prioritize clean UI design, smooth motion, modular code structure, and reliable real-world performance.',
+  stats: [
+    { label: 'Availability', value: '24/7', sub: 'Building & shipping' },
+    { label: 'Experience', value: '3+ yrs', sub: 'Web & app development' },
+    { label: 'Track Record', value: '50+', sub: 'Projects & live demos built' },
+  ],
+  skillCategories: [
+    {
+      category: 'Frontend Web',
+      stack: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'TypeScript',
+        'React',
+        'Next.js',
+        'Angular',
+        'Vite',
+        'Tailwind CSS',
+        'Bootstrap',
+      ],
+    },
+    {
+      category: 'Backend & Data',
+      stack: ['Node.js', 'PHP', 'MySQL', 'REST APIs', 'Modular Provider Architecture'],
+    },
+    {
+      category: 'Mobile (Android)',
+      stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Native Android SDK', 'Offline Media Storage'],
+    },
+    {
+      category: 'Tools & Hosting',
+      stack: ['Git', 'GitHub', 'Vercel', 'CI/CD Deployment Workflows'],
+    },
+  ],
+  selectedProjects: [
+    {
+      name: 'WaveBits Music',
+      type: 'Android app',
+      description:
+        'Open-source, multi-source Android music player built with Kotlin, Jetpack Compose, and Material 3—featuring fluid glassmorphism animations, high-speed playback, and offline downloads.',
+      githubUrl: 'https://github.com/tpxlegend/WaveBits-Music',
+    },
+    {
+      name: 'MOME Movies',
+      type: 'Android app',
+      description:
+        'Native Android movie, anime, and TV series streaming application engineered with Kotlin and Jetpack Compose, supporting modular content providers, torrent streaming, and offline downloads.',
+      liveUrl: 'https://mome-movies.vercel.app/',
+      githubUrl: 'https://github.com/tpxlegend/MOME-Movies',
+    },
+    {
+      name: 'Getiy',
+      type: 'Android app',
+      description:
+        'Native Kotlin media downloader supporting 1,800+ platforms (YouTube, TikTok, Instagram, X/Twitter, Reddit, SoundCloud) with direct on-device extraction, format/quality selection, and inline clip trimming.',
+      githubUrl: 'https://github.com/tpxlegend/Getiy',
+    },
+    {
+      name: 'TP x STUDIO',
+      type: 'Portfolio',
+      description:
+        'Creative web development studio and personal portfolio showcasing web engineering services, design process, interactive live demos, and selected software releases.',
+      liveUrl: 'https://tpxstudio.runs-on.dev/',
+      githubUrl: 'https://github.com/tpxlegend',
+    },
+    {
+      name: 'SiaBrawl',
+      type: 'Web game',
+      description:
+        'Fast-paced browser-based brawler web game engineered with responsive controls, real-time arena mechanics, and lightweight frontend rendering for instant online play.',
+      liveUrl: 'https://siabrawl.vercel.app/',
+    },
+    {
+      name: 'PixelCraft Art',
+      type: 'Web app',
+      description:
+        'Browser-based creative studio built for canvas manipulation, visual editing, and streamlined digital design workflows directly in the web client.',
+      liveUrl: 'https://pixelcraftart.vercel.app/',
+    },
+    {
+      name: 'ZIGO SERIES',
+      type: 'Web platform',
+      description:
+        'Streaming-directory style web platform featuring structured catalog browsing, search filtering, and responsive media discovery across desktop and mobile viewports.',
+      liveUrl: 'https://zigoseries.vercel.app/',
+    },
+    {
+      name: 'Penzy',
+      type: 'Web game',
+      description:
+        'Interactive online pen-fight game concept designed around physics-inspired turns, quick sessions, and responsive browser interaction.',
+      liveUrl: 'https://penzy.vercel.app/',
+    },
+    {
+      name: 'Anonyx',
+      type: 'Social app',
+      description:
+        'Lightweight anonymous chat application focused on low-friction real-time messaging, clean conversational UI, and privacy-first social interaction.',
+      liveUrl: 'https://anonyx.vercel.app/',
+    },
+    {
+      name: 'Pinzo Go',
+      type: 'Web project',
+      description:
+        'Experimental web product built to test rapid UI prototyping, modern frontend patterns, and end-to-end cloud deployment workflows.',
+      liveUrl: 'https://pinzo-go.vercel.app/',
+    },
+  ] as CvProjectEntry[],
+  experience: {
+    title: 'Independent Developer & Founder — TP x STUDIO',
+    duration: '3+ years',
+    subtitle: 'Full-Stack Web Applications • Native Android Apps • Open-Source Software',
+    summary:
+      'End-to-end product engineering across web and mobile ecosystems, taking concepts from initial UI architecture through backend integration, testing, and cloud deployment.',
+    bullets: [
+      {
+        heading: 'Full-Stack Web Engineering',
+        detail:
+          'Architecting responsive, high-speed web applications and interactive demos using React, Next.js, TypeScript, Tailwind CSS, Node.js, PHP, and MySQL.',
+      },
+      {
+        heading: 'Native Android Development',
+        detail:
+          'Building and maintaining open-source Kotlin and Jetpack Compose applications (WaveBits Music, MOME Movies, Getiy) featuring Material 3 design, modular provider systems, and offline caching.',
+      },
+      {
+        heading: 'Product & Deployment Craft',
+        detail:
+          'Managing version control, open-source documentation, and automated production deployments via Git, GitHub, and Vercel.',
+      },
+    ],
+  },
+  cta: {
+    heading: "Have an idea? Let's build it.",
+    body: 'Open to freelance web projects, Android app collaborations, open-source contributions, and developer roles. Explore more repositories at github.com/tpxlegend.',
   },
 };
 

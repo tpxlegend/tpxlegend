@@ -60,9 +60,11 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-800">
           <div>
             <h3 className="font-display text-lg font-bold text-[#141414] dark:text-[#F4F4F5]">
-              Let&apos;s build something <span className="text-[#F26722]">together.</span>
+              Let&apos;s build something creative <span className="text-[#F26722]">together.</span>
             </h3>
-            <p className="text-xs text-[#52525B] dark:text-zinc-400">Send a quick message or reach out directly.</p>
+            <p className="text-xs text-[#52525B] dark:text-zinc-400">
+              Share your vision and let&apos;s bring it to life.
+            </p>
           </div>
           <button
             type="button"

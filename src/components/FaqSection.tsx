@@ -48,9 +48,9 @@ export default function FaqSection({ items, onOpenContact }: FaqSectionProps) {
           </div>
 
           <ScrollAnimatedText className="text-[14px] sm:text-[15px] leading-[1.7] text-[#52525B] dark:text-zinc-400 max-w-[400px]">
-            Common answers about collaborating with{' '}
-            <span className="font-semibold text-[#141414] dark:text-[#F4F4F5]">TP x STUDIO</span>
-            —from scope, timelines, and pricing to revisions and post-launch support.
+            Curious how we turn ideas into shipped products? Here&apos;s everything you need to know about
+            collaborating with <span className="font-semibold text-[#141414] dark:text-[#F4F4F5]">TP x STUDIO</span>
+            —from timelines and tech stack to launch and support.
           </ScrollAnimatedText>
 
           <div className="pt-1">
@@ -59,7 +59,7 @@ export default function FaqSection({ items, onOpenContact }: FaqSectionProps) {
               onClick={onOpenContact}
               className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF6F3] dark:bg-[#141417] hover:bg-[#FFF0E5] dark:hover:bg-[#1D1D22] border border-zinc-200/80 dark:border-zinc-800 hover:border-[#F26722]/40 text-sm font-semibold text-[#141414] dark:text-[#F4F4F5] transition-colors cursor-pointer"
             >
-              <span>Have a specific question? Let&apos;s talk</span>
+              <span>Got a bold idea? Let&apos;s talk</span>
               <ArrowRight className="w-4 h-4 text-[#F26722] transition-transform duration-150 group-hover:translate-x-0.5" />
               <HoverDoodleBadge variant="spark" className="-top-2.5 -right-2.5" />
             </button>

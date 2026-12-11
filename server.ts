@@ -176,46 +176,114 @@ async function startServer() {
     });
   });
 
-  // SEO Crawler Routes
+  // SEO & AI Search Crawler Routes (supports both tpxstudio.runs-on.dev & tpxstudio.vercel.app)
   app.get("/robots.txt", (_req, res) => {
     res.type("text/plain").send(
-`User-agent: Googlebot
+`# Robots.txt for TP x STUDIO — Tayan Patra
+# Primary Canonical Domain: https://tpxstudio.runs-on.dev/
+# Mirror Deployment: https://tpxstudio.vercel.app/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
 Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://tpxstudio.vercel.app/sitemap.xml`
+Sitemap: https://tpxstudio.runs-on.dev/sitemap.xml
+Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml`
     );
   });
 
-  app.get("/sitemap.xml", (_req, res) => {
-    res.type("application/xml").send(
-`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  const buildSitemapXml = (origin: string) => {
+    const today = new Date().toISOString().split("T")[0];
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://tpxstudio.vercel.app/</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>${origin}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>${origin}/android-chrome-512x512.png</image:loc>
+      <image:title>TP x STUDIO — Tayan Patra Logo</image:title>
+      <image:caption>Tayan Patra — Full-Stack Web and Android Developer at TP x STUDIO</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://tpxstudio.vercel.app/#services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>${origin}/llms.txt</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://tpxstudio.vercel.app/#work</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tpxstudio.vercel.app/#contact</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-</urlset>`
-    );
+</urlset>`;
+  };
+
+  app.get("/sitemap.xml", (req, res) => {
+    const host = (req.headers.host || "").toLowerCase();
+    const origin = host.includes("vercel.app")
+      ? "https://tpxstudio.vercel.app"
+      : "https://tpxstudio.runs-on.dev";
+    res.type("application/xml").send(buildSitemapXml(origin));
+  });
+
+  app.get("/sitemap-vercel.xml", (_req, res) => {
+    res.type("application/xml").send(buildSitemapXml("https://tpxstudio.vercel.app"));
+  });
+
+  app.get("/llms.txt", (_req, res) => {
+    res.sendFile(path.join(process.cwd(), "public", "llms.txt"));
   });
 
   // Vite middleware in dev or static files in production

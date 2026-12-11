@@ -1,23 +1,69 @@
-# Robots.txt for TP x STUDIO (tpxstudio.vercel.app)
-# Optimized for Google Search, Bing, DuckDuckGo, Yandex, Yahoo crawlers
+# Robots.txt for TP x STUDIO — Tayan Patra
+# Primary Canonical Domain: https://tpxstudio.runs-on.dev/
+# Mirror Deployment: https://tpxstudio.vercel.app/
+# Optimized for Google Search, Google AI Overviews, Bing, and AI Search Engines
 
+# Google Search & Google AI Overviews
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
 
-User-agent: Bingbot
+User-agent: Googlebot-Mobile
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+# Bing, DuckDuckGo, Apple & AI Search Engines
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Social Media Rich Card Crawlers
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
+User-agent: LinkedInBot
 Allow: /
 
-# Canonical Sitemap Location
-Sitemap: https://tpxstudio.vercel.app/sitemap.xml
+User-agent: WhatsApp
+Allow: /
+
+# Default Rule for All Crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Canonical Sitemaps (Primary & Vercel Mirror)
+Sitemap: https://tpxstudio.runs-on.dev/sitemap.xml
+Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml

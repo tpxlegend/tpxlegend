@@ -4,56 +4,31 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
-  <!-- Primary Homepage URL -->
+
+  <!-- Primary Canonical Homepage -->
   <url>
-    <loc>https://tpxstudio.vercel.app/</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://tpxstudio.runs-on.dev/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://tpxstudio.runs-on.dev/android-chrome-512x512.png</image:loc>
+      <image:title>TP x STUDIO — Tayan Patra Logo</image:title>
+      <image:caption>Tayan Patra — Full-Stack Web and Android Developer at TP x STUDIO</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://tpxstudio.runs-on.dev/logo.png</image:loc>
+      <image:title>TP x STUDIO Brand Mark</image:title>
+      <image:caption>TP x STUDIO Full-Stack Web and Native Android Development Studio</image:caption>
+    </image:image>
   </url>
 
-  <!-- Deep Link Anchors for Search Crawlers -->
+  <!-- AI & LLM Search Context Document -->
   <url>
-    <loc>https://tpxstudio.vercel.app/#work</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://tpxstudio.vercel.app/#services</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://tpxstudio.vercel.app/#stack</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
+    <loc>https://tpxstudio.runs-on.dev/llms.txt</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://tpxstudio.vercel.app/#about</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://tpxstudio.vercel.app/#reviews</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://tpxstudio.vercel.app/#contact</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 
 </urlset>

@@ -96,18 +96,6 @@ export interface HostingPlanItem {
   accentColor: string;
 }
 
-export interface VideoProductionItem {
-  id: string;
-  title: string;
-  category: 'Shorts & Reels' | 'YouTube Cinema' | 'Trailers' | 'Gaming FX';
-  viewsGenerated: string;
-  avgRetention: string;
-  description: string;
-  deliverables: string[];
-  software: string[];
-  thumbnailGradient: string;
-}
-
 export interface Experience {
   id: string;
   role: string;

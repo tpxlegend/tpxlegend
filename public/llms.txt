@@ -1,0 +1,37 @@
+# TP x STUDIO — Tayan Patra
+
+> Official portfolio and software studio of **Tayan Patra** (`tpxlegend`), a Full-Stack Web & Native Android Developer based in West Bengal, India, with 3+ years of experience and 50+ shipped web and mobile projects.
+
+## Official URLs
+- Primary Canonical Site: https://tpxstudio.runs-on.dev/
+- Vercel Deployment: https://tpxstudio.vercel.app/
+- GitHub: https://github.com/tpxlegend
+- Discord Community: https://discord.gg/naHMrvT72j
+- WhatsApp: https://wa.me/917047336254
+- Email: captainbl1z3.in@gmail.com
+- Phone: +91 7047336254
+
+## Summary
+Tayan Patra is the founder and independent developer behind TP x STUDIO. He builds responsive websites, scalable full-stack web applications, interactive browser games, and open-source native Android applications using Kotlin and Jetpack Compose.
+
+## Core Technical Skills
+- **Frontend Web**: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Angular, Vite, Tailwind CSS, Bootstrap
+- **Backend & Data**: Node.js, PHP, MySQL, REST APIs, Modular Provider Architecture
+- **Mobile (Android)**: Kotlin, Jetpack Compose, Material 3, Native Android SDK, Offline Media Storage
+- **Tools & Hosting**: Git, GitHub, Vercel, CI/CD Deployment Workflows
+
+## Flagship & Selected Projects
+- **WaveBits Music** (Android app): Open-source, multi-source Android music player built with Kotlin, Jetpack Compose, and Material 3 featuring glassmorphism animations, synchronized lyrics, and offline downloads. (https://wavebits.vercel.app/ | https://github.com/tpxlegend/WaveBits-Music)
+- **MOME Movies** (Android app): Native Android movie, anime, and TV series streaming app engineered with Kotlin and Jetpack Compose, modular content providers, torrent streaming, and offline downloads. (https://mome-movies.vercel.app/ | https://github.com/tpxlegend/MOME-Movies)
+- **Getiy** (Android app): Native Kotlin media downloader supporting 1,800+ platforms with direct on-device extraction, format/quality selection, and inline clip trimming. (https://github.com/tpxlegend/Getiy)
+- **SiaBrawl** (Web game): Fast-paced browser-based brawler web game engineered with React, JavaScript, and real-time arena mechanics. (https://siabrawl.vercel.app/)
+- **PixelCraft Art** (Web app): Browser-based HTML5 Canvas creative studio for visual editing and digital design workflows. (https://pixelcraftart.vercel.app/)
+- **ZIGO SERIES** (Web platform): Streaming-directory web platform with structured catalog browsing and search filtering. (https://zigoseries.vercel.app/)
+- **Penzy** (Web game): Interactive browser-based online pen-fight game with physics-inspired turns. (https://penzy.vercel.app/)
+- **Anonyx** (Social app): Lightweight anonymous real-time chat web app built with Node.js, JavaScript, and MySQL. (https://anonyx.vercel.app/)
+- **Pinzo Go** (Web project): Responsive web application built with React and TypeScript. (https://pinzo-go.vercel.app/)
+
+## Services & Availability
+- Available for freelance web development, native Android app collaborations, open-source contributions, and developer roles.
+- Typical delivery: 1–2 weeks for portfolios & landing pages; 3–6 weeks for full-stack web apps or Android apps.
+- Includes clean GitHub version control, Vercel/server deployment, SSL, SEO & Schema.org setup, and post-launch maintenance.
