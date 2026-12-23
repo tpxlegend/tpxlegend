@@ -96,7 +96,7 @@ A collection of demo websites I've built. Click any link to open the live previe
 | Project | Description |
 |---|---|
 | [**WaveBits Music**](https://github.com/tpxlegend/WaveBits-Music) | Open-source, multi-source music player built with Kotlin, Jetpack Compose, and Material 3, with fluid animations and offline downloads. |
-| [**MOME**](https://github.com/tpxlegend/MOME-Movies) | Native Android streaming app with a modular provider system and offline downloads. |
+| [**MOME MOVIES**](https://github.com/tpxlegend/MOME-Movies) | Native Android streaming app with a modular provider system and offline downloads. |
 | [**Getiy**](https://github.com/tpxlegend/Getiy) | On-device media downloader for Android built in Kotlin. |
 
 ---
