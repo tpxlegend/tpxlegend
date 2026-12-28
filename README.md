@@ -72,6 +72,19 @@ My portfolio and studio site, where you can see my web projects and get in touch
 
 ## 🎨 Live Demos
 
+---
+
+## 📱 Android Projects
+
+| Project | Description |
+|---|---|
+| [**WaveBits Music**](https://github.com/tpxlegend/WaveBits-Music) | Open-source, multi-source music player built with Kotlin, Jetpack Compose, and Material 3, with fluid animations and offline downloads. |
+| [**MOME MOVIES**](https://github.com/tpxlegend/MOME-Movies) | Native Android streaming app with a modular provider system and offline downloads. |
+| [**Getiy**](https://github.com/tpxlegend/Getiy) | On-device media downloader for Android built in Kotlin. |
+
+---
+## 🎨 Live Demos
+
 A collection of demo websites I've built. Click any link to open the live preview.
 
 | # | Demo | Link |
@@ -88,18 +101,6 @@ A collection of demo websites I've built. Click any link to open the live previe
 | 4 | Demo 4 | [sample-preview4.vercel.app](https://sample-preview4.vercel.app/) |
 | 3 | Demo 3 | [sample-preview3.vercel.app](https://sample-preview3.vercel.app/) |
 | 2 | Demo 2 | [sample-preview2.vercel.app](https://sample-preview2.vercel.app/) |
-
----
-
-## 📱 Android Projects
-
-| Project | Description |
-|---|---|
-| [**WaveBits Music**](https://github.com/tpxlegend/WaveBits-Music) | Open-source, multi-source music player built with Kotlin, Jetpack Compose, and Material 3, with fluid animations and offline downloads. |
-| [**MOME MOVIES**](https://github.com/tpxlegend/MOME-Movies) | Native Android streaming app with a modular provider system and offline downloads. |
-| [**Getiy**](https://github.com/tpxlegend/Getiy) | On-device media downloader for Android built in Kotlin. |
-
----
 
 ## 🤝 Let's Work Together
 
