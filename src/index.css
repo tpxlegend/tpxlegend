@@ -272,6 +272,61 @@ html.lenis body {
   will-change: transform;
 }
 
+/* Hero DotGrid surface layer (static CSS fallback + radial copy scrim + bottom fade) */
+.hero-dot-grid-layer {
+  background-image: radial-gradient(rgba(214, 204, 194, 0.58) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+}
+
+.dark .hero-dot-grid-layer {
+  background-image: radial-gradient(rgba(72, 72, 82, 0.5) 1.15px, transparent 1.15px);
+}
+
+.hero-dot-grid-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 64% 62% at 28% 46%,
+    rgba(255, 255, 255, 0.92) 10%,
+    rgba(255, 255, 255, 0.62) 48%,
+    transparent 88%
+  );
+}
+
+.dark .hero-dot-grid-layer::after {
+  background: radial-gradient(
+    ellipse 64% 62% at 28% 46%,
+    rgba(13, 13, 15, 0.92) 10%,
+    rgba(13, 13, 15, 0.62) 48%,
+    transparent 88%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-dot-grid-layer::after {
+    background: radial-gradient(
+      ellipse 88% 58% at 50% 30%,
+      rgba(255, 255, 255, 0.9) 10%,
+      rgba(255, 255, 255, 0.58) 48%,
+      transparent 90%
+    );
+  }
+
+  .dark .hero-dot-grid-layer::after {
+    background: radial-gradient(
+      ellipse 88% 58% at 50% 30%,
+      rgba(13, 13, 15, 0.9) 10%,
+      rgba(13, 13, 15, 0.58) 48%,
+      transparent 90%
+    );
+  }
+}
+
 /* Smooth focus rings for keyboard accessibility */
 :focus-visible {
   outline: 2px solid #F26722;
@@ -290,3 +345,4 @@ html.lenis body {
     transform: none !important;
   }
 }
+

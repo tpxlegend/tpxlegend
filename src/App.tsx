@@ -24,6 +24,8 @@ import {
   ExternalLink,
   Heart,
   Check,
+  Pause,
+  Play,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import ScrollProgressBar from './components/ScrollProgressBar';
@@ -44,6 +46,13 @@ import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
 import CvModal from './components/CvModal';
 import DoodleLoader from './components/DoodleLoader';
+import ClickSpark from './components/react-bits/ClickSpark';
+import DotGrid from './components/react-bits/DotGrid';
+import RotatingText from './components/react-bits/RotatingText';
+import CountUp from './components/react-bits/CountUp';
+import ScrollVelocity from './components/react-bits/ScrollVelocity';
+import RubberSegment from './components/react-bits/RubberSegment';
+import SpotlightCard from './components/react-bits/SpotlightCard';
 import {
   HeroIllustration,
   AboutIllustration,
@@ -182,6 +191,11 @@ const MARQUEE_ITEMS = [
   'Open-Source Tools',
   'Lightning Performance',
 ];
+const HERO_ROLES = [
+  CONTACT_INFO.title,
+  'Android & Kotlin Builder',
+  'Interactive UI Crafter',
+];
 const SKILL_FILTERS = ['All', 'Frontend', 'Backend', 'Tools'] as const;
 type SkillFilter = (typeof SKILL_FILTERS)[number];
 
@@ -242,55 +256,63 @@ interface InteractiveExperienceCardProps {
   exp: ExperienceItem;
   idx: number;
   isLast: boolean;
+  isDarkMode: boolean;
 }
 
 const InteractiveExperienceCard: React.FC<InteractiveExperienceCardProps> = ({
   exp,
   idx,
   isLast,
+  isDarkMode,
 }) => {
-  const { ref, tiltHandlers } = useTiltSpotlight<HTMLDivElement>({ maxTilt: 4, scale: 1.015 });
   return (
     <motion.div
-      ref={ref}
-      {...tiltHandlers}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
-      tabIndex={0}
-      className="group relative tilt-spotlight-surface flex items-start gap-4 p-4 -m-4 rounded-2xl border border-transparent hover:border-[#F26722]/30 hover:bg-[#FAF6F3]/75 dark:hover:bg-[#16161B]"
+      className="relative"
     >
-      <SpotlightOverlay />
-      <HoverDoodleBadge
-        variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
-        className="top-3 right-3"
-      />
-
-      {/* Circle Icon */}
-      <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] dark:bg-[#1C1C22] border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-108 group-hover:border-[#F26722]/50 group-hover:bg-[#FFF1E8] dark:group-hover:bg-[#271B15]">
-        {renderExperienceIcon(exp.icon)}
-      </div>
-
       {/* Dashed Connector on Desktop */}
       {!isLast && (
         <div
           aria-hidden="true"
-          className="hidden md:block absolute top-10 left-[calc(100%-10px)] w-6 border-t border-dashed border-[#F26722]/45"
+          className="hidden md:block absolute top-11 left-[calc(100%+4px)] w-6 lg:w-8 border-t border-dashed border-[#F26722]/45 pointer-events-none"
         />
       )}
 
-      {/* Details */}
-      <div className="relative z-10 space-y-1">
-        <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
-        <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] leading-snug group-hover:text-[#F26722] transition-colors">
-          {exp.role}
-        </h3>
-        <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
-        <ScrollAnimatedText className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 pt-1">
-          {exp.description}
-        </ScrollAnimatedText>
-      </div>
+      <SpotlightCard
+        theme={isDarkMode ? 'dark' : 'light'}
+        spotlightColor="#F26722"
+        intensity={isDarkMode ? 0.34 : 0.42}
+        borderGlow={1.1}
+        spotlightSize={250}
+        proximity={120}
+        tabIndex={0}
+        className="group h-full flex items-start gap-4 p-5 rounded-2xl transition-colors"
+      >
+        <HoverDoodleBadge
+          variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+          className="top-3 right-3"
+        />
+
+        {/* Circle Icon */}
+        <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] dark:bg-[#1C1C22] border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-108 group-hover:border-[#F26722]/50 group-hover:bg-[#FFF1E8] dark:group-hover:bg-[#271B15]">
+          {renderExperienceIcon(exp.icon)}
+        </div>
+
+        {/* Details */}
+        <div className="relative z-10 space-y-1">
+          <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
+          <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] leading-snug group-hover:text-[#F26722] transition-colors">
+            {exp.role}
+          </h3>
+          <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
+          <ScrollAnimatedText className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 pt-1">
+            {exp.description}
+          </ScrollAnimatedText>
+        </div>
+      </SpotlightCard>
     </motion.div>
   );
 };
@@ -314,10 +336,21 @@ export default function App() {
   const [hoveredProcessIdx, setHoveredProcessIdx] = useState<number | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [motionOK, setMotionOK] = useState(false);
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   const handleLoaderComplete = useCallback(() => {
     setIsLoading(false);
+  }, []);
+
+  // Track reduced-motion preference safely after mount (per React Bits backgrounds guide)
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setMotionOK(!query.matches);
+    const onChange = (e: MediaQueryListEvent) => setMotionOK(!e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
   }, []);
 
   // Sync Tailwind dark mode class and body background/text colors
@@ -425,7 +458,17 @@ export default function App() {
     railActiveIdx >= 0 ? (railActiveIdx / (PROCESS_STEPS.length - 1)) * 100 : 0;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0D0D0F] text-[#141414] dark:text-[#F4F4F5] transition-colors duration-300">
+    <ClickSpark
+      sparkColor={['#F26722', '#FF9B66', '#FFD0B0']}
+      sparkSize={10}
+      sparkRadius={22}
+      sparkCount={8}
+      sparkWidth={2}
+      duration={420}
+      shape="line"
+      disabled={!motionOK}
+      className="min-h-screen bg-white dark:bg-[#0D0D0F] text-[#141414] dark:text-[#F4F4F5] transition-colors duration-300"
+    >
       {/* Shared SVG PBR material gradients, patterns & lighting filters */}
       <PbrTextureDefs />
 
@@ -452,9 +495,32 @@ export default function App() {
         {/* 1. HERO SECTION */}
         <section
           id="home"
-          className="bg-white dark:bg-[#0D0D0F] pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden transition-colors duration-300"
+          className="relative isolate bg-white dark:bg-[#0D0D0F] pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden transition-colors duration-300"
         >
-          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Interactive React Bits DotGrid behind the hero (contained inside section, never fixed) */}
+          <div
+            aria-hidden="true"
+            className="hero-dot-grid-layer pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          >
+            {motionOK && (
+              <DotGrid
+                dotSize={3}
+                gap={26}
+                baseColor={isDarkMode ? '#2E2E38' : '#DDD2C8'}
+                activeColor="#F26722"
+                proximity={135}
+                strength={36}
+                shockRadius={210}
+                shockStrength={4.5}
+                opacity={isDarkMode ? 0.65 : 0.8}
+                intro={false}
+                dpr={1}
+                className="w-full h-full"
+              />
+            )}
+          </div>
+
+          <div className="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -472,12 +538,26 @@ export default function App() {
                   highlight={CONTACT_INFO.lastName}
                   className="font-display text-5xl sm:text-[58px] font-bold tracking-tight leading-[1.06] text-[#141414] dark:text-[#F4F4F5]"
                 />
-                <ScrollAnimatedText
-                  delay={0.08}
-                  className="text-base sm:text-[18px] font-medium text-[#52525B] dark:text-zinc-300 pt-1"
-                >
-                  {CONTACT_INFO.title}
-                </ScrollAnimatedText>
+                <div className="text-base sm:text-[18px] font-medium text-[#52525B] dark:text-zinc-300 pt-1 min-h-[36px] flex items-center">
+                  {motionOK ? (
+                    <RotatingText
+                      texts={HERO_ROLES}
+                      effect="slide"
+                      direction="up"
+                      rotationInterval={3200}
+                      staggerDuration={0.02}
+                      splitBy="words"
+                      animatePresenceMode="wait"
+                      transition={{ type: 'tween', duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      pauseOnHover
+                      mainClassName="inline-flex overflow-hidden pt-0.5 pb-1.5 leading-snug text-[#52525B] dark:text-zinc-300"
+                      splitLevelClassName="overflow-hidden pb-0.5"
+                      elementLevelClassName="inline-block"
+                    />
+                  ) : (
+                    <span>{CONTACT_INFO.title}</span>
+                  )}
+                </div>
               </div>
 
               <ScrollAnimatedText
@@ -541,13 +621,45 @@ export default function App() {
           </div>
 
           {/* Clean Unboxed Key Metrics Row below Hero Split */}
-          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 mt-10 sm:mt-12">
+          <div className="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-8 mt-10 sm:mt-12">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-zinc-100 dark:border-zinc-800/80">
               {[
-                { value: '3+ yrs', label: 'Shipping Production Code', target: 'experience' },
-                { value: '50+', label: 'Web & App Builds Live', target: 'work' },
-                { value: 'Kotlin + React', label: 'Full-Stack & Android', target: 'skills' },
-                { value: 'Direct', label: 'Concept to Launch Craft', target: 'contact' },
+                {
+                  content: motionOK ? (
+                    <CountUp
+                      to={3}
+                      from={0}
+                      duration={1.1}
+                      suffix="+ yrs"
+                      trigger="load"
+                      startWhen={!isLoading}
+                      replayOnHover
+                    />
+                  ) : (
+                    '3+ yrs'
+                  ),
+                  label: 'Shipping Production Code',
+                  target: 'experience',
+                },
+                {
+                  content: motionOK ? (
+                    <CountUp
+                      to={50}
+                      from={0}
+                      duration={1.4}
+                      suffix="+"
+                      trigger="load"
+                      startWhen={!isLoading}
+                      replayOnHover
+                    />
+                  ) : (
+                    '50+'
+                  ),
+                  label: 'Web & App Builds Live',
+                  target: 'work',
+                },
+                { content: 'Kotlin + React', label: 'Full-Stack & Android', target: 'skills' },
+                { content: 'Direct', label: 'Concept to Launch Craft', target: 'contact' },
               ].map((stat) => (
                 <button
                   key={stat.label}
@@ -556,7 +668,7 @@ export default function App() {
                   className="group text-left cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <div className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#141414] dark:text-[#F4F4F5] group-hover:text-[#F26722] transition-colors tabular-nums">
-                    {stat.value}
+                    {stat.content}
                   </div>
                   <div className="text-[12.5px] text-[#71717A] dark:text-zinc-400 mt-0.5">
                     {stat.label}
@@ -567,22 +679,41 @@ export default function App() {
           </div>
         </section>
 
-        {/* Interactive Editorial Marquee Divider (pauses on hover) */}
-        <div
-          aria-hidden="true"
-          className="marquee-wrapper overflow-hidden border-y border-zinc-200/70 dark:border-zinc-800/80 bg-[#FAF6F3]/80 dark:bg-[#111115] py-3.5 select-none"
-        >
-          <div className="animate-marquee flex items-center gap-10 pr-10">
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-              <span
-                key={`${item}-${idx}`}
-                className="inline-flex items-center gap-10 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#52525B] dark:text-zinc-400 whitespace-nowrap"
-              >
-                <span>{item}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F26722]" />
-              </span>
-            ))}
+        {/* Interactive Velocity-Reactive Editorial Marquee Divider (with WCAG 2.2.2 Pause/Play) */}
+        <div className="relative overflow-hidden border-y border-zinc-200/70 dark:border-zinc-800/80 bg-[#FAF6F3]/85 dark:bg-[#111115] py-3 select-none">
+          <div aria-hidden="true" className="pr-14 sm:pr-16">
+            <ScrollVelocity
+              texts={[
+                <span key="marquee-row" className="inline-flex items-center gap-10">
+                  {MARQUEE_ITEMS.map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-10 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#52525B] dark:text-zinc-400 whitespace-nowrap"
+                    >
+                      <span>{item}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F26722]" />
+                    </span>
+                  ))}
+                </span>,
+              ]}
+              velocity={motionOK && !marqueePaused ? 38 : 0}
+              numCopies={4}
+              gap={40}
+              pauseOnHover
+              fadeEdges
+              draggable={motionOK}
+              skewWithVelocity={motionOK ? 1.4 : 0}
+            />
           </div>
+          <button
+            type="button"
+            onClick={() => setMarqueePaused((prev) => !prev)}
+            aria-label={marqueePaused ? 'Play ticker' : 'Pause ticker'}
+            title={marqueePaused ? 'Play ticker' : 'Pause ticker'}
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-lg border border-zinc-200/90 dark:border-zinc-700 bg-white/95 dark:bg-[#18181C]/95 text-[#52525B] dark:text-zinc-300 hover:border-[#F26722]/60 hover:text-[#F26722] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            {marqueePaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+          </button>
         </div>
 
         {/* 2. ABOUT ME SECTION */}
@@ -679,39 +810,26 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Clean Underline Category Filters (Zero-pill discipline) */}
-              <div role="tablist" aria-label="Filter skills by category" className="flex items-center gap-5 border-b border-zinc-200/80 dark:border-zinc-800">
-                {SKILL_FILTERS.map((filter) => {
-                  const isActive = skillFilter === filter;
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => {
-                        setSkillFilter(filter);
-                        if (filter !== 'All') setShowMoreSkills(true);
-                      }}
-                      className={`relative pb-2 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'text-[#F26722]'
-                          : 'text-[#71717A] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white'
-                      }`}
-                    >
-                      {filter}
-                      {isActive && (
-                        <motion.span
-                          layoutId="skills-filter-underline"
-                          aria-hidden="true"
-                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#F26722]"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Tactile React Bits RubberSegment category filter (concentric radius 12px outer, 3px inset -> 9px thumb) */}
+              <RubberSegment
+                items={[...SKILL_FILTERS]}
+                value={skillFilter}
+                onChange={(val) => {
+                  const nextFilter = val as SkillFilter;
+                  setSkillFilter(nextFilter);
+                  if (nextFilter !== 'All') setShowMoreSkills(true);
+                }}
+                aria-label="Filter skills by category"
+                size="sm"
+                radius={12}
+                inset={3}
+                equalSlots={false}
+                trackColor={isDarkMode ? '#18181C' : '#F4EFEA'}
+                thumbColor="#F26722"
+                textColor={isDarkMode ? '#A1A1AA' : '#52525B'}
+                activeTextColor="#FFFFFF"
+                className="border border-zinc-200/70 dark:border-zinc-800/80"
+              />
             </motion.div>
 
             {/* Primary Skills Interactive Tilt Grid */}
@@ -897,13 +1015,14 @@ export default function App() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {EXPERIENCES.map((exp, idx) => (
                 <InteractiveExperienceCard
                   key={exp.id}
                   exp={exp}
                   idx={idx}
                   isLast={idx === EXPERIENCES.length - 1}
+                  isDarkMode={isDarkMode}
                 />
               ))}
             </div>
@@ -1189,7 +1308,7 @@ export default function App() {
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
 
       <CvModal isOpen={isCvOpen} onClose={() => setIsCvOpen(false)} />
-    </div>
+    </ClickSpark>
   );
 }
 

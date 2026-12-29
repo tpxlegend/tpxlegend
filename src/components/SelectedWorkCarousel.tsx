@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 import { HoverDoodleBadge, DoodleVariant } from './HoverDoodle';
 import { SpotlightOverlay, useTiltSpotlight } from './InteractiveCard';
+import GlareHover from './react-bits/GlareHover';
 
 interface SelectedWorkCarouselProps {
   projects: ProjectItem[];
@@ -47,16 +48,28 @@ function CarouselProjectCard({
       <SpotlightOverlay />
       <HoverDoodleBadge variant={doodleVariant} className="top-3 right-3" />
 
-      {/* Top Device Mockup Canvas */}
-      <div className="relative bg-[#FBF5F0] dark:bg-[#1B1B20] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden transition-colors duration-250">
+      {/* Top Device Mockup Canvas with directional GlareHover sheen */}
+      <GlareHover
+        width="100%"
+        height="auto"
+        borderRadius="0px"
+        borderColor="transparent"
+        glareColor="#FF9B66"
+        glareOpacity={0.3}
+        glareSize={36}
+        variant="streak"
+        rimGlint={false}
+        transitionDuration={650}
+        className="relative bg-[#FBF5F0] dark:bg-[#1B1B20] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden transition-colors duration-250"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(242,103,34,0.16),transparent_72%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         />
-        <div className="relative z-10 w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:-translate-y-0.5">
+        <div className="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:-translate-y-0.5">
           {renderMockup(project.mockupType)}
         </div>
-      </div>
+      </GlareHover>
 
       {/* Card Content */}
       <div className="relative z-10 p-5 flex-1 flex flex-col justify-between gap-4">
@@ -108,6 +121,7 @@ export default function SelectedWorkCarousel({
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [progressTick, setProgressTick] = useState(0);
 
@@ -143,7 +157,7 @@ export default function SelectedWorkCarousel({
 
   const canSlide = total > visibleCount;
   const extendedSlides = canSlide ? [...projects, ...projects.slice(0, visibleCount)] : projects;
-  const isPaused = !canSlide || isHovered || isFocused || isPausedByModal || prefersReducedMotion;
+  const isPaused = !canSlide || isManuallyPaused || isHovered || isFocused || isPausedByModal || prefersReducedMotion;
 
   const goNext = useCallback(() => {
     if (!canSlide) return;
@@ -327,6 +341,15 @@ export default function SelectedWorkCarousel({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsManuallyPaused((prev) => !prev)}
+              aria-label={isManuallyPaused ? 'Play slideshow' : 'Pause slideshow'}
+              title={isManuallyPaused ? 'Play slideshow' : 'Pause slideshow'}
+              className="w-9 h-9 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#141417] hover:border-[#F26722]/55 hover:text-[#F26722] active:scale-95 text-[#141414] dark:text-[#F4F4F5] flex items-center justify-center transition-all cursor-pointer"
+            >
+              {isManuallyPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            </button>
             <button
               type="button"
               onClick={goPrev}
