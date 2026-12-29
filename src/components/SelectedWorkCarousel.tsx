@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 import { HoverDoodleBadge, DoodleVariant } from './HoverDoodle';
 import { SpotlightOverlay, useTiltSpotlight } from './InteractiveCard';
@@ -121,7 +121,6 @@ export default function SelectedWorkCarousel({
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [progressTick, setProgressTick] = useState(0);
 
@@ -157,7 +156,7 @@ export default function SelectedWorkCarousel({
 
   const canSlide = total > visibleCount;
   const extendedSlides = canSlide ? [...projects, ...projects.slice(0, visibleCount)] : projects;
-  const isPaused = !canSlide || isManuallyPaused || isHovered || isFocused || isPausedByModal || prefersReducedMotion;
+  const isPaused = !canSlide || isHovered || isFocused || isPausedByModal || prefersReducedMotion;
 
   const goNext = useCallback(() => {
     if (!canSlide) return;
@@ -341,15 +340,6 @@ export default function SelectedWorkCarousel({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsManuallyPaused((prev) => !prev)}
-              aria-label={isManuallyPaused ? 'Play slideshow' : 'Pause slideshow'}
-              title={isManuallyPaused ? 'Play slideshow' : 'Pause slideshow'}
-              className="w-9 h-9 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#141417] hover:border-[#F26722]/55 hover:text-[#F26722] active:scale-95 text-[#141414] dark:text-[#F4F4F5] flex items-center justify-center transition-all cursor-pointer"
-            >
-              {isManuallyPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-            </button>
             <button
               type="button"
               onClick={goPrev}

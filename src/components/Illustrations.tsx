@@ -117,15 +117,10 @@ export function HeroIllustration() {
       role="img"
       aria-label="Interactive PBR-textured illustration of Tayan Patra coding on a laptop in an orange woven beanbag chair — hover or tap to trigger doodle animations"
     >
-      {/* Subtle dark/light adaptive studio ambient backdrop so dark hair/legs pop cleanly */}
+      {/* Subtle borderless ambient radial glow in dark mode so dark line art stays legible over DotGrid without a card box */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-[28px] bg-[#FAF6F3]/60 dark:bg-[#191920]/90 border border-zinc-200/50 dark:border-zinc-800/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-300"
-      />
-      {/* Dynamic cursor-reactive studio rim light */}
-      <div
-        aria-hidden="true"
-        className="tilt-spotlight-overlay pointer-events-none absolute inset-4 rounded-[28px] z-0"
+        className="pointer-events-none absolute inset-0 rounded-full opacity-0 dark:opacity-100 bg-[radial-gradient(ellipse_60%_56%_at_52%_54%,rgba(242,103,34,0.14),rgba(255,244,235,0.06)_48%,transparent_76%)] transition-opacity duration-300"
       />
 
       <svg
@@ -615,11 +610,7 @@ export function AboutIllustration() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-[26px] bg-white/75 dark:bg-[#1A1A22]/90 border border-zinc-200/50 dark:border-zinc-800/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors duration-300"
-      />
-      <div
-        aria-hidden="true"
-        className="tilt-spotlight-overlay pointer-events-none absolute inset-3 rounded-[26px] z-0"
+        className="pointer-events-none absolute inset-0 rounded-full opacity-0 dark:opacity-100 bg-[radial-gradient(ellipse_62%_58%_at_50%_54%,rgba(242,103,34,0.12),rgba(255,244,235,0.05)_48%,transparent_76%)] transition-opacity duration-300"
       />
 
       <svg
