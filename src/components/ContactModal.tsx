@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { X, Send, CheckCircle2, Copy, Check } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, CheckCircle2, Copy, Check } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
+import FoldSend from './react-bits/FoldSend';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,6 +31,18 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSubmitted(true);
+  };
+
+  const handleFoldSend = () => {
+    if (formRef.current && !formRef.current.reportValidity()) {
+      return Promise.reject(new Error('Form validation failed'));
+    }
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      return Promise.reject(new Error('Please fill in all fields'));
+    }
+    return new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 260);
+    });
   };
 
   const handleCopyEmail = () => {
@@ -97,7 +111,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-semibold text-[#141414] dark:text-[#F4F4F5] mb-1.5">
                   Your Name
@@ -153,13 +167,25 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   <span>{copied ? 'Email copied!' : CONTACT_INFO.email}</span>
                 </button>
 
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#F26722] hover:bg-[#DC5816] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-                >
-                  <span>Send Message</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
+                <FoldSend
+                  onSend={handleFoldSend}
+                  onSuccess={() => setSubmitted(true)}
+                  label="Send Message"
+                  pendingLabel="Folding..."
+                  successLabel="Sent!"
+                  retryLabel="Check fields"
+                  background="#F26722"
+                  color="#FFFFFF"
+                  successColor="#16A34A"
+                  errorColor="#DC2626"
+                  width={168}
+                  height={42}
+                  radius={10}
+                  foldDuration={420}
+                  flightDuration={500}
+                  resetDelay={650}
+                  className="cursor-pointer text-sm font-medium"
+                />
               </div>
             </form>
           )}

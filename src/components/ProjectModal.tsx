@@ -11,6 +11,7 @@ import {
   SiaBrawlMockup,
 } from './Illustrations';
 import { HoverDoodleBadge, DoodleVariant } from './HoverDoodle';
+import GlareHover from './react-bits/GlareHover';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -101,9 +102,21 @@ export default function ProjectModal({
 
         {project ? (
           <div className="p-6 space-y-6">
-            <div className="bg-[#FBF5F0] dark:bg-[#1B1B20] rounded-xl p-6 h-56 flex items-center justify-center">
+            <GlareHover
+              width="100%"
+              height="auto"
+              borderRadius="0.75rem"
+              borderColor="transparent"
+              glareColor="#FF9B66"
+              glareOpacity={0.28}
+              glareSize={34}
+              variant="streak"
+              rimGlint={false}
+              transitionDuration={650}
+              className="bg-[#FBF5F0] dark:bg-[#1B1B20] rounded-xl p-6 h-56 flex items-center justify-center"
+            >
               {renderMockup(project.mockupType)}
-            </div>
+            </GlareHover>
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
