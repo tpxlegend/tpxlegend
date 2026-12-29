@@ -20,6 +20,7 @@ export default function MagneticButton({
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     const el = buttonRef.current;
@@ -48,6 +49,7 @@ export default function MagneticButton({
 
   const handleMouseLeave = () => {
     setIsHovered(false);
+    setIsPressed(false);
     setOffset({ x: 0, y: 0 });
   };
 
@@ -60,13 +62,15 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onMouseDown={() => setIsPressed(true)}
+      onMouseUp={() => setIsPressed(false)}
       style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${isPressed ? 0.96 : 1})`,
         transition: isHovered
-          ? 'transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease'
-          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease',
+          ? 'transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease'
+          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease',
       }}
-      className={className}
+      className={`pbr-sheen-btn ${className}`}
     >
       {children}
     </button>

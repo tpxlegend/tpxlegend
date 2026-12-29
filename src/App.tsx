@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -30,16 +30,20 @@ import ScrollProgressBar from './components/ScrollProgressBar';
 import {
   HoverDoodleBadge,
   TabHoverDoodle,
+  PbrHeroDoodleCharm,
   ScrollAnimatedHeading,
   ScrollAnimatedText,
   DoodleVariant,
 } from './components/HoverDoodle';
+import PbrTextureDefs from './components/PbrTextureDefs';
+import { SpotlightOverlay, useTiltSpotlight } from './components/InteractiveCard';
 import MagneticButton from './components/MagneticButton';
 import SelectedWorkCarousel from './components/SelectedWorkCarousel';
 import FaqSection from './components/FaqSection';
 import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
 import CvModal from './components/CvModal';
+import DoodleLoader from './components/DoodleLoader';
 import {
   HeroIllustration,
   AboutIllustration,
@@ -170,6 +174,127 @@ function renderProjectMockup(type: ProjectItem['mockupType']) {
   }
 }
 
+const MARQUEE_ITEMS = [
+  'Full-Stack Web Apps',
+  'Native Android (Kotlin)',
+  'Interactive UI Craft',
+  'REST APIs & Databases',
+  'Open-Source Tools',
+  'Lightning Performance',
+];
+const SKILL_FILTERS = ['All', 'Frontend', 'Backend', 'Tools'] as const;
+type SkillFilter = (typeof SKILL_FILTERS)[number];
+
+function matchesSkillFilter(skill: SkillItem, filter: SkillFilter) {
+  if (filter === 'All') return true;
+  const cat = skill.category.toLowerCase();
+  if (filter === 'Frontend') return cat.includes('frontend') || cat.includes('language') || cat.includes('styling');
+  if (filter === 'Backend') return cat.includes('backend') || cat.includes('database');
+  return cat.includes('workflow') || cat.includes('mobile') || cat.includes('tools') || cat.includes('engineering');
+}
+
+interface InteractiveSkillTileProps {
+  skill: SkillItem;
+  idx: number;
+  isSelected: boolean;
+  onSelect: () => void;
+}
+
+const InteractiveSkillTile: React.FC<InteractiveSkillTileProps> = ({
+  skill,
+  idx,
+  isSelected,
+  onSelect,
+}) => {
+  const { ref, tiltHandlers } = useTiltSpotlight<HTMLButtonElement>({ maxTilt: 8, scale: 1.04 });
+  return (
+    <motion.button
+      ref={ref}
+      {...tiltHandlers}
+      type="button"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
+      onClick={onSelect}
+      className={`group relative tilt-spotlight-surface flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl cursor-pointer border ${
+        isSelected
+          ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/60 shadow-[0_10px_24px_-10px_rgba(242,103,34,0.3)]'
+          : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/35'
+      }`}
+    >
+      <SpotlightOverlay />
+      <HoverDoodleBadge
+        variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+        className="top-1.5 right-1.5"
+      />
+      <span className="relative z-10 transition-transform duration-200 group-hover:scale-110">
+        <SkillIcon id={skill.id} />
+      </span>
+      <span className="relative z-10 text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
+        {skill.name}
+      </span>
+    </motion.button>
+  );
+};
+
+interface InteractiveExperienceCardProps {
+  exp: ExperienceItem;
+  idx: number;
+  isLast: boolean;
+}
+
+const InteractiveExperienceCard: React.FC<InteractiveExperienceCardProps> = ({
+  exp,
+  idx,
+  isLast,
+}) => {
+  const { ref, tiltHandlers } = useTiltSpotlight<HTMLDivElement>({ maxTilt: 4, scale: 1.015 });
+  return (
+    <motion.div
+      ref={ref}
+      {...tiltHandlers}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+      tabIndex={0}
+      className="group relative tilt-spotlight-surface flex items-start gap-4 p-4 -m-4 rounded-2xl border border-transparent hover:border-[#F26722]/30 hover:bg-[#FAF6F3]/75 dark:hover:bg-[#16161B]"
+    >
+      <SpotlightOverlay />
+      <HoverDoodleBadge
+        variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
+        className="top-3 right-3"
+      />
+
+      {/* Circle Icon */}
+      <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] dark:bg-[#1C1C22] border border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-108 group-hover:border-[#F26722]/50 group-hover:bg-[#FFF1E8] dark:group-hover:bg-[#271B15]">
+        {renderExperienceIcon(exp.icon)}
+      </div>
+
+      {/* Dashed Connector on Desktop */}
+      {!isLast && (
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute top-10 left-[calc(100%-10px)] w-6 border-t border-dashed border-[#F26722]/45"
+        />
+      )}
+
+      {/* Details */}
+      <div className="relative z-10 space-y-1">
+        <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
+        <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] leading-snug group-hover:text-[#F26722] transition-colors">
+          {exp.role}
+        </h3>
+        <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
+        <ScrollAnimatedText className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 pt-1">
+          {exp.description}
+        </ScrollAnimatedText>
+      </div>
+    </motion.div>
+  );
+};
+
 export default function App() {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
@@ -179,14 +304,21 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState('home');
   const [showMoreSkills, setShowMoreSkills] = useState(false);
+  const [skillFilter, setSkillFilter] = useState<SkillFilter>('All');
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isCvOpen, setIsCvOpen] = useState(false);
   const [activeProcessStep, setActiveProcessStep] = useState<string | null>(null);
+  const [hoveredProcessIdx, setHoveredProcessIdx] = useState<number | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const lenisRef = useRef<Lenis | null>(null);
+
+  const handleLoaderComplete = useCallback(() => {
+    setIsLoading(false);
+  }, []);
 
   // Sync Tailwind dark mode class and body background/text colors
   useEffect(() => {
@@ -233,6 +365,17 @@ export default function App() {
     };
   }, []);
 
+  // Pause Lenis smooth scrolling until intro loader finishes
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (isLoading) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [isLoading]);
+
   // Scroll-spy to update active navigation underline
   useEffect(() => {
     const sectionIds = ['home', 'about', 'skills', 'work', 'experience', 'contact'];
@@ -272,8 +415,23 @@ export default function App() {
     setTimeout(() => setEmailCopied(false), 2000);
   };
 
+  const filteredPrimarySkills = PRIMARY_SKILLS.filter((skill) => matchesSkillFilter(skill, skillFilter));
+  const filteredMoreSkills = MORE_SKILLS.filter((skill) => matchesSkillFilter(skill, skillFilter));
+  const activeStepIdx = activeProcessStep
+    ? PROCESS_STEPS.findIndex((s) => s.number === activeProcessStep)
+    : -1;
+  const railActiveIdx = hoveredProcessIdx !== null ? hoveredProcessIdx : activeStepIdx;
+  const railWidthPercent =
+    railActiveIdx >= 0 ? (railActiveIdx / (PROCESS_STEPS.length - 1)) * 100 : 0;
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#0D0D0F] text-[#141414] dark:text-[#F4F4F5] transition-colors duration-300">
+      {/* Shared SVG PBR material gradients, patterns & lighting filters */}
+      <PbrTextureDefs />
+
+      {/* Opening PBR Doodle Loading Screen (1-100%) */}
+      <DoodleLoader isVisible={isLoading} onComplete={handleLoaderComplete} />
+
       {/* Thin Animated Top Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -353,17 +511,79 @@ export default function App() {
               </div>
             </motion.div>
 
-            {/* Right Illustration */}
+            {/* Right Illustration + Visible Interactive PBR Enamel Doodle Charms */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="lg:col-span-6 flex justify-center lg:justify-end"
+              className="lg:col-span-6 relative flex justify-center lg:justify-end"
             >
               <HeroIllustration />
+              {/* Tactile PBR-textured floating doodle charms visible on first load */}
+              <PbrHeroDoodleCharm
+                variant="atom"
+                label="Interactive React atom PBR pin"
+                className="hidden sm:block absolute -top-2 left-4 lg:left-2 z-20"
+              />
+              <PbrHeroDoodleCharm
+                variant="code"
+                delayed
+                label="Interactive code badge PBR pin"
+                className="hidden sm:block absolute bottom-8 left-0 lg:-left-2 z-20"
+              />
+              <PbrHeroDoodleCharm
+                variant="spark"
+                delayed
+                label="Interactive spark star PBR pin"
+                className="hidden sm:block absolute top-14 right-2 lg:-right-1 z-20"
+              />
             </motion.div>
           </div>
+
+          {/* Clean Unboxed Key Metrics Row below Hero Split */}
+          <div className="max-w-[1140px] mx-auto px-5 sm:px-8 mt-10 sm:mt-12">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-zinc-100 dark:border-zinc-800/80">
+              {[
+                { value: '3+ yrs', label: 'Shipping Production Code', target: 'experience' },
+                { value: '50+', label: 'Web & App Builds Live', target: 'work' },
+                { value: 'Kotlin + React', label: 'Full-Stack & Android', target: 'skills' },
+                { value: 'Direct', label: 'Concept to Launch Craft', target: 'contact' },
+              ].map((stat) => (
+                <button
+                  key={stat.label}
+                  type="button"
+                  onClick={() => navigateToSection(stat.target)}
+                  className="group text-left cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#141414] dark:text-[#F4F4F5] group-hover:text-[#F26722] transition-colors tabular-nums">
+                    {stat.value}
+                  </div>
+                  <div className="text-[12.5px] text-[#71717A] dark:text-zinc-400 mt-0.5">
+                    {stat.label}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
         </section>
+
+        {/* Interactive Editorial Marquee Divider (pauses on hover) */}
+        <div
+          aria-hidden="true"
+          className="marquee-wrapper overflow-hidden border-y border-zinc-200/70 dark:border-zinc-800/80 bg-[#FAF6F3]/80 dark:bg-[#111115] py-3.5 select-none"
+        >
+          <div className="animate-marquee flex items-center gap-10 pr-10">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span
+                key={`${item}-${idx}`}
+                className="inline-flex items-center gap-10 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#52525B] dark:text-zinc-400 whitespace-nowrap"
+              >
+                <span>{item}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F26722]" />
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* 2. ABOUT ME SECTION */}
         <section
@@ -444,72 +664,91 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-              className="mb-8 space-y-2"
+              className="mb-8 flex flex-wrap items-end justify-between gap-4"
             >
-              <div className="inline-block">
-                <ScrollAnimatedHeading
-                  text="Skills & Technologies"
-                  className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
-                />
-                <OrangeUnderline className="w-11 h-2 mt-1" />
+              <div className="space-y-2">
+                <div className="inline-block">
+                  <ScrollAnimatedHeading
+                    text="Skills & Technologies"
+                    className="font-display text-2xl sm:text-[26px] font-bold text-[#141414] dark:text-[#F4F4F5] tracking-tight"
+                  />
+                  <OrangeUnderline className="w-11 h-2 mt-1" />
+                </div>
+                <p className="text-[13.5px] sm:text-[14px] text-[#52525B] dark:text-zinc-400 max-w-lg">
+                  The modern stack powering fast frontends, rock-solid backends, and native Android builds.
+                </p>
               </div>
-              <p className="text-[13.5px] sm:text-[14px] text-[#52525B] dark:text-zinc-400 max-w-lg">
-                The modern stack powering fast frontends, rock-solid backends, and native Android builds.
-              </p>
+
+              {/* Clean Underline Category Filters (Zero-pill discipline) */}
+              <div role="tablist" aria-label="Filter skills by category" className="flex items-center gap-5 border-b border-zinc-200/80 dark:border-zinc-800">
+                {SKILL_FILTERS.map((filter) => {
+                  const isActive = skillFilter === filter;
+                  return (
+                    <button
+                      key={filter}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setSkillFilter(filter);
+                        if (filter !== 'All') setShowMoreSkills(true);
+                      }}
+                      className={`relative pb-2 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'text-[#F26722]'
+                          : 'text-[#71717A] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white'
+                      }`}
+                    >
+                      {filter}
+                      {isActive && (
+                        <motion.span
+                          layoutId="skills-filter-underline"
+                          aria-hidden="true"
+                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                          className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#F26722]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </motion.div>
 
-            {/* 9-tile Horizontal Row */}
+            {/* Primary Skills Interactive Tilt Grid */}
             <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3.5">
-              {PRIMARY_SKILLS.map((skill, idx) => {
-                const isSelected = selectedSkill?.id === skill.id;
-                return (
-                  <motion.button
-                    key={skill.id}
-                    type="button"
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
-                    onClick={() => setSelectedSkill(isSelected ? null : skill)}
-                    className={`group relative flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50 -translate-y-1 shadow-xs'
-                        : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-1'
-                    }`}
-                  >
-                    <HoverDoodleBadge
-                      variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
-                      className="top-1.5 right-1.5"
-                    />
-                    <SkillIcon id={skill.id} />
-                    <span className="text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
-                      {skill.name}
-                    </span>
-                  </motion.button>
-                );
-              })}
+              {filteredPrimarySkills.map((skill, idx) => (
+                <InteractiveSkillTile
+                  key={skill.id}
+                  skill={skill}
+                  idx={idx}
+                  isSelected={selectedSkill?.id === skill.id}
+                  onSelect={() => setSelectedSkill(selectedSkill?.id === skill.id ? null : skill)}
+                />
+              ))}
 
               {/* "More" Tile */}
-              <motion.button
-                type="button"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: PRIMARY_SKILLS.length * 0.04, ease: EASE_OUT_EXPO }}
-                onClick={() => setShowMoreSkills((prev) => !prev)}
-                aria-expanded={showMoreSkills}
-                className={`group relative flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
-                  showMoreSkills
-                    ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50'
-                    : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-1'
-                }`}
-              >
-                <HoverDoodleBadge variant="spark" className="top-1.5 right-1.5" />
-                <SkillIcon id="more" />
-                <span className="text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
-                  {showMoreSkills ? 'Less' : 'More'}
-                </span>
-              </motion.button>
+              {skillFilter === 'All' && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: PRIMARY_SKILLS.length * 0.04, ease: EASE_OUT_EXPO }}
+                  onClick={() => setShowMoreSkills((prev) => !prev)}
+                  aria-expanded={showMoreSkills}
+                  className={`group relative flex flex-col items-center justify-center gap-3 py-5 px-2.5 rounded-xl transition-all duration-150 cursor-pointer border ${
+                    showMoreSkills
+                      ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50'
+                      : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-1'
+                  }`}
+                >
+                  <HoverDoodleBadge variant="spark" className="top-1.5 right-1.5" />
+                  <SkillIcon id="more" />
+                  <span className="text-[12px] font-medium text-[#141414] dark:text-[#F4F4F5] text-center whitespace-nowrap">
+                    {showMoreSkills ? 'Less' : 'More'}
+                  </span>
+                </motion.button>
+              )}
             </div>
 
             {/* Selected Skill Detail Callout */}
@@ -542,7 +781,7 @@ export default function App() {
 
             {/* Expanded Additional Skills */}
             <AnimatePresence>
-              {showMoreSkills && (
+              {(showMoreSkills || skillFilter !== 'All') && filteredMoreSkills.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -550,7 +789,7 @@ export default function App() {
                   transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
                   className="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
                 >
-                  {MORE_SKILLS.map((skill, idx) => {
+                  {filteredMoreSkills.map((skill, idx) => {
                     const isSelected = selectedSkill?.id === skill.id;
                     return (
                       <button
@@ -560,7 +799,7 @@ export default function App() {
                         className={`group relative px-3.5 py-3 rounded-xl text-left transition-all cursor-pointer border ${
                           isSelected
                             ? 'bg-[#FFF5EE] dark:bg-[#231915] border-[#F26722]/50'
-                            : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/30 hover:-translate-y-0.5'
+                            : 'bg-[#FAF6F3] dark:bg-[#18181C] border-transparent hover:border-[#F26722]/35 hover:-translate-y-0.5'
                         }`}
                       >
                         <HoverDoodleBadge
@@ -660,45 +899,12 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
               {EXPERIENCES.map((exp, idx) => (
-                <motion.div
+                <InteractiveExperienceCard
                   key={exp.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
-                  tabIndex={0}
-                  className="group relative flex items-start gap-4 p-4 -m-4 rounded-2xl border border-transparent hover:border-[#F26722]/25 hover:bg-[#FAF6F3]/60 dark:hover:bg-[#16161B] transition-all duration-200"
-                >
-                  <HoverDoodleBadge
-                    variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
-                    className="top-3 right-3"
-                  />
-
-                  {/* Circle Icon */}
-                  <div className="relative z-10 w-13 h-13 rounded-full bg-[#FAF6F3] dark:bg-[#1C1C22] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-                    {renderExperienceIcon(exp.icon)}
-                  </div>
-
-                  {/* Dashed Connector on Desktop */}
-                  {idx < EXPERIENCES.length - 1 && (
-                    <div
-                      aria-hidden="true"
-                      className="hidden md:block absolute top-10 left-[calc(100%-10px)] w-6 border-t border-dashed border-[#F26722]/45"
-                    />
-                  )}
-
-                  {/* Details */}
-                  <div className="space-y-1">
-                    <div className="text-[12px] font-semibold text-[#F26722] tabular-nums">{exp.period}</div>
-                    <h3 className="font-display text-[17px] font-bold text-[#141414] dark:text-[#F4F4F5] leading-snug">
-                      {exp.role}
-                    </h3>
-                    <div className="text-[12px] font-medium text-[#F26722]/85">{exp.company}</div>
-                    <ScrollAnimatedText className="text-[13px] leading-relaxed text-[#52525B] dark:text-zinc-400 pt-1">
-                      {exp.description}
-                    </ScrollAnimatedText>
-                  </div>
-                </motion.div>
+                  exp={exp}
+                  idx={idx}
+                  isLast={idx === EXPERIENCES.length - 1}
+                />
               ))}
             </div>
           </div>
@@ -730,15 +936,25 @@ export default function App() {
             </motion.div>
 
             <div className="relative">
-              {/* Connecting dashed line across 5 steps on desktop */}
+              {/* Connecting dashed base rail + animated active progress fill on desktop */}
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute top-7 left-[10%] right-[10%] border-t border-dashed border-[#F26722]/45"
+                className="hidden md:block absolute top-10 left-[10%] right-[10%] border-t border-dashed border-[#F26722]/35"
               />
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-[39px] left-[10%] right-[10%] h-[2.5px] pointer-events-none"
+              >
+                <div
+                  className="h-full bg-gradient-to-r from-[#FF9B66] to-[#F26722] rounded-full transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ width: `${railWidthPercent}%` }}
+                />
+              </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 relative z-10">
                 {PROCESS_STEPS.map((step, idx) => {
                   const isActive = activeProcessStep === step.number;
+                  const isPassed = railActiveIdx >= idx && railActiveIdx >= 0;
                   return (
                     <motion.button
                       key={step.number}
@@ -748,7 +964,9 @@ export default function App() {
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
                       onClick={() => setActiveProcessStep(isActive ? null : step.number)}
-                      className="group relative flex flex-col items-center text-center cursor-pointer p-3 rounded-2xl hover:bg-[#FAF6F3]/60 dark:hover:bg-[#16161B] transition-colors"
+                      onMouseEnter={() => setHoveredProcessIdx(idx)}
+                      onMouseLeave={() => setHoveredProcessIdx(null)}
+                      className="group relative flex flex-col items-center text-center cursor-pointer p-3 rounded-2xl hover:bg-[#FAF6F3]/65 dark:hover:bg-[#16161B] transition-colors"
                     >
                       <HoverDoodleBadge
                         variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]}
@@ -756,9 +974,11 @@ export default function App() {
                       />
 
                       <div
-                        className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-150 mb-4 group-hover:-translate-y-1 ${
+                        className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 mb-4 group-hover:-translate-y-1 ${
                           isActive
-                            ? 'bg-[#FFE8D9] dark:bg-[#2B1D16] ring-2 ring-[#F26722]/40'
+                            ? 'bg-[#FFE3D0] dark:bg-[#2E1E16] ring-2 ring-[#F26722]/60 scale-105 shadow-[0_8px_20px_-6px_rgba(242,103,34,0.35)]'
+                            : isPassed
+                            ? 'bg-[#FFEFE4] dark:bg-[#251B16] ring-1 ring-[#F26722]/35'
                             : 'bg-[#FAF4EF] dark:bg-[#1A1A20] group-hover:bg-[#FFEFE4] dark:group-hover:bg-[#251B16]'
                         }`}
                       >
@@ -766,7 +986,7 @@ export default function App() {
                       </div>
 
                       <span className="text-[11px] font-bold text-[#F26722] tabular-nums">{step.number}</span>
-                      <span className="font-display text-[15px] font-bold text-[#141414] dark:text-[#F4F4F5] mt-0.5">
+                      <span className="font-display text-[15px] font-bold text-[#141414] dark:text-[#F4F4F5] mt-0.5 group-hover:text-[#F26722] transition-colors">
                         {step.title}
                       </span>
                       <span className="text-[12px] leading-snug text-[#52525B] dark:text-zinc-400 mt-1 max-w-[155px]">
@@ -777,20 +997,45 @@ export default function App() {
                 })}
               </div>
 
-              <AnimatePresence>
+              <AnimatePresence mode="wait">
                 {activeProcessStep && (
                   <motion.div
+                    key={activeProcessStep}
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                    className="mt-7 max-w-xl mx-auto px-4 py-3 rounded-xl bg-[#FAF6F3] dark:bg-[#18181C] border border-[#F26722]/25 text-center text-xs text-[#3F3F46] dark:text-zinc-300"
+                    transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+                    className="mt-7 max-w-2xl mx-auto px-5 py-3.5 rounded-2xl bg-[#FAF6F3] dark:bg-[#18181C] border border-[#F26722]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3F3F46] dark:text-zinc-300"
                   >
-                    <span className="font-semibold text-[#F26722] mr-1.5">
-                      Step {activeProcessStep} —{' '}
-                      {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.title}:
-                    </span>
-                    {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.detail}
+                    <div className="text-center sm:text-left">
+                      <span className="font-semibold text-[#F26722] mr-1.5">
+                        Step {activeProcessStep} —{' '}
+                        {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.title}:
+                      </span>
+                      {PROCESS_STEPS.find((s) => s.number === activeProcessStep)?.detail}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const prevIdx = (activeStepIdx - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length;
+                          setActiveProcessStep(PROCESS_STEPS[prevIdx].number);
+                        }}
+                        className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-[#F26722]/50 hover:text-[#F26722] font-semibold cursor-pointer transition-colors"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nextIdx = (activeStepIdx + 1) % PROCESS_STEPS.length;
+                          setActiveProcessStep(PROCESS_STEPS[nextIdx].number);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[#F26722] hover:bg-[#DC5816] text-white font-semibold cursor-pointer transition-colors"
+                      >
+                        Next
+                      </button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

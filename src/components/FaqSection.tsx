@@ -57,7 +57,7 @@ export default function FaqSection({ items, onOpenContact }: FaqSectionProps) {
             <button
               type="button"
               onClick={onOpenContact}
-              className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF6F3] dark:bg-[#141417] hover:bg-[#FFF0E5] dark:hover:bg-[#1D1D22] border border-zinc-200/80 dark:border-zinc-800 hover:border-[#F26722]/40 text-sm font-semibold text-[#141414] dark:text-[#F4F4F5] transition-colors cursor-pointer"
+              className="pbr-sheen-btn group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF6F3] dark:bg-[#141417] hover:bg-[#FFF0E5] dark:hover:bg-[#1D1D22] border border-zinc-200/80 dark:border-zinc-800 hover:border-[#F26722]/45 active:scale-[0.98] text-sm font-semibold text-[#141414] dark:text-[#F4F4F5] transition-all cursor-pointer"
             >
               <span>Got a bold idea? Let&apos;s talk</span>
               <ArrowRight className="w-4 h-4 text-[#F26722] transition-transform duration-150 group-hover:translate-x-0.5" />

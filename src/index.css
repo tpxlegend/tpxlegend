@@ -137,6 +137,141 @@ html.lenis body {
   will-change: transform, opacity;
 }
 
+/* Editorial marquee ribbon (compositor-only, pauses on hover) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Specular light sheen sweep for buttons and interactive PBR surfaces */
+@keyframes sheen-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.pbr-sheen-btn {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pbr-sheen-btn::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -25%;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  opacity: 0;
+  z-index: 1;
+}
+
+.pbr-sheen-btn:hover::after {
+  animation: sheen-sweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Compositor-only 3D tilt + pointer specular spotlight */
+.tilt-spotlight-surface {
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --tilt-scale: 1;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  transform: perspective(900px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale3d(var(--tilt-scale), var(--tilt-scale), 1);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 260ms ease, background-color 200ms ease;
+  will-change: transform;
+}
+
+.tilt-spotlight-surface:hover {
+  transition: transform 95ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 260ms ease, background-color 200ms ease;
+}
+
+.tilt-spotlight-overlay {
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgba(242, 103, 34, 0.14),
+    rgba(255, 255, 255, 0.08) 40%,
+    transparent 74%
+  );
+}
+
+.dark .tilt-spotlight-overlay {
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgba(242, 103, 34, 0.2),
+    rgba(255, 224, 200, 0.05) 42%,
+    transparent 74%
+  );
+}
+
+/* Subtle tactile auto-slide progress bar */
+@keyframes dot-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-dot-progress {
+  transform-origin: left center;
+  animation: dot-progress 3800ms linear forwards;
+}
+
+/* PBR enamel badge idle float for hero showcase doodles */
+@keyframes pbr-orbit-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(3deg);
+  }
+}
+
+.animate-pbr-bob {
+  animation: pbr-orbit-bob 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-pbr-bob-delayed {
+  animation: pbr-orbit-bob 5.6s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
 /* Smooth focus rings for keyboard accessibility */
 :focus-visible {
   outline: 2px solid #F26722;
@@ -149,5 +284,9 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .tilt-spotlight-surface {
+    transform: none !important;
   }
 }

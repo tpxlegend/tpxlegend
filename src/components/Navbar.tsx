@@ -153,7 +153,7 @@ export default function Navbar({
               onClick={onOpenContact}
               className="hidden sm:inline-flex items-center gap-2.5 group relative cursor-pointer"
             >
-              <span className="px-4 py-2 rounded-xl bg-[#141414] dark:bg-[#F26722] group-hover:bg-[#27272A] dark:group-hover:bg-[#DC5816] text-white text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150">
+              <span className="pbr-sheen-btn relative px-4 py-2 rounded-xl bg-[#141414] dark:bg-[#F26722] group-hover:bg-[#27272A] dark:group-hover:bg-[#DC5816] text-white text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150">
                 Let&apos;s Talk
               </span>
               <ArrowRight className="w-4 h-4 text-[#F26722] transition-transform duration-150 group-hover:translate-x-0.5" />

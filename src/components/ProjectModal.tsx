@@ -164,11 +164,13 @@ export default function ProjectModal({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectProject(item)}
-                className="group relative text-left border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-[#18181D] hover:border-[#F26722]/50 hover:shadow-md transition-all cursor-pointer"
+                className="group relative text-left border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-[#18181D] hover:border-[#F26722]/55 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(242,103,34,0.22)] transition-all duration-250 cursor-pointer"
               >
                 <HoverDoodleBadge variant={DOODLE_VARIANTS[idx % DOODLE_VARIANTS.length]} className="top-2.5 right-2.5" />
-                <div className="bg-[#FBF5F0] dark:bg-[#1F1F26] h-36 p-3 flex items-center justify-center">
-                  {renderMockup(item.mockupType)}
+                <div className="bg-[#FBF5F0] dark:bg-[#1F1F26] h-36 p-3 flex items-center justify-center overflow-hidden">
+                  <div className="w-full h-full transition-transform duration-300 group-hover:scale-105">
+                    {renderMockup(item.mockupType)}
+                  </div>
                 </div>
                 <div className="p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
