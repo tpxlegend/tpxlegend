@@ -24,8 +24,6 @@ import {
   ExternalLink,
   Heart,
   Check,
-  Pause,
-  Play,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import ScrollProgressBar from './components/ScrollProgressBar';
@@ -337,7 +335,6 @@ export default function App() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [motionOK, setMotionOK] = useState(false);
-  const [marqueePaused, setMarqueePaused] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   const handleLoaderComplete = useCallback(() => {
@@ -679,41 +676,33 @@ export default function App() {
           </div>
         </section>
 
-        {/* Interactive Velocity-Reactive Editorial Marquee Divider (with WCAG 2.2.2 Pause/Play) */}
-        <div className="relative overflow-hidden border-y border-zinc-200/70 dark:border-zinc-800/80 bg-[#FAF6F3]/85 dark:bg-[#111115] py-3 select-none">
-          <div aria-hidden="true" className="pr-14 sm:pr-16">
-            <ScrollVelocity
-              texts={[
-                <span key="marquee-row" className="inline-flex items-center gap-10">
-                  {MARQUEE_ITEMS.map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center gap-10 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#52525B] dark:text-zinc-400 whitespace-nowrap"
-                    >
-                      <span>{item}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F26722]" />
-                    </span>
-                  ))}
-                </span>,
-              ]}
-              velocity={motionOK && !marqueePaused ? 38 : 0}
-              numCopies={4}
-              gap={40}
-              pauseOnHover
-              fadeEdges
-              draggable={motionOK}
-              skewWithVelocity={motionOK ? 1.4 : 0}
-            />
-          </div>
-          <button
-            type="button"
-            onClick={() => setMarqueePaused((prev) => !prev)}
-            aria-label={marqueePaused ? 'Play ticker' : 'Pause ticker'}
-            title={marqueePaused ? 'Play ticker' : 'Pause ticker'}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-lg border border-zinc-200/90 dark:border-zinc-700 bg-white/95 dark:bg-[#18181C]/95 text-[#52525B] dark:text-zinc-300 hover:border-[#F26722]/60 hover:text-[#F26722] flex items-center justify-center transition-colors cursor-pointer"
-          >
-            {marqueePaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
-          </button>
+        {/* Interactive Velocity-Reactive Editorial Marquee Divider */}
+        <div
+          aria-hidden="true"
+          className="overflow-hidden border-y border-zinc-200/70 dark:border-zinc-800/80 bg-[#FAF6F3]/85 dark:bg-[#111115] py-3 select-none"
+        >
+          <ScrollVelocity
+            texts={[
+              <span key="marquee-row" className="inline-flex items-center gap-10">
+                {MARQUEE_ITEMS.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-10 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#52525B] dark:text-zinc-400 whitespace-nowrap"
+                  >
+                    <span>{item}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F26722]" />
+                  </span>
+                ))}
+              </span>,
+            ]}
+            velocity={motionOK ? 38 : 0}
+            numCopies={4}
+            gap={40}
+            pauseOnHover
+            fadeEdges
+            draggable={motionOK}
+            skewWithVelocity={motionOK ? 1.4 : 0}
+          />
         </div>
 
         {/* 2. ABOUT ME SECTION */}
