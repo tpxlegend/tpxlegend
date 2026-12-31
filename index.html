@@ -44,10 +44,11 @@
       property="og:description"
       content="Tayan Patra (TP x STUDIO) is a Full-Stack Web &amp; Android Developer crafting fast React, Next.js, Node.js web apps and Kotlin Android apps. Explore 50+ projects."
     />
-    <meta property="og:image" content="https://tpxstudio.runs-on.dev/android-chrome-512x512.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="TP x STUDIO — Tayan Patra Full-Stack Web &amp; Android Developer" />
+    <meta property="og:image" content="https://tpxstudio.runs-on.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tayan Patra — Full-Stack Web &amp; Native Android Developer at TP x STUDIO" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,7 +58,8 @@
       name="twitter:description"
       content="Tayan Patra (TP x STUDIO) is a Full-Stack Web &amp; Android Developer crafting fast React, Next.js, Node.js web apps and Kotlin Android apps. Explore 50+ projects."
     />
-    <meta name="twitter:image" content="https://tpxstudio.runs-on.dev/android-chrome-512x512.png" />
+    <meta name="twitter:image" content="https://tpxstudio.runs-on.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Tayan Patra — Full-Stack Web &amp; Native Android Developer at TP x STUDIO" />
 
     <!-- Favicons & App Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -87,18 +89,40 @@
             }
           },
           {
+            "@type": "BreadcrumbList",
+            "@id": "https://tpxstudio.runs-on.dev/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://tpxstudio.runs-on.dev/"
+              }
+            ]
+          },
+          {
             "@type": "ProfilePage",
             "@id": "https://tpxstudio.runs-on.dev/#webpage",
             "url": "https://tpxstudio.runs-on.dev/",
             "name": "Tayan Patra — Full-Stack Web & Android Developer",
+            "description": "Portfolio of Tayan Patra (TP x STUDIO), Full-Stack Web & Native Android Developer with 3+ years of experience and 50+ shipped projects.",
             "isPartOf": {
               "@id": "https://tpxstudio.runs-on.dev/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://tpxstudio.runs-on.dev/#breadcrumb"
             },
             "mainEntity": {
               "@id": "https://tpxstudio.runs-on.dev/#person"
             },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://tpxstudio.runs-on.dev/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
             "dateCreated": "2024-01-01",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-31",
             "inLanguage": "en-US"
           },
           {
@@ -111,7 +135,7 @@
             "jobTitle": "Full-Stack Web & Android Developer",
             "description": "Full-stack web developer and native Android builder at TP x STUDIO with 3+ years of experience and 50+ shipped projects across React, Next.js, TypeScript, Node.js, PHP, MySQL, Kotlin, and Jetpack Compose.",
             "url": "https://tpxstudio.runs-on.dev/",
-            "image": "https://tpxstudio.runs-on.dev/android-chrome-512x512.png",
+            "image": "https://tpxstudio.runs-on.dev/og-image.png",
             "email": "mailto:captainbl1z3.in@gmail.com",
             "telephone": "+91-7047336254",
             "address": {
@@ -145,7 +169,6 @@
               "Open-Source Software"
             ],
             "sameAs": [
-              "https://tpxstudio.runs-on.dev/",
               "https://tpxstudio.vercel.app/",
               "https://github.com/tpxlegend",
               "https://discord.gg/naHMrvT72j",
@@ -164,7 +187,7 @@
               "width": 512,
               "height": 512
             },
-            "image": "https://tpxstudio.runs-on.dev/android-chrome-512x512.png",
+            "image": "https://tpxstudio.runs-on.dev/og-image.png",
             "founder": {
               "@id": "https://tpxstudio.runs-on.dev/#person"
             },
@@ -417,7 +440,102 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-white dark:bg-[#0D0D0F] text-[#141414] dark:text-[#F4F4F5] antialiased selection:bg-[#F26722]/20 selection:text-[#141414] dark:selection:text-white overflow-x-hidden min-h-screen transition-colors duration-250">
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <section id="home">
+          <p>Hi, I&apos;m</p>
+          <h1>Tayan Patra</h1>
+          <p>Full-Stack Web &amp; Android Developer — TP x STUDIO</p>
+          <p>
+            Turning bold ideas into blazing-fast websites, interactive web apps, and native Android experiences.
+            With 3+ years of craft and 50+ shipped builds, I engineer digital products that stand out and scale effortlessly.
+          </p>
+          <p>
+            <a href="#work">Explore My Work</a> | <a href="#contact">Contact TP x STUDIO</a>
+          </p>
+        </section>
+
+        <section id="about">
+          <h2>About Me</h2>
+          <p>
+            Code that performs. Design that sticks. I craft production-ready web platforms, interactive browser
+            experiences, and open-source Android apps in Kotlin &amp; Jetpack Compose—obsessing over crisp UI,
+            modular architecture, and real-world speed. Based in West Bengal, India.
+          </p>
+        </section>
+
+        <section id="skills">
+          <h2>Skills &amp; Technologies</h2>
+          <p>
+            Frontend Web: HTML5, CSS3, JavaScript, TypeScript, React.js, Next.js, Angular, Tailwind CSS, Vite.
+            Backend &amp; Data: Node.js, PHP, MySQL, REST APIs.
+            Mobile (Android): Kotlin, Jetpack Compose, Material 3, Native Android SDK.
+            Tools &amp; Hosting: Git, GitHub, Vercel, CI/CD Deployment Workflows.
+          </p>
+        </section>
+
+        <section id="work">
+          <h2>Selected Work</h2>
+          <ul>
+            <li><a href="https://wavebits.vercel.app/">WaveBits Music</a> — Open-source multi-source Android music player built with Kotlin, Jetpack Compose, and Material 3. (<a href="https://github.com/tpxlegend/WaveBits-Music">GitHub</a>)</li>
+            <li><a href="https://mome-movies.vercel.app/">MOME Movies</a> — Native Android movie, anime, and TV series streaming app with modular content providers and offline downloads. (<a href="https://github.com/tpxlegend/MOME-Movies">GitHub</a>)</li>
+            <li><a href="https://github.com/tpxlegend/Getiy">Getiy</a> — Native Kotlin media downloader supporting 1,800+ platforms with direct on-device extraction and inline clip trimming.</li>
+            <li><a href="https://siabrawl.vercel.app/">SiaBrawl</a> — Fast-paced browser-based brawler web game with real-time arena mechanics.</li>
+            <li><a href="https://pixelcraftart.vercel.app/">PixelCraft Art</a> — Browser-based HTML5 Canvas creative studio for visual editing and digital design workflows.</li>
+            <li><a href="https://zigoseries.vercel.app/">ZIGO SERIES</a> — Streaming-directory web platform with structured catalog browsing and search filtering.</li>
+            <li><a href="https://penzy.vercel.app/">Penzy</a> — Interactive online pen-fight browser game built with physics-inspired turns.</li>
+            <li><a href="https://anonyx.vercel.app/">Anonyx</a> — Lightweight anonymous real-time chat web app built with Node.js, JavaScript, and MySQL.</li>
+            <li><a href="https://pinzo-go.vercel.app/">Pinzo Go</a> — Responsive web application built with React and TypeScript.</li>
+          </ul>
+        </section>
+
+        <section id="experience">
+          <h2>Experience</h2>
+          <p>
+            3+ years of shipping full-stack platforms, native Android apps, and open-source tools as founder and
+            independent developer at TP x STUDIO.
+          </p>
+        </section>
+
+        <section id="process">
+          <h2>My Process</h2>
+          <ol>
+            <li>Discover — Understand goals, users, and technical scope.</li>
+            <li>Design — Craft clean UI systems, wireframes, and interactive flows.</li>
+            <li>Develop — Engineer fast, modular web and Android codebases.</li>
+            <li>Deploy — Ship with GitHub CI/CD, Vercel hosting, SSL, and SEO setup.</li>
+            <li>Improve — Iterate with real feedback, performance tuning, and updates.</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <article>
+            <h3>What services does TP x STUDIO offer?</h3>
+            <p>Full-stack web development (React, Next.js, TypeScript, Node.js, PHP, MySQL), native Android development with Kotlin &amp; Jetpack Compose, REST API architecture, responsive landing pages, and interactive web applications.</p>
+          </article>
+          <article>
+            <h3>How long does a typical project take to launch?</h3>
+            <p>A focused portfolio or landing page typically ships in 1 to 2 weeks, while custom full-stack web applications or Android apps take 3 to 6 weeks.</p>
+          </article>
+          <article>
+            <h3>Do you handle hosting, domains, and SEO setup?</h3>
+            <p>Yes. Production builds include clean GitHub version control, Vercel or custom server hosting, SSL, Open Graph metadata, structured Schema.org JSON-LD, and Lighthouse performance optimization.</p>
+          </article>
+        </section>
+
+        <footer id="contact">
+          <h2>Let&apos;s build something creative together.</h2>
+          <p>Email: <a href="mailto:captainbl1z3.in@gmail.com">captainbl1z3.in@gmail.com</a></p>
+          <p>Phone / WhatsApp: <a href="https://wa.me/917047336254">+91 7047336254</a></p>
+          <p>Location: West Bengal, India</p>
+          <p>
+            <a href="https://github.com/tpxlegend">GitHub</a> |
+            <a href="https://discord.gg/naHMrvT72j">Discord Community</a>
+          </p>
+        </footer>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

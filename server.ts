@@ -53,6 +53,18 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
+  app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    if (process.env.NODE_ENV === "production") {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+    }
+    next();
+  });
+
   app.use(express.json());
 
   // API Routes
@@ -177,11 +189,15 @@ async function startServer() {
   });
 
   // SEO & AI Search Crawler Routes (supports both tpxstudio.runs-on.dev & tpxstudio.vercel.app)
-  app.get("/robots.txt", (_req, res) => {
+  app.get("/robots.txt", (req, res) => {
+    const host = (req.headers.host || "").toLowerCase();
+    const origin = host.includes("vercel.app")
+      ? "https://tpxstudio.vercel.app"
+      : "https://tpxstudio.runs-on.dev";
+    res.setHeader("Cache-Control", "public, max-age=3600");
     res.type("text/plain").send(
 `# Robots.txt for TP x STUDIO — Tayan Patra
-# Primary Canonical Domain: https://tpxstudio.runs-on.dev/
-# Mirror Deployment: https://tpxstudio.vercel.app/
+# Canonical Host: ${origin}/
 
 User-agent: Googlebot
 Allow: /
@@ -218,10 +234,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Twitterbot
@@ -240,8 +262,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://tpxstudio.runs-on.dev/sitemap.xml
-Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml`
+Sitemap: ${origin}/sitemap.xml`
     );
   });
 
@@ -253,19 +274,16 @@ Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml`
   <url>
     <loc>${origin}/</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image>
+      <image:loc>${origin}/og-image.png</image:loc>
+      <image:title>Tayan Patra — Full-Stack Web &amp; Native Android Developer</image:title>
+      <image:caption>TP x STUDIO portfolio of Tayan Patra, crafting React, Next.js, Node.js web apps and Kotlin Android apps.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>${origin}/android-chrome-512x512.png</image:loc>
       <image:title>TP x STUDIO — Tayan Patra Logo</image:title>
-      <image:caption>Tayan Patra — Full-Stack Web and Android Developer at TP x STUDIO</image:caption>
+      <image:caption>TP x STUDIO square brand icon</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>${origin}/llms.txt</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>`;
   };
@@ -275,14 +293,17 @@ Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml`
     const origin = host.includes("vercel.app")
       ? "https://tpxstudio.vercel.app"
       : "https://tpxstudio.runs-on.dev";
+    res.setHeader("Cache-Control", "public, max-age=3600");
     res.type("application/xml").send(buildSitemapXml(origin));
   });
 
   app.get("/sitemap-vercel.xml", (_req, res) => {
+    res.setHeader("Cache-Control", "public, max-age=3600");
     res.type("application/xml").send(buildSitemapXml("https://tpxstudio.vercel.app"));
   });
 
   app.get("/llms.txt", (_req, res) => {
+    res.setHeader("Cache-Control", "public, max-age=3600");
     res.sendFile(path.join(process.cwd(), "public", "llms.txt"));
   });
 
@@ -296,8 +317,20 @@ Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml`
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        maxAge: "1d",
+        setHeaders: (res, filePath) => {
+          if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          } else if (filePath.endsWith("index.html")) {
+            res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+          }
+        },
+      })
+    );
     app.get("*", (_req, res) => {
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

@@ -87,26 +87,24 @@ function setCanonicalUrl(url: string) {
 }
 
 export function updateActiveSectionSeo(sectionId: string): void {
-  const seo = STUDIO_SECTION_SEO[sectionId] || STUDIO_SECTION_SEO.home;
+  // Keep title, description, canonical, and OG/Twitter URLs consistent with the
+  // initial served HTML during passive scroll (per Google's Dec 2025 JS SEO
+  // canonical/metadata parity guidance). Hash fragments are ignored for indexing.
   const canonicalUrl = `${CANONICAL_BASE_URL}/`;
-  const shareUrl = `${CANONICAL_BASE_URL}/${sectionId === 'home' ? '' : `#${sectionId}`}`;
+  const home = STUDIO_SECTION_SEO.home;
+  void sectionId;
 
-  if (document.title !== seo.title) {
-    document.title = seo.title;
+  if (document.title !== home.title) {
+    document.title = home.title;
   }
 
-  setMetaTag('meta[name="title"]', 'name', 'title', seo.title);
-  setMetaTag('meta[name="description"]', 'name', 'description', seo.description);
-  setMetaTag('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
-
-  setMetaTag('meta[property="og:title"]', 'property', 'og:title', seo.title);
-  setMetaTag('meta[property="og:description"]', 'property', 'og:description', seo.description);
-  setMetaTag('meta[property="og:url"]', 'property', 'og:url', shareUrl);
-
-  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
-  setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
-  setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', shareUrl);
-
-  // Always consolidate canonical to the primary root URL across both runs-on.dev and vercel.app
+  setMetaTag('meta[name="title"]', 'name', 'title', home.title);
+  setMetaTag('meta[name="description"]', 'name', 'description', home.description);
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', home.title);
+  setMetaTag('meta[property="og:description"]', 'property', 'og:description', home.description);
+  setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', home.title);
+  setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', home.description);
+  setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
   setCanonicalUrl(canonicalUrl);
 }
