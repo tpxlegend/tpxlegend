@@ -1,6 +1,10 @@
 {
   "name": "TP x STUDIO — Tayan Patra",
   "short_name": "TP x STUDIO",
+  "description": "Full-Stack Web & Native Android Developer portfolio showcasing 50+ shipped web apps and open-source Kotlin Android apps.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +17,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#F26722",
   "background_color": "#ffffff",
   "display": "standalone"
 }

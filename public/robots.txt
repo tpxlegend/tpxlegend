@@ -1,6 +1,5 @@
 # Robots.txt for TP x STUDIO — Tayan Patra
 # Primary Canonical Domain: https://tpxstudio.runs-on.dev/
-# Mirror Deployment: https://tpxstudio.vercel.app/
 # Optimized for Google Search, Google AI Overviews, Bing, and AI Search Engines
 
 # Google Search & Google AI Overviews
@@ -40,10 +39,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 # Social Media Rich Card Crawlers
@@ -64,6 +69,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Canonical Sitemaps (Primary & Vercel Mirror)
+# Canonical Sitemap (same-host only per Google best practice)
 Sitemap: https://tpxstudio.runs-on.dev/sitemap.xml
-Sitemap: https://tpxstudio.vercel.app/sitemap-vercel.xml

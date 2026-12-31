@@ -1,34 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <!-- Primary Canonical Homepage -->
   <url>
     <loc>https://tpxstudio.runs-on.dev/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tpxstudio.runs-on.dev/og-image.png</image:loc>
+      <image:title>Tayan Patra — Full-Stack Web &amp; Native Android Developer</image:title>
+      <image:caption>TP x STUDIO portfolio of Tayan Patra, crafting React, Next.js, Node.js web apps and Kotlin Android apps.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://tpxstudio.runs-on.dev/android-chrome-512x512.png</image:loc>
       <image:title>TP x STUDIO — Tayan Patra Logo</image:title>
-      <image:caption>Tayan Patra — Full-Stack Web and Android Developer at TP x STUDIO</image:caption>
+      <image:caption>TP x STUDIO square brand icon</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://tpxstudio.runs-on.dev/logo.png</image:loc>
-      <image:title>TP x STUDIO Brand Mark</image:title>
-      <image:caption>TP x STUDIO Full-Stack Web and Native Android Development Studio</image:caption>
-    </image:image>
-  </url>
-
-  <!-- AI & LLM Search Context Document -->
-  <url>
-    <loc>https://tpxstudio.runs-on.dev/llms.txt</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 
 </urlset>

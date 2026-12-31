@@ -418,7 +418,7 @@ export function ScrollAnimatedHeading({
             delay: idx * 0.045,
             ease: EASE_OUT_EXPO,
           }}
-          className="inline-block mr-[0.26em] last:mr-0"
+          className="inline-block mr-[0.24em] last:mr-0"
         >
           {word}
         </motion.span>
@@ -432,7 +432,7 @@ export function ScrollAnimatedHeading({
             delay: words.length * 0.045,
             ease: EASE_OUT_EXPO,
           }}
-          className="inline-block ml-[0.26em] text-[#F26722]"
+          className="inline-block text-[#F26722]"
         >
           {highlight}
         </motion.span>
